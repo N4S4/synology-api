@@ -69,14 +69,14 @@ class Contacts(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    def get_contact(self, contact_id: str) -> dict[str, object] | str:
+    def get_contact(self, contact_ids: int | list[int]) -> dict[str, object] | str:
         """
-        Get a single contact by ID.
+        Get one or more contacts by ID.
 
         Parameters
         ----------
-        contact_id : str
-            Contact ID.
+        contact_ids : int or list[int]
+            A single contact ID or a list of contact IDs.
 
         Returns
         -------
@@ -86,8 +86,38 @@ class Contacts(base_api.BaseApi):
         api_name = 'SYNO.Contacts.Contact'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'],
-                     'method': 'get', 'contact_id': contact_id}
+
+        if isinstance(contact_ids, (int, str)):
+            contact_ids = [contact_ids]
+
+        req_param = {'version': info['maxVersion'], 'method': 'get',
+                     'ids': json.dumps([int(cid) for cid in contact_ids])}
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_photo(self, contact_ids: int | list[int]) -> dict[str, object] | str:
+        """
+        Get the photos of one or more contacts.
+
+        Parameters
+        ----------
+        contact_ids : int or list[int]
+            A single contact ID or a list of contact IDs.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Contact photos or error message.
+        """
+        api_name = 'SYNO.Contacts.Contact'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+
+        if isinstance(contact_ids, (int, str)):
+            contact_ids = [contact_ids]
+
+        req_param = {'version': 1, 'method': 'get_photo',
+                     'contact_ids': json.dumps([int(cid) for cid in contact_ids])}
 
         return self.request_data(api_name, api_path, req_param)
 
