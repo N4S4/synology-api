@@ -4,8 +4,14 @@ Base API module for Synology DSM.
 Provides a base class for all API implementations, handling authentication,
 session management, and connection setup to a Synology NAS device.
 """
+from threading import RLock
 from typing import Optional, Any
+
 from . import auth as syn
+
+
+_SessionKey = tuple[bool, str, Optional[str], str, bool, bool, int,
+                    Optional[str], Optional[str]]
 
 
 class BaseApi(object):
@@ -13,7 +19,7 @@ class BaseApi(object):
     Base class to be used for all API implementations.
 
     Takes auth and connection information to create a session to the NAS.
-    The session is created on instanciation.
+    API modules with the same connection identity reuse one login session.
 
     Parameters
     ----------
@@ -45,8 +51,8 @@ class BaseApi(object):
         QuickConnect ID for relay-based access. Defaults to `None`.
     """
 
-    # Class-level attribute to store the shared session
-    shared_session: Optional[syn.Authentication] = None
+    _sessions: dict[_SessionKey, syn.Authentication] = {}
+    _session_lock = RLock()
 
     def __init__(self,
                  ip_address: Optional[str] = None,
@@ -103,29 +109,34 @@ class BaseApi(object):
         """
         self.application = application
 
-        # Reuse shared session if it exists, otherwise create a new one
-        if BaseApi.shared_session:
-            self.session = BaseApi.shared_session
-        else:
-            if quickconnect_id:
-                missing_credentials = not all([username, password])
-            else:
-                missing_credentials = not all(
-                    [ip_address, port, username, password])
-            if missing_credentials:
-                raise ValueError(
-                    "Missing required credentials for initial authentication.")
+        host = quickconnect_id or ip_address
+        if not host or not username or (not quickconnect_id and not port):
+            raise ValueError("A NAS address and port or a QuickConnect ID, "
+                             "and a username, are required.")
 
-            self.session = syn.Authentication(
-                ip_address, port, username, password, secure, cert_verify, dsm_version, debug, otp_code,
-                device_id, device_name, quickconnect_id
-            )
-            self.session.login()
-            self.session.get_api_list(self.application)
-            self.session.get_api_list()
+        self._session_key: _SessionKey = (
+            bool(quickconnect_id), host, None if quickconnect_id else str(port),
+            username, bool(quickconnect_id) or secure, cert_verify,
+            dsm_version, device_id, device_name,
+        )
 
-            # Store the new session in the shared class-level attribute
-            BaseApi.shared_session = self.session
+        with BaseApi._session_lock:
+            session = BaseApi._sessions.get(self._session_key)
+            if session is None:
+                # The password and one-time code are used only for a new login.
+                if not password:
+                    raise ValueError(
+                        "Missing required credentials for initial authentication.")
+                session = syn.Authentication(
+                    ip_address, port, username, password, secure, cert_verify,
+                    dsm_version, debug, otp_code, device_id, device_name,
+                    quickconnect_id,
+                )
+                session.login()
+                session.get_api_list(self.application)
+                session.get_api_list()
+                BaseApi._sessions[self._session_key] = session
+            self.session = session
 
         # Initialize other attributes from the session
         self.request_data: Any = self.session.request_data
@@ -144,8 +155,9 @@ class BaseApi(object):
         None
             Action, no return values.
         """
-        if self.session:
-            self.session.logout()
-            if BaseApi.shared_session == self.session:
-                BaseApi.shared_session = None
-        return
+        with BaseApi._session_lock:
+            if BaseApi._sessions.get(self._session_key) is self.session:
+                try:
+                    self.session.logout()
+                finally:
+                    BaseApi._sessions.pop(self._session_key, None)
