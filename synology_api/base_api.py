@@ -4,8 +4,10 @@ Base API module for Synology DSM.
 Provides a base class for all API implementations, handling authentication,
 session management, and connection setup to a Synology NAS device.
 """
-from threading import RLock
+from _thread import RLock
+from threading import Lock
 from typing import Optional, Any
+from weakref import WeakValueDictionary
 
 from . import auth as syn
 
@@ -52,7 +54,18 @@ class BaseApi(object):
     """
 
     _sessions: dict[_SessionKey, syn.Authentication] = {}
-    _session_lock = RLock()
+    _session_locks: WeakValueDictionary[_SessionKey, RLock] = WeakValueDictionary()
+    _session_locks_guard = Lock()
+
+    @staticmethod
+    def _lock_for(key: _SessionKey) -> RLock:
+        # A caller or waiter keeps the lock alive. Idle identities need no lock.
+        with BaseApi._session_locks_guard:
+            lock = BaseApi._session_locks.get(key)
+            if lock is None:
+                lock = RLock()
+                BaseApi._session_locks[key] = lock
+            return lock
 
     def __init__(self,
                  ip_address: Optional[str] = None,
@@ -120,7 +133,7 @@ class BaseApi(object):
             dsm_version, device_id, device_name,
         )
 
-        with BaseApi._session_lock:
+        with BaseApi._lock_for(self._session_key):
             session = BaseApi._sessions.get(self._session_key)
             if session is None:
                 # The password and one-time code are used only for a new login.
@@ -155,7 +168,7 @@ class BaseApi(object):
         None
             Action, no return values.
         """
-        with BaseApi._session_lock:
+        with BaseApi._lock_for(self._session_key):
             if BaseApi._sessions.get(self._session_key) is self.session:
                 try:
                     self.session.logout()

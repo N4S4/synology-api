@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from threading import Barrier
+from threading import Barrier, Event
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -97,3 +97,42 @@ def test_concurrent_modules_share_one_login(authentication):
 
     assert all(client.session is clients[0].session for client in clients)
     authentication.assert_called_once()
+
+
+def test_distinct_nas_logins_can_overlap(authentication):
+    logins = Barrier(2)
+
+    def create_session(*args):
+        session = MagicMock()
+        session.login.side_effect = lambda: logins.wait(timeout=3)
+        return session
+
+    authentication.side_effect = create_session
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first = executor.submit(connect)
+        second = executor.submit(connect, "192.0.2.20")
+
+    assert first.result().session is not second.result().session
+    assert authentication.call_count == 2
+
+
+def test_logout_does_not_block_another_connection(authentication):
+    first = connect()
+    logout_started = Event()
+    finish_logout = Event()
+
+    def blocked_logout():
+        logout_started.set()
+        assert finish_logout.wait(timeout=5)
+
+    first.session.logout.side_effect = blocked_logout
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        logout = executor.submit(first.logout)
+        try:
+            assert logout_started.wait(timeout=3)
+            other = executor.submit(connect, "192.0.2.20").result(timeout=3)
+        finally:
+            finish_logout.set()
+        logout.result()
+
+    assert other.session is connect("192.0.2.20").session
