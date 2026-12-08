@@ -11,9 +11,20 @@ from synology_api.base_api import BaseApi
 def authentication():
     with (
         patch.object(BaseApi, "_sessions", {}),
+        patch.object(BaseApi, "_session_locks", {}),
+        patch.object(BaseApi, "shared_session", None, create=True),
         patch("synology_api.base_api.syn.Authentication") as authentication,
     ):
-        authentication.side_effect = lambda *args: MagicMock()
+        def create_session(*args):
+            session = MagicMock(sid="test-sid")
+
+            def logout():
+                session.sid = None
+
+            session.logout.side_effect = logout
+            return session
+
+        authentication.side_effect = create_session
         yield authentication
 
 
@@ -56,6 +67,63 @@ def test_quickconnect_does_not_share_a_direct_session(authentication):
     assert relay.session is BaseApi(username="test-user",
                                    quickconnect_id="example-nas").session
     assert authentication.call_count == 2
+
+
+def test_direct_host_is_normalized_before_login_and_reuse(authentication):
+    first = connect("  NAS.local ")
+    second = connect("nas.LOCAL")
+
+    assert second.session is first.session
+    authentication.assert_called_once()
+    assert authentication.call_args.args[0] == "nas.local"
+
+
+def test_legacy_shared_session_reports_last_use(authentication):
+    first = connect()
+    second = connect("192.0.2.20")
+    assert BaseApi.shared_session is second.session
+
+    reused = connect()
+    assert reused.session is first.session
+    assert BaseApi.shared_session is first.session
+    second.logout()
+    assert BaseApi.shared_session is first.session
+    first.logout()
+    assert BaseApi.shared_session is None
+
+
+def test_independent_sessions_do_not_replace_shared_session_registry(authentication):
+    shared = connect()
+    first = connect(reuse_session=False)
+    second = connect(reuse_session=False)
+
+    assert first.session is not second.session
+    assert first.session is not shared.session
+    assert BaseApi.shared_session is second.session
+    first.logout()
+    first.session.logout.assert_called_once()
+    second.session.logout.assert_not_called()
+    assert connect().session is shared.session
+    assert authentication.call_count == 3
+
+
+def test_independent_session_requires_credentials_even_when_shared_session_exists(authentication):
+    connect()
+    with pytest.raises(ValueError, match="Missing required credentials"):
+        BaseApi("192.0.2.10", "5001", "test-user", reuse_session=False)
+
+
+def test_logout_closes_evicted_session_without_removing_replacement(authentication):
+    first = connect()
+    BaseApi._sessions.clear()
+    replacement = connect()
+
+    first.logout()
+    first.logout()
+    first.session.logout.assert_called_once()
+    replacement.session.logout.assert_not_called()
+    assert BaseApi.shared_session is replacement.session
+    assert connect().session is replacement.session
 
 
 def test_logout_evicts_only_its_own_session(authentication):
