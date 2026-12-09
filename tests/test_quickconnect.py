@@ -42,7 +42,7 @@ class TestQuickConnect(unittest.TestCase):
     """Tests for QuickConnect request contracts."""
 
     def tearDown(self):
-        BaseApi.shared_session = None
+        BaseApi._sessions.clear()
 
     @patch.object(Authentication, "get_ik_message", return_value="ik-message")
     @patch("synology_api.auth.requests.Session")
