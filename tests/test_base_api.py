@@ -65,7 +65,7 @@ def test_quickconnect_does_not_share_a_direct_session(authentication):
 
     assert relay.session is not direct.session
     assert relay.session is BaseApi(username="test-user",
-                                   quickconnect_id="example-nas").session
+                                    quickconnect_id="example-nas").session
     assert authentication.call_count == 2
 
 

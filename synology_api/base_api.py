@@ -64,6 +64,19 @@ class BaseApi(object):
 
     @staticmethod
     def _lock_for(key: _SessionKey) -> RLock:
+        """
+        Return the lock for a shared connection identity.
+
+        Parameters
+        ----------
+        key : _SessionKey
+            The identity of the connection whose session is shared.
+
+        Returns
+        -------
+        threading.RLock
+            The lock that serializes session operations for this identity.
+        """
         with BaseApi._session_locks_guard:
             lock = BaseApi._session_locks.get(key)
             if lock is None:
@@ -143,7 +156,8 @@ class BaseApi(object):
         )
 
         self._session_key = key if reuse_session else None
-        self._session_lock = BaseApi._lock_for(key) if reuse_session else RLock()
+        self._session_lock = BaseApi._lock_for(
+            key) if reuse_session else RLock()
         with self._session_lock:
             session = BaseApi._sessions.get(key) if reuse_session else None
             if session is None:
