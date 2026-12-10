@@ -210,9 +210,10 @@ class BaseApi(object):
         """
         with self._session_lock:
             key = self._session_key
-            shared = key is not None and BaseApi._sessions.get(key) is self.session
-            if self.session is None:
+            session = self.session
+            if session is None:
                 return
+            shared = BaseApi._sessions.get(key) is session
             if shared:
                 holders = BaseApi._session_holders.get(key)
                 if holders is not None:
@@ -221,10 +222,9 @@ class BaseApi(object):
                         self._detach_session()
                         return
             try:
-                if self.session.sid is not None:
-                    self.session.logout()
+                if session.sid is not None:
+                    session.logout()
             finally:
-                session = self.session
                 if shared:
                     BaseApi._session_holders.pop(key, None)
                     BaseApi._sessions.pop(key, None)
@@ -255,6 +255,13 @@ class BaseApi(object):
     def _closed(*args: Any, **kwargs: Any) -> None:
         """
         Reject a call made on a client that already logged out.
+
+        Parameters
+        ----------
+        *args : Any
+            Ignored positional arguments.
+        **kwargs : Any
+            Ignored keyword arguments.
 
         Raises
         ------
