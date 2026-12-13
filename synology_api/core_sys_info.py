@@ -412,19 +412,22 @@ class SysInfo(base_api.BaseApi):
 
     def network_topology(self) -> dict[str, object] | str:
         """
-        Get network topology.
+        Read the gateway the NAS uses to reach the network.
+
+        The same list the DSM network page shows as its topology: which
+        interface carries the default gateway, the address it uses and the DNS
+        server announced with it. Kept as an alias of :meth:`gateway_list`,
+        because DSM has no separate topology endpoint.
 
         Returns
         -------
         dict[str, object] or str
-            Network topology.
+            The response. Under ``data``, ``configs`` holds one entry per
+            gateway, with the ``ifname`` that carries it, its ``gateway`` and
+            ``dns`` addresses, the ``class`` of interface and the
+            ``priority`` that decides which one wins.
         """
-        api_name = 'SYNO.Core.Network.Router.Topology'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self.gateway_list()
 
     def network_wifi_client(self) -> dict[str, object] | str:
         """
@@ -538,21 +541,78 @@ class SysInfo(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    def network_ipv6tunnel(self) -> dict[str, object] | str:
+    def network_ipv6tunnel(self,
+                           wan: Optional[str] = None
+                           ) -> dict[str, object] | str:
         """
-        Get IPv6 tunnel information.
+        Read the IPv6 router state of a WAN interface.
+
+        Answers whether the NAS announces IPv6 prefixes to the LAN from that
+        interface. ``type`` at ``'off'`` means it announces nothing, which is
+        what a network that does not use IPv6 looks like.
+
+        Parameters
+        ----------
+        wan : str, optional
+            WAN interface to read, such as ``'ovs_eth0'`` when Open vSwitch is
+            enabled or ``'eth0'`` without it. Defaults to the interface that
+            carries the default gateway, read from :meth:`gateway_list`.
 
         Returns
         -------
         dict[str, object] or str
-            IPv6 tunnel information.
+            The response. Under ``data``, ``type`` is ``'off'`` when nothing
+            is advertised, ``config.wan`` names the interface the state
+            belongs to, and ``is_default_gateway`` tells whether that
+            interface carries the default route.
+
+        Raises
+        ------
+        ValueError
+            If ``wan`` is not given and the NAS reports no WAN gateway.
         """
-        api_name = 'SYNO.Core.Network.IPv6Tunnel'
+        api_name = 'SYNO.Core.Network.IPv6.Router'
         info = self.core_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
+        if wan is None:
+            wan = self._wan_ifname()
+        req_param = {'version': info['maxVersion'], 'method': 'get',
+                     'wan': wan}
 
         return self.request_data(api_name, api_path, req_param)
+
+    def _wan_ifname(self) -> str:
+        """
+        Find the interface that carries the default gateway.
+
+        Used as the default interface for the IPv6 calls, so the caller does
+        not have to know whether the host runs ``ovs_eth0`` or ``eth0``. It
+        reads the gateway list and takes the first interface in it.
+
+        Returns
+        -------
+        str
+            Interface name, for example ``'ovs_eth0'``.
+
+        Raises
+        ------
+        ValueError
+            If the gateway list comes back empty, for instance a host with no
+            default route.
+        """
+        gateways = self.gateway_list()
+        configs: List[object] = []
+        if isinstance(gateways, dict):
+            data = gateways.get('data') or {}
+            if isinstance(data, dict):
+                configs = data.get('configs') or []
+        if not configs:
+            raise ValueError('no WAN gateway reported by the NAS')
+        first = configs[0]
+        if not isinstance(first, dict) or 'ifname' not in first:
+            raise ValueError('gateway entry carries no ifname')
+
+        return str(first['ifname'])
 
     def network_vpn_pptp(self) -> dict[str, object] | str:
         """
@@ -1576,17 +1636,26 @@ class SysInfo(base_api.BaseApi):
 
     def directory_domain_info(self) -> dict[str, object] | str:
         """
-        Get directory domain information.
+        Report whether the NAS is part of a directory service.
+
+        The entry point for the Domain calls: it says whether a domain is
+        configured at all, which is the state the DSM Control Panel shows under
+        Domain/LDAP. On a NAS that has not joined one, the answer carries
+        ``enable_domain: False`` and nothing else, because there is nothing
+        configured to describe.
 
         Returns
         -------
         dict[str, object] or str
-            Directory domain information.
+            The response. Under ``data``, ``enable_domain`` tells whether the
+            NAS belongs to an Active Directory or LDAP domain. When it is
+            ``False`` it is the only key returned; the keys a joined NAS adds
+            are not documented here.
         """
         api_name = 'SYNO.Core.Directory.Domain'
         info = self.core_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
+        req_param = {'version': min(1, info['maxVersion']), 'method': 'get'}
 
         return self.request_data(api_name, api_path, req_param)
 
@@ -1739,20 +1808,20 @@ class SysInfo(base_api.BaseApi):
 
     def domain_info(self) -> dict[str, object] | str:
         """
-        Get domain directory information.
+        Report whether the NAS is part of a directory service.
+
+        Deprecated alias of :meth:`directory_domain_info`, same request and
+        same answer, kept because the name was published. It used to build the
+        request a second time with a nested parameter DSM does not accept.
 
         Returns
         -------
         dict[str, object] or str
-            Domain info. Currently returns ``{'enable_domain': False}`` on DS218+.
+            The response. Under ``data``, ``enable_domain`` tells whether a
+            domain is configured, and is ``False`` on a NAS that has not
+            joined one.
         """
-        api_name = 'SYNO.Core.Directory.Domain'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['minVersion'], 'method': 'get',
-                     'get': {'additional': 'true'}}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self.directory_domain_info()
 
     def sso_iwa_info(self) -> dict[str, object] | str:
         """

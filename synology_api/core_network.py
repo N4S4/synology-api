@@ -202,19 +202,48 @@ class CoreNetwork(base_api.BaseApi):
     # SYNO.Core.Network.IPv6 — IPv6 settings
     # ------------------------------------------------------------------
 
-    def ipv6_get(self) -> dict[str, object] | str:
+    def ipv6_get(self,
+                 ifname: Optional[str] = None
+                 ) -> dict[str, object] | str:
         """
-        Get IPv6 network settings.
+        Read the IPv6 settings of one network interface.
+
+        The same state the DSM Control Panel shows under Network > Network
+        Interface > LAN > IPv6: the address the interface holds, the resolver
+        it uses, and whether IPv6 runs at all. On a network that does not use
+        IPv6 the answer still carries every key, with ``type`` at ``'off'``
+        and the addresses empty, so test the type rather than the presence of
+        a key.
+
+        Parameters
+        ----------
+        ifname : str, optional
+            Interface to read, such as ``'ovs_eth0'`` when Open vSwitch is
+            enabled or ``'eth0'`` without it. Defaults to the interface that
+            carries the default gateway, so the usual call takes no argument.
 
         Returns
         -------
         dict[str, object] or str
-            IPv6 configuration details.
+            The response. Under ``data``, ``type`` says whether IPv6 is
+            configured on the interface and is ``'off'`` when it is not,
+            ``ip`` and ``prefix_length`` hold the address, ``dns`` the
+            resolver in use, ``router`` is empty while IPv6 is off, and
+            ``ifname`` with ``is_default_gateway`` place the interface in the
+            network.
+
+        Raises
+        ------
+        ValueError
+            If ``ifname`` is not given and the NAS reports no WAN gateway.
         """
         api_name = 'SYNO.Core.Network.IPv6'
         info = self.core_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
+        if ifname is None:
+            ifname = self._wan_ifname()
+        req_param = {'version': info['maxVersion'], 'method': 'get',
+                     'ifname': ifname}
 
         return self.request_data(api_name, api_path, req_param)
 
@@ -255,21 +284,83 @@ class CoreNetwork(base_api.BaseApi):
     # SYNO.Core.Network.IPv6.Router — IPv6 router config
     # ------------------------------------------------------------------
 
-    def ipv6_router_get(self) -> dict[str, object] | str:
+    def ipv6_router_get(self,
+                        wan: Optional[str] = None
+                        ) -> dict[str, object] | str:
         """
-        Get IPv6 router advertisement configuration.
+        Read the IPv6 router state of a WAN interface.
+
+        Answers whether the NAS announces IPv6 prefixes to the LAN from that
+        interface. ``type`` at ``'off'`` means it announces nothing, which is
+        what a network that does not use IPv6 looks like.
+
+        Parameters
+        ----------
+        wan : str, optional
+            WAN interface to read, such as ``'ovs_eth0'`` when Open vSwitch is
+            enabled or ``'eth0'`` without it. Defaults to the interface that
+            carries the default gateway.
 
         Returns
         -------
         dict[str, object] or str
-            IPv6 router settings.
+            The response. Under ``data``, ``type`` is ``'off'`` when nothing
+            is advertised, ``config.wan`` names the interface the state
+            belongs to, and ``is_default_gateway`` tells whether that
+            interface carries the default route.
+
+        Raises
+        ------
+        ValueError
+            If ``wan`` is not given and the NAS reports no WAN gateway.
         """
         api_name = 'SYNO.Core.Network.IPv6.Router'
         info = self.core_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
+        if wan is None:
+            wan = self._wan_ifname()
+        req_param = {'version': info['maxVersion'], 'method': 'get',
+                     'wan': wan}
 
         return self.request_data(api_name, api_path, req_param)
+
+    def _wan_ifname(self) -> str:
+        """
+        Find the interface that carries the default gateway.
+
+        Used as the default interface for the IPv6 calls, so the caller does
+        not have to know whether the host runs ``ovs_eth0`` or ``eth0``. It
+        asks the NAS for its gateway list and takes the first interface in it.
+
+        Returns
+        -------
+        str
+            Interface name, for example ``'ovs_eth0'``.
+
+        Raises
+        ------
+        ValueError
+            If the NAS reports no gateway, for instance a host with no default
+            route.
+        """
+        api_name = 'SYNO.Core.Network.Router.Gateway.List'
+        info = self.core_list[api_name]
+        api_path = info['path']
+        req_param = {'version': info['maxVersion'], 'method': 'get',
+                     'iptype': 'ipv4', 'type': 'wan'}
+        response = self.request_data(api_name, api_path, req_param)
+        configs: list = []
+        if isinstance(response, dict):
+            data = response.get('data') or {}
+            if isinstance(data, dict):
+                configs = data.get('configs') or []
+        if not configs:
+            raise ValueError('no WAN gateway reported by the NAS')
+        first = configs[0]
+        if not isinstance(first, dict) or 'ifname' not in first:
+            raise ValueError('gateway entry carries no ifname')
+
+        return str(first['ifname'])
 
     def ipv6_router_set(
         self,
@@ -310,17 +401,22 @@ class CoreNetwork(base_api.BaseApi):
 
     def ipv6_router_prefix_get(self) -> dict[str, object] | str:
         """
-        Get IPv6 router prefix configuration.
+        List the IPv6 prefixes the NAS advertises to the LAN.
+
+        Empty while the IPv6 router is disabled, which is the state of a
+        network that does not use IPv6: an empty list here is a setting, not a
+        failure.
 
         Returns
         -------
         dict[str, object] or str
-            IPv6 router prefix settings.
+            The response. Under ``data``, ``prefix`` lists what is advertised
+            and is empty when nothing is.
         """
         api_name = 'SYNO.Core.Network.IPv6.Router.Prefix'
         info = self.core_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
+        req_param = {'version': info['maxVersion'], 'method': 'list'}
 
         return self.request_data(api_name, api_path, req_param)
 
@@ -526,46 +622,96 @@ class CoreNetwork(base_api.BaseApi):
     # SYNO.Core.Network.Router.Static.Route — static route management
     # ------------------------------------------------------------------
 
-    def static_route_list(self) -> dict[str, object] | str:
+    def static_route_list(self,
+                          ip_type: str = 'ipv4'
+                          ) -> dict[str, object] | str:
         """
-        List all static routes.
+        List the routes added by hand in the DSM interface.
 
-        Returns
-        -------
-        dict[str, object] or str
-            List of configured static routes.
-        """
-        api_name = 'SYNO.Core.Network.Router.Static.Route'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'list'}
-
-        return self.request_data(api_name, api_path, req_param)
-
-    def static_route_get(self, route_id: str) -> dict[str, object] | str:
-        """
-        Get a specific static route by ID.
+        Only the routes someone configured, not the ones the NAS installs for
+        itself: for the full picture use :meth:`static_route_tables`. An empty
+        list is normal on a NAS that relies on its default gateway alone.
 
         Parameters
         ----------
-        route_id : str
-            The identifier of the static route.
+        ip_type : str, optional
+            Address family to list, ``'ipv4'`` or ``'ipv6'``. Defaults to
+            'ipv4'.
 
         Returns
         -------
         dict[str, object] or str
-            Static route details.
+            The response. Under ``data``, ``rules`` holds one entry per route:
+            the destination ``ip`` with its ``mask``, the ``gateway`` it is
+            reached through, the ``ifname`` to use and the ``metric``.
         """
         api_name = 'SYNO.Core.Network.Router.Static.Route'
         info = self.core_list[api_name]
         api_path = info['path']
-        req_param = {
-            'version': info['maxVersion'],
-            'method': 'get',
-            'id': route_id,
-        }
+        req_param = {'version': info['maxVersion'], 'method': 'get',
+                     'type': ip_type}
 
         return self.request_data(api_name, api_path, req_param)
+
+    def static_route_tables(self,
+                            ip_type: str = 'ipv4'
+                            ) -> dict[str, object] | str:
+        """
+        Read every routing table the NAS kernel holds.
+
+        Not only the routes added from the DSM interface: ``main-table`` with
+        the default route, ``static-table``, one table per interface, and the
+        routes daemons install for themselves, such as the VPN tunnel devices
+        and the docker bridges. This is the view to read when traffic leaves
+        through an unexpected interface, or when a route a program installed
+        is missing from the DSM list.
+
+        Parameters
+        ----------
+        ip_type : str, optional
+            Address family to read, ``'ipv4'`` or ``'ipv6'``. Defaults to
+            'ipv4'.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``tables`` lists one entry per
+            table, each with a ``name`` (``main-table``, ``static-table`` and
+            one per interface), a ``class`` and a ``rules`` list where every
+            rule is a destination ``ip`` and ``mask`` reached through a
+            ``gateway`` on an ``ifname``, with a ``metric``.
+        """
+        api_name = 'SYNO.Core.Network.Router.Static.Route'
+        info = self.core_list[api_name]
+        api_path = info['path']
+        req_param = {'version': info['maxVersion'], 'method': 'tablesget',
+                     'type': ip_type}
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def static_route_get(self,
+                         ip_type: str = 'ipv4'
+                         ) -> dict[str, object] | str:
+        """
+        List the routes added by hand, under the old name.
+
+        Deprecated alias of :meth:`static_route_list`, which sends the same
+        request. It used to take a route id, but this endpoint has no per
+        route lookup, so the call never returned anything.
+
+        Parameters
+        ----------
+        ip_type : str, optional
+            Address family to list, ``'ipv4'`` or ``'ipv6'``. Defaults to
+            'ipv4'.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response, with the same ``rules`` list as
+            :meth:`static_route_list`.
+        """
+        return self.static_route_list(ip_type)
 
     def static_route_create(
         self,

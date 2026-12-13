@@ -55,7 +55,8 @@ def led_brightness_set_params(send, api_name: str, info: dict[str, object],
     info : dict[str, object]
         The API entry (`path`, `maxVersion`).
     brightness : int
-        LED brightness level, from `get_static_data` (0 to 3 on a DS218+).
+        LED brightness level, one of the values the namespace reports in
+        `get_static_data`.
     schedule : str, optional
         The 168-character schedule. When omitted the current one is re-applied,
         so a brightness change keeps the existing timetable.
@@ -158,12 +159,21 @@ class CoreServiceHW(base_api.BaseApi):
 
     def hardware_led_brightness_get(self) -> dict[str, object] | str:
         """
-        Get LED brightness settings.
+        Read the LED brightness and its schedule.
+
+        The same setting the DSM Control Panel shows under Hardware and Power,
+        LED brightness: the level, and the weekly timetable that decides when
+        the LEDs shine. ``schedule`` is 168 characters, seven days of
+        twenty-four hours, one character per hour, ``'1'`` meaning on, so the
+        answer only reads if you know that layout.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware led brightness get operation.
+            The response. Under ``data``, ``led_brightness`` is the stored
+            level and ``schedule`` the 168-character timetable. The levels the
+            model accepts come from
+            :meth:`hardware_led_brightness_static_data`.
         """
         api_name = 'SYNO.Core.Hardware.Led.Brightness'
         info = self.gen_list[api_name]
@@ -176,26 +186,34 @@ class CoreServiceHW(base_api.BaseApi):
         """
         Set the LED brightness configuration.
 
-        The payload is ``led_brightness`` **plus** the 168-character ``schedule``
-        (7 days x 24 hours, one character per hour, ``'1'`` = LED on). Both are
-        JSON literals inside the form body, so ``schedule`` has to travel as a
-        JSON *string*: sent bare, a schedule made only of digits is parsed as a
-        number and the NAS refuses the write with error 3790. ``led_brightness``
-        is accepted bare or quoted.
+        Writes the level and the weekly timetable together, so a level change
+        has to carry a schedule with it: when ``schedule`` is omitted the
+        current one is read first and sent back untouched, which is what the
+        Control Panel slider does.
+
+        The payload is ``led_brightness`` plus the 168-character ``schedule``
+        (7 days x 24 hours, one character per hour, ``'1'`` = LED on). Both
+        travel as JSON literals inside the form body, so ``schedule`` has to be
+        a JSON string: sent bare, a schedule made only of digits is parsed as a
+        number and the NAS refuses the write with error 3790.
+        ``led_brightness`` is accepted bare or quoted.
 
         Parameters
         ----------
         brightness : int
-            LED brightness level, from ``get_static_data`` (0 to 3 on a DS218+).
+            LED brightness level, one of the values
+            :meth:`hardware_led_brightness_static_data` reports for this model.
         schedule : str, optional
-            The 168-character schedule. When omitted the current configuration is
-            read first and re-applied, so a brightness change keeps the existing
-            schedule.
+            The 168-character schedule. When omitted the current configuration
+            is read first and re-applied, so a brightness change keeps the
+            existing schedule.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware led brightness set operation.
+            The response. It confirms the write and does not echo the new
+            configuration: read it back with
+            :meth:`hardware_led_brightness_get`.
 
         Raises
         ------
@@ -212,21 +230,24 @@ class CoreServiceHW(base_api.BaseApi):
     def hardware_led_brightness_set_current(self, brightness: int
                                             ) -> dict[str, object] | str:
         """
-        Change the LED right now, without touching the stored configuration.
+        Change the LED brightness right now, without storing it.
 
-        This is what the slider in Control Panel calls while it is being dragged:
-        it answers ``success`` and ``hardware_led_brightness_get`` keeps
-        reporting the old value, so an unchanged read-back proves nothing.
+        This is what the Control Panel slider calls while it is being dragged.
+        It answers ``success`` and :meth:`hardware_led_brightness_get` keeps
+        reporting the old level, so a read-back that has not moved proves
+        nothing. Use :meth:`hardware_led_brightness_set` for a change meant to
+        survive a reboot.
 
         Parameters
         ----------
         brightness : int
-            LED brightness level for this moment.
+            LED brightness level for this moment, one of the values
+            :meth:`hardware_led_brightness_static_data` reports.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware led brightness set current operation.
+            The response. It confirms the change and does not echo the level.
         """
         api_name = 'SYNO.Core.Hardware.Led.Brightness'
         info = self.gen_list[api_name]
@@ -237,12 +258,17 @@ class CoreServiceHW(base_api.BaseApi):
 
     def hardware_led_brightness_static_data(self) -> dict[str, object] | str:
         """
-        Get the brightness range and default supported by this model.
+        Read the brightness range this model supports.
+
+        The values the brightness writes accept, and the level the NAS falls
+        back to when the setting is reset. Worth calling before a write: the
+        range is not the same on every model.
 
         Returns
         -------
         dict[str, object] or str
-            Result with ``min``, ``max`` and ``default`` (0 to 3 on a DS218+).
+            The response. Under ``data``, ``min``, ``max`` and ``default``,
+            model dependent: 0 to 3 on the desktop models this was read from.
         """
         api_name = 'SYNO.Core.Hardware.Led.Brightness'
         info = self.gen_list[api_name]
@@ -252,12 +278,21 @@ class CoreServiceHW(base_api.BaseApi):
 
     def hardware_beep_control_get(self) -> dict[str, object] | str:
         """
-        Get the beep control settings.
+        Read the beep settings and what the model supports.
+
+        Two kinds of key come back. The settings currently stored, such as
+        ``fan_fail``, ``volume_crash``, ``poweron_beep`` and ``poweroff_beep``,
+        together with the events this hardware also reports (module failure,
+        SAS link failure, reset). And the ``support_*`` flags, which are the
+        model's own statement of which beeps it can make: a setting can come
+        back as ``true`` while its support flag is ``false``, and then there is
+        nothing to turn on.
 
         Returns
         -------
         dict[str, object] or str
-            The beep settings, plus the module flags the model supports.
+            The response, with the settings and the ``support_*`` flags under
+            ``data``.
         """
         api_name = 'SYNO.Core.Hardware.BeepControl'
         info = self.gen_list[api_name]
@@ -270,23 +305,29 @@ class CoreServiceHW(base_api.BaseApi):
                                   poweroff_beep: bool = True
                                   ) -> dict[str, object] | str:
         """
-        Set the beep control options.
+        Set the four beep options the Control Panel exposes.
+
+        Writes these four and nothing else: the other events a model reports,
+        such as module failure, SAS link failure or the reset beep, are not
+        part of this call. All four default to ``True``, so calling it with no
+        argument turns them all on.
 
         Parameters
         ----------
         fan_fail : bool, optional
-            Beep on fan failure. Defaults to True.
+            Beep when a fan fails. Defaults to True.
         volume_crash : bool, optional
-            Beep on volume crash. Defaults to True.
+            Beep when a volume crashes. Defaults to True.
         poweron_beep : bool, optional
-            Beep on power on. Defaults to True.
+            Beep when the NAS starts. Defaults to True.
         poweroff_beep : bool, optional
-            Beep on power off. Defaults to True.
+            Beep when the NAS shuts down. Defaults to True.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the beep control set operation.
+            The response. It confirms the write: read the stored settings back
+            with :meth:`hardware_beep_control_get`.
         """
         api_name = 'SYNO.Core.Hardware.BeepControl'
         info = self.gen_list[api_name]
@@ -300,12 +341,20 @@ class CoreServiceHW(base_api.BaseApi):
 
     def hardware_fan_speed_get(self) -> dict[str, object] | str:
         """
-        Get the fan speed configuration.
+        Read the fan mode and what this hardware reports about its cooling.
+
+        The mode the NAS drives its fans with, plus the model's own notes: the
+        fan type code, whether it is a cool fan model, and whether every disk
+        has already reported a temperature failure.
 
         Returns
         -------
         dict[str, object] or str
-            ``dual_fan_speed`` plus the fan type and the temperature flags.
+            The response. Under ``data``, ``dual_fan_speed`` is the mode in use
+            (``'coolfan'`` on the unit read), ``fan_type`` is a model code,
+            ``fan_support_adjust_by_ext_nic`` says whether an expansion card can
+            change the curve, and ``cool_fan`` with ``all_disk_temp_fail`` come
+            back as ``'yes'`` or ``'no'`` strings rather than booleans.
         """
         api_name = 'SYNO.Core.Hardware.FanSpeed'
         info = self.gen_list[api_name]
@@ -315,18 +364,22 @@ class CoreServiceHW(base_api.BaseApi):
     def hardware_fan_speed_set(self, fan_speed: str = 'quietfan'
                                ) -> dict[str, object] | str:
         """
-        Set the fan speed mode.
+        Set the fan mode.
+
+        Writes ``dual_fan_speed``, the same field :meth:`hardware_fan_speed_get`
+        reports, so read the current mode before changing it.
 
         Parameters
         ----------
         fan_speed : str, optional
-            Fan speed mode: 'quietfan', 'coolfan' or 'fullfan'. Defaults to
-            'quietfan'.
+            Fan mode, using the strings the get reports for
+            ``dual_fan_speed``, such as ``'coolfan'``. Defaults to 'quietfan'.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the fan speed set operation.
+            The response. It confirms the write: read the mode back with
+            :meth:`hardware_fan_speed_get`.
         """
         api_name = 'SYNO.Core.Hardware.FanSpeed'
         info = self.gen_list[api_name]
@@ -336,12 +389,17 @@ class CoreServiceHW(base_api.BaseApi):
 
     def hardware_zram_get(self) -> dict[str, object] | str:
         """
-        Get the ZRAM state.
+        Report whether memory compression is on.
+
+        ZRAM keeps part of the swap compressed in RAM instead of writing it to a
+        disk: it costs CPU and saves disk writes. The flag is the same switch the
+        set writes.
 
         Returns
         -------
         dict[str, object] or str
-            ``enable_zram`` as a boolean.
+            The response. Under ``data``, ``enable_zram`` is ``True`` when
+            compression is on.
         """
         api_name = 'SYNO.Core.Hardware.ZRAM'
         info = self.gen_list[api_name]
@@ -351,17 +409,19 @@ class CoreServiceHW(base_api.BaseApi):
     def hardware_zram_set(self, enable_zram: bool = True
                           ) -> dict[str, object] | str:
         """
-        Enable or disable ZRAM.
+        Turn memory compression on or off.
 
         Parameters
         ----------
         enable_zram : bool, optional
-            True to enable, False to disable. Defaults to True.
+            ``True`` to keep swap compressed in RAM, ``False`` to stop.
+            Defaults to True.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the ZRAM set operation.
+            The response. It confirms the write: read the flag back with
+            :meth:`hardware_zram_get`.
         """
         api_name = 'SYNO.Core.Hardware.ZRAM'
         info = self.gen_list[api_name]
@@ -372,12 +432,19 @@ class CoreServiceHW(base_api.BaseApi):
 
     def hardware_power_recovery_get(self) -> dict[str, object] | str:
         """
-        Get the power recovery and Wake-on-LAN settings.
+        Read the power recovery and Wake-on-LAN settings.
+
+        What the NAS does once the power comes back, and which network
+        interfaces answer a magic packet to wake it.
 
         Returns
         -------
         dict[str, object] or str
-            ``rc_power_config``, ``internal_lan_num`` and the ``wol`` list.
+            The response. Under ``data``, ``rc_power_config`` is ``True`` when
+            the NAS restarts by itself after a power failure, ``wol`` lists one
+            entry per interface with an ``idx`` and an ``enable`` flag, ``wol1``
+            repeats the first entry alone, and ``internal_lan_num`` is how many
+            internal LAN ports the model has.
         """
         api_name = 'SYNO.Core.Hardware.PowerRecovery'
         info = self.gen_list[api_name]
@@ -389,19 +456,24 @@ class CoreServiceHW(base_api.BaseApi):
                                     wake_on_lan: bool = False
                                     ) -> dict[str, object] | str:
         """
-        Set the power recovery options.
+        Set when the NAS restarts by itself, and Wake-on-LAN.
+
+        Sends ``rc_power_config`` and ``wol1`` only, so on a model with more than
+        one internal port the others are not part of this call.
 
         Parameters
         ----------
         restart_auto_after_issue : bool, optional
-            Restart automatically after a power failure. Defaults to True.
+            Restart by itself once the power comes back. Defaults to True.
         wake_on_lan : bool, optional
-            Enable Wake-on-LAN. Defaults to False.
+            Answer Wake-on-LAN on the first internal LAN port. Defaults to
+            False.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the power recovery set operation.
+            The response. It confirms the write: read the settings back with
+            :meth:`hardware_power_recovery_get`.
         """
         api_name = 'SYNO.Core.Hardware.PowerRecovery'
         info = self.gen_list[api_name]
@@ -414,12 +486,22 @@ class CoreServiceHW(base_api.BaseApi):
 
     def hardware_hibernation_get(self) -> dict[str, object] | str:
         """
-        Get the hibernation settings.
+        Read the hibernation timers and what is excluded from it.
+
+        How long the drives have to stay idle before they spin down, how deep the
+        sleep goes, and the blacklist of devices that must not be allowed to
+        sleep.
 
         Returns
         -------
         dict[str, object] or str
-            The idle timers and the hibernation blacklist.
+            The response. Under ``data``, ``internal_hd_idletime`` and
+            ``usb_idletime`` are minutes, with 0 meaning hibernation is off,
+            ``hibernation_blacklist`` and ``sata_dsleep_blacklist`` name the
+            excluded devices (``'none'`` when there are none),
+            ``sata_deep_sleep`` and ``eunit_deep_sleep`` hold the deep sleep
+            timers, and the ``support_*`` flags say which of these the model
+            offers.
         """
         api_name = 'SYNO.Core.Hardware.Hibernation'
         info = self.gen_list[api_name]
@@ -432,17 +514,23 @@ class CoreServiceHW(base_api.BaseApi):
         """
         Set the hibernation idle timers.
 
+        Both timers default to 0, which disables hibernation: calling this with
+        no argument turns it off.
+
         Parameters
         ----------
         internal_hd_idletime : int, optional
-            Idle minutes before the internal drives hibernate. 0 disables it.
+            Idle minutes before the internal drives hibernate, 0 disables it.
+            Defaults to 0.
         usb_idletime : int, optional
-            Idle minutes before the USB drives hibernate. 0 disables it.
+            Idle minutes before the USB drives hibernate, 0 disables it.
+            Defaults to 0.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the hibernation set operation.
+            The response. It confirms the write: read the timers back with
+            :meth:`hardware_hibernation_get`.
         """
         api_name = 'SYNO.Core.Hardware.Hibernation'
         info = self.gen_list[api_name]
