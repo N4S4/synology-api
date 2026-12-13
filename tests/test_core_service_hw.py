@@ -18,6 +18,11 @@ def _make_instance():
         'SYNO.Core.Group.ValidLocalAdmin': {'path': 'entry.cgi', 'maxVersion': 1},
         'SYNO.Core.Hardware.LCM': {'path': 'entry.cgi', 'maxVersion': 1},
         'SYNO.Core.Hardware.Led.Brightness': {'path': 'entry.cgi', 'maxVersion': 1},
+        'SYNO.Core.Hardware.BeepControl': {'path': 'entry.cgi', 'maxVersion': 1},
+        'SYNO.Core.Hardware.FanSpeed': {'path': 'entry.cgi', 'maxVersion': 1},
+        'SYNO.Core.Hardware.Hibernation': {'path': 'entry.cgi', 'maxVersion': 1},
+        'SYNO.Core.Hardware.PowerRecovery': {'path': 'entry.cgi', 'maxVersion': 1},
+        'SYNO.Core.Hardware.ZRAM': {'path': 'entry.cgi', 'maxVersion': 1},
         'SYNO.Core.Hardware.MemoryLayout': {'path': 'entry.cgi', 'maxVersion': 1},
         'SYNO.Core.Hardware.NeedReboot': {'path': 'entry.cgi', 'maxVersion': 1},
         'SYNO.Core.Hardware.OOBManagement': {'path': 'entry.cgi', 'maxVersion': 1},
@@ -103,8 +108,91 @@ class TestCoreServiceHW(unittest.TestCase):
         self.instance.request_data.assert_called_once()
 
     def test_hardware_led_brightness_set(self):
-        self.instance.hardware_led_brightness_set(brightness=1)
+        schedule = '1' * 168
+        self.instance.hardware_led_brightness_set(brightness=1, schedule=schedule)
         self.instance.request_data.assert_called_once()
+        params = self.instance.request_data.call_args[0][2]
+        self.assertEqual(params['method'], 'set')
+        self.assertEqual(params['led_brightness'], 1)
+        # the schedule has to travel as a JSON string: bare digits parse as a number
+        self.assertEqual(params['schedule'], '"' + schedule + '"')
+
+    def test_hardware_led_brightness_set_reads_current_schedule(self):
+        schedule = '1' * 168
+        self.instance.request_data = MagicMock(
+            side_effect=[{'success': True, 'data': {'schedule': schedule}},
+                         {'success': True}])
+        self.instance.hardware_led_brightness_set(brightness=2)
+        self.assertEqual(self.instance.request_data.call_args[0][2]['schedule'],
+                         '"' + schedule + '"')
+
+    def test_hardware_led_brightness_set_rejects_short_schedule(self):
+        with self.assertRaises(ValueError):
+            self.instance.hardware_led_brightness_set(brightness=1, schedule='11')
+
+    def test_hardware_led_brightness_set_current(self):
+        self.instance.hardware_led_brightness_set_current(brightness=0)
+        self.instance.request_data.assert_called_once()
+        params = self.instance.request_data.call_args[0][2]
+        self.assertEqual(params['method'], 'set_current_brightness')
+        self.assertEqual(params['led_brightness'], 0)
+
+    def test_hardware_led_brightness_static_data(self):
+        self.instance.hardware_led_brightness_static_data()
+        self.instance.request_data.assert_called_once()
+        self.assertEqual(self.instance.request_data.call_args[0][2]['method'],
+                         'get_static_data')
+
+    def test_hardware_beep_control_get(self):
+        self.instance.hardware_beep_control_get()
+        self.instance.request_data.assert_called_once()
+        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+
+    def test_hardware_beep_control_set(self):
+        self.instance.hardware_beep_control_set(fan_fail=False)
+        params = self.instance.request_data.call_args[0][2]
+        self.assertEqual(params['method'], 'set')
+        self.assertEqual(params['fan_fail'], 'false')
+        self.assertEqual(params['volume_crash'], 'true')
+
+    def test_hardware_fan_speed_get(self):
+        self.instance.hardware_fan_speed_get()
+        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+
+    def test_hardware_fan_speed_set(self):
+        self.instance.hardware_fan_speed_set(fan_speed='coolfan')
+        params = self.instance.request_data.call_args[0][2]
+        self.assertEqual(params['method'], 'set')
+        self.assertEqual(params['dual_fan_speed'], 'coolfan')
+
+    def test_hardware_zram_get(self):
+        self.instance.hardware_zram_get()
+        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+
+    def test_hardware_zram_set(self):
+        self.instance.hardware_zram_set(enable_zram=False)
+        params = self.instance.request_data.call_args[0][2]
+        self.assertEqual(params['enable_zram'], 'false')
+
+    def test_hardware_power_recovery_get(self):
+        self.instance.hardware_power_recovery_get()
+        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+
+    def test_hardware_power_recovery_set(self):
+        self.instance.hardware_power_recovery_set(wake_on_lan=True)
+        params = self.instance.request_data.call_args[0][2]
+        self.assertEqual(params['rc_power_config'], 'true')
+        self.assertEqual(params['wol1'], 'true')
+
+    def test_hardware_hibernation_get(self):
+        self.instance.hardware_hibernation_get()
+        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+
+    def test_hardware_hibernation_set(self):
+        self.instance.hardware_hibernation_set(internal_hd_idletime=30)
+        params = self.instance.request_data.call_args[0][2]
+        self.assertEqual(params['internal_hd_idletime'], 30)
+        self.assertEqual(params['usb_idletime'], 0)
 
     def test_hardware_memory_layout_get(self):
         self.instance.hardware_memory_layout_get()
