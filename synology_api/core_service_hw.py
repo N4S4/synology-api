@@ -6,6 +6,85 @@ from typing import Optional
 from . import base_api
 
 
+def hw_request_params(info: dict[str, object], method: str,
+                      **params: object) -> dict[str, object]:
+    """
+    Build the parameters of a `SYNO.Core.Hardware.*` call.
+
+    Two classes build hardware payloads (`SysInfo` in core_sys_info and
+    `CoreServiceHW` here) and one of them drifted: the LED brightness write
+    lived in both, with a different namespace and a different payload. Keeping
+    the envelope in one place stops that from happening again.
+
+    Parameters
+    ----------
+    info : dict[str, object]
+        The API entry from the wrapper's API list (`path`, `maxVersion`).
+    method : str
+        The method name to call.
+    **params : object
+        Method parameters, values already serialized as the API expects.
+
+    Returns
+    -------
+    dict[str, object]
+        The parameter dict to pass to `request_data`.
+    """
+    return {'version': info['maxVersion'], 'method': method, **params}
+
+
+def led_brightness_set_params(send, api_name: str, info: dict[str, object],
+                              brightness: int,
+                              schedule: Optional[str] = None
+                              ) -> dict[str, object]:
+    """
+    Build the parameters of `SYNO.Core.Hardware.Led.Brightness` `set`.
+
+    The 168-character `schedule` has to travel as a JSON string: sent bare, a
+    schedule made only of digits is parsed as a number and the NAS answers 3790
+    (`fail to set led brightness config`). `led_brightness` is accepted bare or
+    quoted.
+
+    Parameters
+    ----------
+    send : callable
+        `request_data` bound to the calling instance, used to read the current
+        schedule when none is given.
+    api_name : str
+        The namespace name.
+    info : dict[str, object]
+        The API entry (`path`, `maxVersion`).
+    brightness : int
+        LED brightness level, from `get_static_data` (0 to 3 on a DS218+).
+    schedule : str, optional
+        The 168-character schedule. When omitted the current one is re-applied,
+        so a brightness change keeps the existing timetable.
+
+    Returns
+    -------
+    dict[str, object]
+        The parameter dict for the `set` call.
+
+    Raises
+    ------
+    ValueError
+        If the read-back carries no schedule, or the schedule is not 168
+        characters long.
+    """
+    if schedule is None:
+        current = send(api_name, info['path'], hw_request_params(info, 'get'))
+        data = current.get('data') if isinstance(current, dict) else None
+        if not isinstance(data, dict) or 'schedule' not in data:
+            raise ValueError(
+                'cannot read the current LED schedule from the NAS')
+        schedule = str(data['schedule'])
+    if len(schedule) != 168:
+        raise ValueError('schedule must be 168 characters '
+                         f'(7 days x 24 hours), got {len(schedule)}')
+    return hw_request_params(info, 'set', led_brightness=brightness,
+                             schedule=json.dumps(schedule))
+
+
 class CoreServiceHW(base_api.BaseApi):
     """Core hardware/media/package: Group, Hardware, ISCSI, Media, OAuth, Package, PortFwd."""
 
@@ -91,25 +170,287 @@ class CoreServiceHW(base_api.BaseApi):
         return self.request_data(api_name, info['path'],
                                  {'version': info['maxVersion'], 'method': 'get'})
 
-    def hardware_led_brightness_set(self, brightness: int) -> dict[str, object] | str:
+    def hardware_led_brightness_set(self, brightness: int,
+                                    schedule: Optional[str] = None
+                                    ) -> dict[str, object] | str:
         """
-        Set LED brightness level.
+        Set the LED brightness configuration.
+
+        The payload is ``led_brightness`` **plus** the 168-character ``schedule``
+        (7 days x 24 hours, one character per hour, ``'1'`` = LED on). Both are
+        JSON literals inside the form body, so ``schedule`` has to travel as a
+        JSON *string*: sent bare, a schedule made only of digits is parsed as a
+        number and the NAS refuses the write with error 3790. ``led_brightness``
+        is accepted bare or quoted.
 
         Parameters
         ----------
         brightness : int
-            The brightness value.
+            LED brightness level, from ``get_static_data`` (0 to 3 on a DS218+).
+        schedule : str, optional
+            The 168-character schedule. When omitted the current configuration is
+            read first and re-applied, so a brightness change keeps the existing
+            schedule.
 
         Returns
         -------
         dict[str, object] or str
             Result of the hardware led brightness set operation.
+
+        Raises
+        ------
+        ValueError
+            If the schedule is not 168 characters long.
+        """
+        api_name = 'SYNO.Core.Hardware.Led.Brightness'
+        info = self.gen_list[api_name]
+        return self.request_data(
+            api_name, info['path'],
+            led_brightness_set_params(self.request_data, api_name, info,
+                                      brightness, schedule))
+
+    def hardware_led_brightness_set_current(self, brightness: int
+                                            ) -> dict[str, object] | str:
+        """
+        Change the LED right now, without touching the stored configuration.
+
+        This is what the slider in Control Panel calls while it is being dragged:
+        it answers ``success`` and ``hardware_led_brightness_get`` keeps
+        reporting the old value, so an unchanged read-back proves nothing.
+
+        Parameters
+        ----------
+        brightness : int
+            LED brightness level for this moment.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Result of the hardware led brightness set current operation.
         """
         api_name = 'SYNO.Core.Hardware.Led.Brightness'
         info = self.gen_list[api_name]
         return self.request_data(api_name, info['path'],
-                                 {'version': info['maxVersion'], 'method': 'set',
-                                  'brightness': brightness})
+                                 {'version': info['maxVersion'],
+                                  'method': 'set_current_brightness',
+                                  'led_brightness': brightness})
+
+    def hardware_led_brightness_static_data(self) -> dict[str, object] | str:
+        """
+        Get the brightness range and default supported by this model.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Result with ``min``, ``max`` and ``default`` (0 to 3 on a DS218+).
+        """
+        api_name = 'SYNO.Core.Hardware.Led.Brightness'
+        info = self.gen_list[api_name]
+        return self.request_data(api_name, info['path'],
+                                 {'version': info['maxVersion'],
+                                  'method': 'get_static_data'})
+
+    def hardware_beep_control_get(self) -> dict[str, object] | str:
+        """
+        Get the beep control settings.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The beep settings, plus the module flags the model supports.
+        """
+        api_name = 'SYNO.Core.Hardware.BeepControl'
+        info = self.gen_list[api_name]
+        return self.request_data(api_name, info['path'],
+                                 hw_request_params(info, 'get'))
+
+    def hardware_beep_control_set(self, fan_fail: bool = True,
+                                  volume_crash: bool = True,
+                                  poweron_beep: bool = True,
+                                  poweroff_beep: bool = True
+                                  ) -> dict[str, object] | str:
+        """
+        Set the beep control options.
+
+        Parameters
+        ----------
+        fan_fail : bool, optional
+            Beep on fan failure. Defaults to True.
+        volume_crash : bool, optional
+            Beep on volume crash. Defaults to True.
+        poweron_beep : bool, optional
+            Beep on power on. Defaults to True.
+        poweroff_beep : bool, optional
+            Beep on power off. Defaults to True.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Result of the beep control set operation.
+        """
+        api_name = 'SYNO.Core.Hardware.BeepControl'
+        info = self.gen_list[api_name]
+        return self.request_data(
+            api_name, info['path'],
+            hw_request_params(info, 'set',
+                              fan_fail=str(fan_fail).lower(),
+                              volume_crash=str(volume_crash).lower(),
+                              poweron_beep=str(poweron_beep).lower(),
+                              poweroff_beep=str(poweroff_beep).lower()))
+
+    def hardware_fan_speed_get(self) -> dict[str, object] | str:
+        """
+        Get the fan speed configuration.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``dual_fan_speed`` plus the fan type and the temperature flags.
+        """
+        api_name = 'SYNO.Core.Hardware.FanSpeed'
+        info = self.gen_list[api_name]
+        return self.request_data(api_name, info['path'],
+                                 hw_request_params(info, 'get'))
+
+    def hardware_fan_speed_set(self, fan_speed: str = 'quietfan'
+                               ) -> dict[str, object] | str:
+        """
+        Set the fan speed mode.
+
+        Parameters
+        ----------
+        fan_speed : str, optional
+            Fan speed mode: 'quietfan', 'coolfan' or 'fullfan'. Defaults to
+            'quietfan'.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Result of the fan speed set operation.
+        """
+        api_name = 'SYNO.Core.Hardware.FanSpeed'
+        info = self.gen_list[api_name]
+        return self.request_data(
+            api_name, info['path'],
+            hw_request_params(info, 'set', dual_fan_speed=fan_speed))
+
+    def hardware_zram_get(self) -> dict[str, object] | str:
+        """
+        Get the ZRAM state.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``enable_zram`` as a boolean.
+        """
+        api_name = 'SYNO.Core.Hardware.ZRAM'
+        info = self.gen_list[api_name]
+        return self.request_data(api_name, info['path'],
+                                 hw_request_params(info, 'get'))
+
+    def hardware_zram_set(self, enable_zram: bool = True
+                          ) -> dict[str, object] | str:
+        """
+        Enable or disable ZRAM.
+
+        Parameters
+        ----------
+        enable_zram : bool, optional
+            True to enable, False to disable. Defaults to True.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Result of the ZRAM set operation.
+        """
+        api_name = 'SYNO.Core.Hardware.ZRAM'
+        info = self.gen_list[api_name]
+        return self.request_data(
+            api_name, info['path'],
+            hw_request_params(info, 'set',
+                              enable_zram=str(enable_zram).lower()))
+
+    def hardware_power_recovery_get(self) -> dict[str, object] | str:
+        """
+        Get the power recovery and Wake-on-LAN settings.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``rc_power_config``, ``internal_lan_num`` and the ``wol`` list.
+        """
+        api_name = 'SYNO.Core.Hardware.PowerRecovery'
+        info = self.gen_list[api_name]
+        return self.request_data(api_name, info['path'],
+                                 hw_request_params(info, 'get'))
+
+    def hardware_power_recovery_set(self,
+                                    restart_auto_after_issue: bool = True,
+                                    wake_on_lan: bool = False
+                                    ) -> dict[str, object] | str:
+        """
+        Set the power recovery options.
+
+        Parameters
+        ----------
+        restart_auto_after_issue : bool, optional
+            Restart automatically after a power failure. Defaults to True.
+        wake_on_lan : bool, optional
+            Enable Wake-on-LAN. Defaults to False.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Result of the power recovery set operation.
+        """
+        api_name = 'SYNO.Core.Hardware.PowerRecovery'
+        info = self.gen_list[api_name]
+        return self.request_data(
+            api_name, info['path'],
+            hw_request_params(
+                info, 'set',
+                rc_power_config=str(restart_auto_after_issue).lower(),
+                wol1=str(wake_on_lan).lower()))
+
+    def hardware_hibernation_get(self) -> dict[str, object] | str:
+        """
+        Get the hibernation settings.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The idle timers and the hibernation blacklist.
+        """
+        api_name = 'SYNO.Core.Hardware.Hibernation'
+        info = self.gen_list[api_name]
+        return self.request_data(api_name, info['path'],
+                                 hw_request_params(info, 'get'))
+
+    def hardware_hibernation_set(self, internal_hd_idletime: int = 0,
+                                 usb_idletime: int = 0
+                                 ) -> dict[str, object] | str:
+        """
+        Set the hibernation idle timers.
+
+        Parameters
+        ----------
+        internal_hd_idletime : int, optional
+            Idle minutes before the internal drives hibernate. 0 disables it.
+        usb_idletime : int, optional
+            Idle minutes before the USB drives hibernate. 0 disables it.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Result of the hibernation set operation.
+        """
+        api_name = 'SYNO.Core.Hardware.Hibernation'
+        info = self.gen_list[api_name]
+        return self.request_data(
+            api_name, info['path'],
+            hw_request_params(info, 'set',
+                              internal_hd_idletime=internal_hd_idletime,
+                              usb_idletime=usb_idletime))
 
     def hardware_memory_layout_get(self) -> dict[str, object] | str:
         """

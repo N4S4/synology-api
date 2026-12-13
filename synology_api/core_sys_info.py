@@ -8,6 +8,8 @@ on Synology NAS devices, including network, hardware, service, and package statu
 from __future__ import annotations
 from typing import Optional, List
 from . import base_api
+from .core_service_hw import (hw_request_params,
+                              led_brightness_set_params)
 import json
 
 
@@ -775,43 +777,73 @@ class SysInfo(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
+    def _hw_call(self, api_name: str, method: str, **params: object
+                 ) -> dict[str, object] | str:
+        """
+        Send a `SYNO.Core.Hardware.*` request.
+
+        Single request path kept in this class so the hardware methods below can
+        stay as thin wrappers around the implementation that now lives in
+        `synology_api.core_service_hw.CoreServiceHW`.
+
+        Parameters
+        ----------
+        api_name : str
+            The namespace, for example `SYNO.Core.Hardware.ZRAM`.
+        method : str
+            The method to call.
+        **params : object
+            Method parameters, already serialized as the API expects.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The API response.
+        """
+        info = self.core_list[api_name]
+        return self.request_data(api_name, info['path'],
+                                 hw_request_params(info, method, **params))
+
     def hardware_beep_control(self) -> dict[str, object] | str:
         """
         Get hardware beep control status.
+
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_beep_control_get`, this keeps the public
+        signature only.
 
         Returns
         -------
         dict[str, object] or str
             Hardware beep control status.
         """
-        api_name = 'SYNO.Core.Hardware.BeepControl'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self._hw_call('SYNO.Core.Hardware.BeepControl', 'get')
 
     def hardware_fan_speed(self) -> dict[str, object] | str:
         """
         Get hardware fan speed.
+
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_fan_speed_get`, this keeps the public signature
+        only.
 
         Returns
         -------
         dict[str, object] or str
             Hardware fan speed.
         """
-        api_name = 'SYNO.Core.Hardware.FanSpeed'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self._hw_call('SYNO.Core.Hardware.FanSpeed', 'get')
 
     # coolfan , fullfan
+
     def set_fan_speed(
             self, fan_speed: str = 'quietfan') -> dict[str, object] | str:
         """
         Set hardware fan speed.
+
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_fan_speed_set`, this keeps the public signature
+        only.
 
         Parameters
         ----------
@@ -823,17 +855,15 @@ class SysInfo(base_api.BaseApi):
         dict[str, object] or str
             API response.
         """
-        api_name = 'SYNO.Core.Hardware.FanSpeed'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'],
-                     'method': 'set', "dual_fan_speed": fan_speed}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self._hw_call('SYNO.Core.Hardware.FanSpeed', 'set',
+                             dual_fan_speed=fan_speed)
 
     def enable_zram(self, enable_zram: bool = True) -> dict[str, object] | str:
         """
         Enable or disable ZRAM.
+
+        Deprecated: the implementation lives in `CoreServiceHW.hardware_zram_set`,
+        this keeps the public signature only.
 
         Parameters
         ----------
@@ -845,13 +875,8 @@ class SysInfo(base_api.BaseApi):
         dict[str, object] or str
             API response.
         """
-        api_name = 'SYNO.Core.Hardware.ZRAM'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'set', "enable_zram": str(
-            enable_zram).lower()}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self._hw_call('SYNO.Core.Hardware.ZRAM', 'set',
+                             enable_zram=str(enable_zram).lower())
 
     def enable_power_recovery(
         self,
@@ -860,6 +885,10 @@ class SysInfo(base_api.BaseApi):
     ) -> dict[str, object] | str:
         """
         Enable power recovery options.
+
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_power_recovery_set`, this keeps the public
+        signature only.
 
         Parameters
         ----------
@@ -873,13 +902,10 @@ class SysInfo(base_api.BaseApi):
         dict[str, object] or str
             API response.
         """
-        api_name = 'SYNO.Core.Hardware.PowerRecovery'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'set',
-                     "rc_power_config": str(restart_auto_after_issue).lower(), 'wol1': str(wake_on_lan).lower()}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self._hw_call('SYNO.Core.Hardware.PowerRecovery', 'set',
+                             rc_power_config=str(
+                                 restart_auto_after_issue).lower(),
+                             wol1=str(wake_on_lan).lower())
 
     def enable_beep_control(
         self,
@@ -890,6 +916,13 @@ class SysInfo(base_api.BaseApi):
     ) -> dict[str, object] | str:
         """
         Enable or disable beep control options.
+
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_beep_control_set`, this keeps the public
+        signature only.
+
+        A `None` argument keeps the current value. It used to be serialized as
+        the literal string `none`, which the NAS rejects.
 
         Parameters
         ----------
@@ -907,42 +940,59 @@ class SysInfo(base_api.BaseApi):
         dict[str, object] or str
             API response.
         """
-        api_name = 'SYNO.Core.Hardware.BeepControl'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'set', "fan_fail": str(fan_fail).lower(),
-                     "volume_crash": str(volume_crash).lower(), "poweron_beep": str(poweron_beep).lower(),
-                     "poweroff_beep": str(poweroff_beep).lower()}
-
-        return self.request_data(api_name, api_path, req_param)
+        flags = {'fan_fail': fan_fail, 'volume_crash': volume_crash,
+                 'poweron_beep': poweron_beep, 'poweroff_beep': poweroff_beep}
+        current: dict[str, object] = {}
+        if any(value is None for value in flags.values()):
+            res = self._hw_call('SYNO.Core.Hardware.BeepControl', 'get')
+            data = res.get('data') if isinstance(res, dict) else None
+            current = data if isinstance(data, dict) else {}
+        params: dict[str, object] = {}
+        for key, value in flags.items():
+            resolved = value if value is not None else current.get(key, True)
+            params[key] = str(resolved).lower()
+        return self._hw_call('SYNO.Core.Hardware.BeepControl', 'set', **params)
 
     def set_led_control(
-            self, led_brightness: int = 2) -> dict[str, object] | str:
+            self, led_brightness: int = 2,
+            schedule: Optional[str] = None) -> dict[str, object] | str:
         """
-        Set LED brightness.
+        Set the LED brightness configuration.
+
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_led_brightness_set`, this keeps the public
+        signature only. Both go through the same builder, because the payload
+        has a rule worth keeping in one place: the 168-character `schedule` has
+        to travel as a JSON string, otherwise the NAS answers 3790.
 
         Parameters
         ----------
         led_brightness : int, optional
             LED brightness level. Defaults to 2.
+        schedule : str, optional
+            The 168-character schedule (7 days x 24 hours). When omitted the
+            current one is read and re-applied.
 
         Returns
         -------
         dict[str, object] or str
             API response.
         """
-        api_name = 'SYNO.Core.Led.Brightness'
+        api_name = 'SYNO.Core.Hardware.Led.Brightness'
         info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'],
-                     'method': 'set', 'led_brightness': led_brightness}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self.request_data(
+            api_name, info['path'],
+            led_brightness_set_params(self.request_data, api_name, info,
+                                      led_brightness, schedule))
 
     def set_hibernation(self, internal_hd_idletime: int = 0,
                         usb_idletime: int = 0) -> dict[str, object] | str:
         """
         Set hibernation times.
+
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_hibernation_set`, this keeps the public signature
+        only.
 
         Parameters
         ----------
@@ -956,13 +1006,9 @@ class SysInfo(base_api.BaseApi):
         dict[str, object] or str
             API response.
         """
-        api_name = 'SYNO.Core.Hardware.Hibernation'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'set', 'internal_hd_idletime': internal_hd_idletime,
-                     'usb_idletime': usb_idletime}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self._hw_call('SYNO.Core.Hardware.Hibernation', 'set',
+                             internal_hd_idletime=internal_hd_idletime,
+                             usb_idletime=usb_idletime)
 
     def enable_external_ups(
         self,
@@ -1192,17 +1238,16 @@ class SysInfo(base_api.BaseApi):
         """
         Get hardware hibernation status.
 
+        Deprecated: the implementation lives in
+        `CoreServiceHW.hardware_hibernation_get`, this keeps the public signature
+        only.
+
         Returns
         -------
         dict[str, object] or str
             Hardware hibernation status.
         """
-        api_name = 'SYNO.Core.Hardware.Hibernation'
-        info = self.core_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self._hw_call('SYNO.Core.Hardware.Hibernation', 'get')
 
     def hardware_ups(self) -> dict[str, object] | str:
         """
