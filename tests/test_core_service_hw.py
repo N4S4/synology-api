@@ -109,7 +109,8 @@ class TestCoreServiceHW(unittest.TestCase):
 
     def test_hardware_led_brightness_set(self):
         schedule = '1' * 168
-        self.instance.hardware_led_brightness_set(brightness=1, schedule=schedule)
+        self.instance.hardware_led_brightness_set(
+            brightness=1, schedule=schedule)
         self.instance.request_data.assert_called_once()
         params = self.instance.request_data.call_args[0][2]
         self.assertEqual(params['method'], 'set')
@@ -128,7 +129,8 @@ class TestCoreServiceHW(unittest.TestCase):
 
     def test_hardware_led_brightness_set_rejects_short_schedule(self):
         with self.assertRaises(ValueError):
-            self.instance.hardware_led_brightness_set(brightness=1, schedule='11')
+            self.instance.hardware_led_brightness_set(
+                brightness=1, schedule='11')
 
     def test_hardware_led_brightness_set_current(self):
         self.instance.hardware_led_brightness_set_current(brightness=0)
@@ -146,7 +148,8 @@ class TestCoreServiceHW(unittest.TestCase):
     def test_hardware_beep_control_get(self):
         self.instance.hardware_beep_control_get()
         self.instance.request_data.assert_called_once()
-        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+        self.assertEqual(
+            self.instance.request_data.call_args[0][2]['method'], 'get')
 
     def test_hardware_beep_control_set(self):
         self.instance.hardware_beep_control_set(fan_fail=False)
@@ -157,7 +160,8 @@ class TestCoreServiceHW(unittest.TestCase):
 
     def test_hardware_fan_speed_get(self):
         self.instance.hardware_fan_speed_get()
-        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+        self.assertEqual(
+            self.instance.request_data.call_args[0][2]['method'], 'get')
 
     def test_hardware_fan_speed_set(self):
         self.instance.hardware_fan_speed_set(fan_speed='coolfan')
@@ -167,7 +171,8 @@ class TestCoreServiceHW(unittest.TestCase):
 
     def test_hardware_zram_get(self):
         self.instance.hardware_zram_get()
-        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+        self.assertEqual(
+            self.instance.request_data.call_args[0][2]['method'], 'get')
 
     def test_hardware_zram_set(self):
         self.instance.hardware_zram_set(enable_zram=False)
@@ -176,7 +181,8 @@ class TestCoreServiceHW(unittest.TestCase):
 
     def test_hardware_power_recovery_get(self):
         self.instance.hardware_power_recovery_get()
-        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+        self.assertEqual(
+            self.instance.request_data.call_args[0][2]['method'], 'get')
 
     def test_hardware_power_recovery_set(self):
         self.instance.hardware_power_recovery_set(wake_on_lan=True)
@@ -186,7 +192,8 @@ class TestCoreServiceHW(unittest.TestCase):
 
     def test_hardware_hibernation_get(self):
         self.instance.hardware_hibernation_get()
-        self.assertEqual(self.instance.request_data.call_args[0][2]['method'], 'get')
+        self.assertEqual(
+            self.instance.request_data.call_args[0][2]['method'], 'get')
 
     def test_hardware_hibernation_set(self):
         self.instance.hardware_hibernation_set(internal_hd_idletime=30)

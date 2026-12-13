@@ -75,7 +75,8 @@ def led_brightness_set_params(send, api_name: str, info: dict[str, object],
         current = send(api_name, info['path'], hw_request_params(info, 'get'))
         data = current.get('data') if isinstance(current, dict) else None
         if not isinstance(data, dict) or 'schedule' not in data:
-            raise ValueError('cannot read the current LED schedule from the NAS')
+            raise ValueError(
+                'cannot read the current LED schedule from the NAS')
         schedule = str(data['schedule'])
     if len(schedule) != 168:
         raise ValueError('schedule must be 168 characters '
@@ -248,7 +249,6 @@ class CoreServiceHW(base_api.BaseApi):
         return self.request_data(api_name, info['path'],
                                  {'version': info['maxVersion'],
                                   'method': 'get_static_data'})
-
 
     def hardware_beep_control_get(self) -> dict[str, object] | str:
         """

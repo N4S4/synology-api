@@ -8,7 +8,9 @@ on Synology NAS devices, including network, hardware, service, and package statu
 from __future__ import annotations
 from typing import Optional, List
 from . import base_api
-from .core_service_hw import hw_request_params, led_brightness_set_params
+from .core_service_hw import (hw_request_params,
+                              led_brightness_set_params)
+import json
 
 
 class SysInfo(base_api.BaseApi):
@@ -817,7 +819,6 @@ class SysInfo(base_api.BaseApi):
         """
         return self._hw_call('SYNO.Core.Hardware.BeepControl', 'get')
 
-
     def hardware_fan_speed(self) -> dict[str, object] | str:
         """
         Get hardware fan speed.
@@ -833,8 +834,8 @@ class SysInfo(base_api.BaseApi):
         """
         return self._hw_call('SYNO.Core.Hardware.FanSpeed', 'get')
 
-
     # coolfan , fullfan
+
     def set_fan_speed(
             self, fan_speed: str = 'quietfan') -> dict[str, object] | str:
         """
@@ -857,7 +858,6 @@ class SysInfo(base_api.BaseApi):
         return self._hw_call('SYNO.Core.Hardware.FanSpeed', 'set',
                              dual_fan_speed=fan_speed)
 
-
     def enable_zram(self, enable_zram: bool = True) -> dict[str, object] | str:
         """
         Enable or disable ZRAM.
@@ -877,7 +877,6 @@ class SysInfo(base_api.BaseApi):
         """
         return self._hw_call('SYNO.Core.Hardware.ZRAM', 'set',
                              enable_zram=str(enable_zram).lower())
-
 
     def enable_power_recovery(
         self,
@@ -904,9 +903,9 @@ class SysInfo(base_api.BaseApi):
             API response.
         """
         return self._hw_call('SYNO.Core.Hardware.PowerRecovery', 'set',
-                             rc_power_config=str(restart_auto_after_issue).lower(),
+                             rc_power_config=str(
+                                 restart_auto_after_issue).lower(),
                              wol1=str(wake_on_lan).lower())
-
 
     def enable_beep_control(
         self,
@@ -922,8 +921,8 @@ class SysInfo(base_api.BaseApi):
         `CoreServiceHW.hardware_beep_control_set`, this keeps the public
         signature only.
 
-        A `None` argument now keeps the current value. It used to be serialized
-        as the literal string `none`, which the NAS rejects.
+        A `None` argument keeps the current value. It used to be serialized as
+        the literal string `none`, which the NAS rejects.
 
         Parameters
         ----------
@@ -941,24 +940,18 @@ class SysInfo(base_api.BaseApi):
         dict[str, object] or str
             API response.
         """
-        given = (fan_fail, volume_crash, poweron_beep, poweroff_beep)
+        flags = {'fan_fail': fan_fail, 'volume_crash': volume_crash,
+                 'poweron_beep': poweron_beep, 'poweroff_beep': poweroff_beep}
         current: dict[str, object] = {}
-        if any(value is None for value in given):
+        if any(value is None for value in flags.values()):
             res = self._hw_call('SYNO.Core.Hardware.BeepControl', 'get')
             data = res.get('data') if isinstance(res, dict) else None
             current = data if isinstance(data, dict) else {}
-
-        def resolve(value: Optional[bool], key: str) -> str:
-            if value is not None:
-                return str(value).lower()
-            return str(bool(current.get(key, True))).lower()
-
-        return self._hw_call('SYNO.Core.Hardware.BeepControl', 'set',
-                             fan_fail=resolve(fan_fail, 'fan_fail'),
-                             volume_crash=resolve(volume_crash, 'volume_crash'),
-                             poweron_beep=resolve(poweron_beep, 'poweron_beep'),
-                             poweroff_beep=resolve(poweroff_beep, 'poweroff_beep'))
-
+        params: dict[str, object] = {}
+        for key, value in flags.items():
+            resolved = value if value is not None else current.get(key, True)
+            params[key] = str(resolved).lower()
+        return self._hw_call('SYNO.Core.Hardware.BeepControl', 'set', **params)
 
     def set_led_control(
             self, led_brightness: int = 2,
@@ -992,7 +985,6 @@ class SysInfo(base_api.BaseApi):
             led_brightness_set_params(self.request_data, api_name, info,
                                       led_brightness, schedule))
 
-
     def set_hibernation(self, internal_hd_idletime: int = 0,
                         usb_idletime: int = 0) -> dict[str, object] | str:
         """
@@ -1017,7 +1009,6 @@ class SysInfo(base_api.BaseApi):
         return self._hw_call('SYNO.Core.Hardware.Hibernation', 'set',
                              internal_hd_idletime=internal_hd_idletime,
                              usb_idletime=usb_idletime)
-
 
     def enable_external_ups(
         self,
@@ -1257,7 +1248,6 @@ class SysInfo(base_api.BaseApi):
             Hardware hibernation status.
         """
         return self._hw_call('SYNO.Core.Hardware.Hibernation', 'get')
-
 
     def hardware_ups(self) -> dict[str, object] | str:
         """
