@@ -84,11 +84,11 @@ class TestCoreNetwork(unittest.TestCase):
             {'method': 'set', 'enable': 'false', 'type': 'dhcpv6'},
         )
 
-    def test_ipv6_router_prefix_get_request_contract(self):
+    def test_ipv6_router_prefix_get_uses_list(self):
         self.instance.ipv6_router_prefix_get()
         self.assert_request(
             'SYNO.Core.Network.IPv6.Router.Prefix',
-            {'method': 'get'},
+            {'method': 'list'},
         )
 
     def test_mac_clone_get_request_contract(self):
