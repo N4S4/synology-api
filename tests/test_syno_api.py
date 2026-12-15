@@ -19,14 +19,16 @@ class TestSynoApi(TestCase):
     config: dict[str, str]
 
     def setUp(self):
-        self.config = parse_config(
-            os.path.realpath(
-                os.path.join(
-                    pathlib.Path(__file__).parent.resolve(),
-                    './resources/config-test.json'
-                )
+        config_path = os.path.realpath(
+            os.path.join(
+                pathlib.Path(__file__).parent.resolve(),
+                './resources/config-test.json'
             )
         )
+        if not os.path.exists(config_path):
+            self.skipTest(
+                'needs tests/resources/config-test.json with the NAS details')
+        self.config = parse_config(config_path)
 
     def test_syno_filestation_login(self):
         fs = FileStation(ip_address=self.config["synology_ip"], port=self.config["synology_port"],
