@@ -1,5 +1,6 @@
 """Synology Surveillance Station API Wrapper."""
 from __future__ import annotations
+import json
 from typing import Optional, Any
 from . import base_api
 
@@ -11,6 +12,27 @@ class SurveillanceStation(base_api.BaseApi):
     Provides methods to interact with Surveillance Station features such as retrieving
     station information and saving camera configurations.
     """
+
+    @staticmethod
+    def _json_param(value: Any) -> Any:
+        """
+        Return the JSON text DSM expects for a structured parameter.
+
+        Parameters
+        ----------
+        value : Any
+            The value as the caller passed it. A string is left alone, so a
+            caller that already has the JSON text pays nothing.
+
+        Returns
+        -------
+        Any
+            The JSON text, or the value untouched when it is ``None`` or
+            already a string.
+        """
+        if value is None or isinstance(value, str):
+            return value
+        return json.dumps(value)
 
     def surveillance_station_info(self) -> dict[str, object] | str:
         """
@@ -1700,25 +1722,42 @@ class SurveillanceStation(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
     def apply_settings_advance_tab(self,
-                                   # TODO not working
-                                   rotateUnrecogCam: bool = None) -> dict[str, object] | str:
+                                   bookmark: Any = None,
+                                   rotateUnrecogCam: bool = None
+                                   ) -> dict[str, object] | str:
         """
-        Apply advanced settings in the Surveillance Station recording tab.
+        Write the recording policy of the advanced tab.
+
+        The counterpart of :meth:`load_settings_in_advanced_tab`: what that call
+        reads, this one sends. It writes the recording policy, not the settings
+        of a single camera.
 
         Parameters
         ----------
+        bookmark : Any, optional
+            The retention block, as :meth:`load_settings_in_advanced_tab`
+            returns it: ``num_limit``, ``kept_days``, ``limit_by_size`` and the
+            archive path. This is the field the UI sends.
         rotateUnrecogCam : bool, optional
-            Whether to rotate unrecognized cameras. (Currently not working).
+            Kept from the first version of this method, which had no other
+            field. The session never showed the UI sending it, so it is only
+            passed when a caller sets it.
 
         Returns
         -------
         dict[str, object] or str
-            Result of the apply operation as a dictionary, or a string with error details.
+            The response. It confirms the write: read the policy back with
+            :meth:`load_settings_in_advanced_tab`.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'ApplyAdvanced'}
+        # Same cap as LoadAdvanced: the pair works at version 4, which is what
+        # the DSM client sends, while version 6 answers 103.
+        req_param = {'version': min(info['maxVersion'], 4),
+                     'method': 'ApplyAdvanced'}
+
+        bookmark = self._json_param(bookmark)
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -1728,55 +1767,54 @@ class SurveillanceStation(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
     def count_by_number_of_event(self,
-                                 offset: bool = None,
-                                 limit: int = None,
-                                 reason: str = None,
+                                 blTotalCntOnly: bool = None,
+                                 dateFmt: str = None,
                                  cameraIds: str = None,
+                                 triggerLabel: str = None,
                                  fromTime: int = None,
                                  toTime: int = None,
-                                 locked: int = None,
-                                 evtSrcType: int = None,
-                                 evtSrcId: int = None,
-                                 blIncludeSnapshot: bool = None,
-                                 # TODO not working
-                                 includeAllCam: bool = None) -> dict[str, object] | str:
+                                 dayRangeFrom: int = None,
+                                 dayRangeTo: int = None,
+                                 frequency: int = None,
+                                 locked: int = None) -> dict[str, object] | str:
         """
-        Count the number of events by category, with optional filters.
+        Count the recordings of each event type.
 
         Parameters
         ----------
-        offset : bool, optional
-            Whether to offset the results.
-        limit : int, optional
-            The maximum number of results to return.
-        reason : str, optional
-            The reason for filtering events.
+        blTotalCntOnly : bool, optional
+            Count everything, without the per type table.
+        dateFmt : str, optional
+            Format the dates are keyed by, for example ``d/m/Y``.
         cameraIds : str, optional
-            Comma-separated list of camera IDs to filter events.
+            Comma separated identifiers of the cameras to count.
+        triggerLabel : str, optional
+            Event type to keep, as the UI names them.
         fromTime : int, optional
-            Start time (timestamp) for filtering events.
+            Start of the interval, as a Unix timestamp.
         toTime : int, optional
-            End time (timestamp) for filtering events.
+            End of the interval, as a Unix timestamp.
+        dayRangeFrom : int, optional
+            First day of the range, counted back from today.
+        dayRangeTo : int, optional
+            Last day of the range, counted back from today.
+        frequency : int, optional
+            How the days are grouped, as the UI numbers them.
         locked : int, optional
-            Whether to include locked events.
-        evtSrcType : int, optional
-            Event source type.
-        evtSrcId : int, optional
-            Event source ID.
-        blIncludeSnapshot : bool, optional
-            Whether to include snapshots in the count.
-        includeAllCam : bool, optional
-            Whether to include all cameras. (Currently not working).
+            Only the recordings that are locked, when set.
 
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing the event count by category, or a string with error details.
+            The response. Under ``data``, the count for each event type and
+            ``total``.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'],
+        # The UI asks for 4, while the namespace advertises 6: asking for 6
+        # answers 103.
+        req_param = {'version': min(info['maxVersion'], 4),
                      'method': 'CountByCategory'}
 
         for key, val in locals().items():
@@ -1786,20 +1824,25 @@ class SurveillanceStation(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    # TODO not working
     def keep_event_play_alive(self) -> dict[str, object] | str:
         """
         Keep the event play session alive.
 
+        The playback session lives in the DSM session, so the call carries no
+        identifier: it refreshes whichever playback is open.
+
         Returns
         -------
         dict[str, object] or str
-            Result of the keepalive operation as a dictionary, or a string with error details.
+            The response, with no data of its own beyond ``success``.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'Keepalive'}
+        # Recording serves up to version 6 and answers 103 to Keepalive at 6.
+        # Version 5 is the one the DSM client sends and the one that answers.
+        req_param = {'version': min(
+            info['maxVersion'], 5), 'method': 'Keepalive'}
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -1836,20 +1879,31 @@ class SurveillanceStation(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    # TODO not working
     def load_settings_in_advanced_tab(self) -> dict[str, object] | str:
         """
-        Load settings from the advanced tab in Surveillance Station.
+        Read the recording policy shown in the advanced tab.
+
+        Returns the retention rules the recording tab uses: the size and count
+        limits, whether the NAS rotates recordings on its own, the format used
+        for downloads, and the progress of a running reindex.
 
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing the advanced settings, or a string with error details.
+            The response. Under ``data``, ``bookmark`` holds the retention block
+            (``num_limit``, ``kept_days``, ``limit_by_size``, the archive path and
+            its validity), ``allowForceRotateBySize``, ``enableForceRotate``,
+            ``forceRotateSize`` and ``forceRotatePercent`` drive the rotation,
+            ``downloadFormat`` is the container used for exports, and
+            ``reindexTaskInfo.progress`` is -1 when no reindex is running.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'LoadAdvanced'}
+        # Recording serves up to 6, but LoadAdvanced stops at 4: version 6
+        # answers 103 and version 4 returns the block described above.
+        req_param = {'version': min(
+            info['maxVersion'], 4), 'method': 'LoadAdvanced'}
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -3479,27 +3533,24 @@ class SurveillanceStation(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    def load_license_data(self,
-                          # TODO not working
-                          num_only: int = None) -> dict[str, object] | str:
+    def load_license_data(self) -> dict[str, object] | str:
         """
-        Load license data from Surveillance Station.
+        Read the licences of the server.
 
-        Parameters
-        ----------
-        num_only : int, optional
-            If set, only the number of licenses will be returned.
+        The call takes no parameters: the UI asks once and gets the whole
+        licence block back.
 
         Returns
         -------
         dict[str, object] or str
-            License data or error details.
+            The response. Under ``data``, ``key_total``, ``key_used`` and
+            ``key_max`` count the licences, ``keyPostponedCnt`` counts the
+            expired ones still running and ``license`` holds the entries.
         """
         api_name = 'SYNO.SurveillanceStation.License'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'],
-                     'method': 'Load', 'num_only': num_only}
+        req_param = {'version': min(info['maxVersion'], 1), 'method': 'Load'}
 
         return self.request_data(api_name, api_path, req_param)
 
@@ -3584,7 +3635,10 @@ class SurveillanceStation(base_api.BaseApi):
                          evtId: int = None,
                          evtItem: int = None,
                          evtMinIntvl: int = None,
-                         Actions: Any = None,
+                         actions: Any = None,
+                         events: Any = None,
+                         multiEvtSetting: Any = None,
+                         multiRuleId: int = None,
                          actSchedule: str = None,
                          Id: int = None,
                          actSrc: int = None,
@@ -3625,8 +3679,14 @@ class SurveillanceStation(base_api.BaseApi):
             Event item.
         evtMinIntvl : int, optional
             Minimum interval between events.
-        Actions : Any, optional
-            List of actions to perform.
+        actions : Any, optional
+            What the rule does, as the list of objects the UI sends.
+        events : Any, optional
+            What triggers the rule, as the list of objects the UI sends.
+        multiEvtSetting : Any, optional
+            How several events combine before the rule fires.
+        multiRuleId : int, optional
+            Identifier the UI groups several rules under.
         actSchedule : str, optional
             Action schedule.
         Id : int, optional
@@ -3664,7 +3724,11 @@ class SurveillanceStation(base_api.BaseApi):
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'Save'}
+        req_param = {'version': min(info['maxVersion'], 3), 'method': 'Save'}
+
+        actions = self._json_param(actions)
+        events = self._json_param(events)
+        multiEvtSetting = self._json_param(multiEvtSetting)
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -5025,25 +5089,28 @@ class SurveillanceStation(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
     def check_addon_status(self,
-                           # TODO to check
                            service: int = None) -> dict[str, object] | str:
         """
-        Check the enable status of a specific add-on in Surveillance Station.
+        Ask whether an add-on finished enabling.
 
         Parameters
         ----------
         service : int, optional
-            The ID of the add-on service to check (to check).
+            The add-on service to ask about, by number. The UI polls service 9
+            after enabling an add-on.
 
         Returns
         -------
         dict[str, object] or str
-            Status information or error details.
+            The response. Under ``data``, ``blDone`` is ``True`` once the
+            service reached the enabled state, which is what the UI waits for.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'],
+        # AddOns serves up to version 2, but CheckEnableDone only exists at 1:
+        # version 2 answers 103.
+        req_param = {'version': min(info['maxVersion'], 1),
                      'method': 'CheckEnableDone'}
 
         for key, val in locals().items():
@@ -5231,28 +5298,72 @@ class SurveillanceStation(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
     def get_analytic_history(self,
-                             camIdList: str = None,
-                             # TODO to check
-                             typeListstring: str = None) -> dict[str, object] | str:
+                             deviceList: Any = None,
+                             type: int = None,
+                             subType: int = None,
+                             fromTime: int = None,
+                             toTime: int = None,
+                             limit: int = None,
+                             start: int = None,
+                             lock: int = None,
+                             specified_type: int = None,
+                             specifiedIntersectType: int = None,
+                             startIdMap: Any = None,
+                             srcId: int = None,
+                             attributes: Any = None,
+                             dayRangeFrom: int = None,
+                             dayRangeTo: int = None
+                             ) -> dict[str, object] | str:
         """
-        Retrieve analytic history for cameras in Surveillance Station.
+        Read the alerts the analytics have raised.
 
         Parameters
         ----------
-        camIdList : str, optional
-            List of camera IDs to retrieve history for.
-        typeListstring : str, optional
-            List of analytic types as a string (to check).
+        deviceList : Any, optional
+            The devices to read, as the UI sends them.
+        type : int, optional
+            Only this kind of alert.
+        subType : int, optional
+            Only this sub kind, when ``type`` is given.
+        fromTime : int, optional
+            Start of the window, as a Unix timestamp.
+        toTime : int, optional
+            End of the window, as a Unix timestamp.
+        limit : int, optional
+            How many alerts to return.
+        start : int, optional
+            Where to start in the list.
+        lock : int, optional
+            Filter by lock state: 0 for all, 1 for locked, 2 for unlocked.
+        specified_type : int, optional
+            The alert type the UI filters on by name.
+        specifiedIntersectType : int, optional
+            How the filters combine.
+        startIdMap : Any, optional
+            Resume a paginated read from the previous answer.
+        srcId : int, optional
+            The source the alerts come from.
+        attributes : Any, optional
+            Additional attributes to filter on.
+        dayRangeFrom : int, optional
+            First day of the window, as days before today.
+        dayRangeTo : int, optional
+            Last day of the window, as days before today.
 
         Returns
         -------
         dict[str, object] or str
-            Analytic history data or error details.
+            The response. Under ``data``, ``history`` holds the alerts,
+            ``total`` counts them and ``auInfo`` describes the sources.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'Enum'}
+        req_param = {'version': min(info['maxVersion'], 1), 'method': 'Enum'}
+
+        deviceList = self._json_param(deviceList)
+        startIdMap = self._json_param(startIdMap)
+        attributes = self._json_param(attributes)
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -7013,6 +7124,7 @@ class SurveillanceStation(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
     def enumerate_controller_list_info(self,
+                                       dsId: int = None,
                                        start: int = None,
                                        limit: int = None,
                                        update: int = None,
@@ -7024,6 +7136,8 @@ class SurveillanceStation(base_api.BaseApi):
 
         Parameters
         ----------
+        dsId : int, optional
+            Controller to read; 0 is the local one.
         start : int, optional
             Start index for pagination.
         limit : int, optional
@@ -8722,6 +8836,7 @@ class SurveillanceStation(base_api.BaseApi):
                              filterEnable: bool = None,
                              filterStatus: int = None,
                              start: int = None,
+                             includeDeleted: bool = None,
                              # TODO not working
                              limit: int = None) -> dict[str, object] | str:
         """
@@ -8739,6 +8854,8 @@ class SurveillanceStation(base_api.BaseApi):
             Filter by status code.
         start : int, optional
             Start index for pagination.
+        includeDeleted : bool, optional
+            Also return the transactions that were removed.
         limit : int, optional
             Maximum number of results to return.
 
@@ -10314,7 +10431,7 @@ class SurveillanceStation(base_api.BaseApi):
                            ids: str = None,
                            ownerDsId: int = None,
                            blOnlyEnableDs: bool = None,
-                           ) -> dict[str, object] | str:  # TODO not working
+                           ) -> dict[str, object] | str:
         """
         Retrieve the list of face detection tasks.
 
@@ -11274,43 +11391,53 @@ class SurveillanceStation(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
     def add_new_bookmark(self,
-                         id: int = None,
-                         eventId: int = None,
-                         cameraId: int = None,
+                         ids: Any = None,
+                         cameraIds: Any = None,
                          archId: int = None,
                          name: str = None,
                          timestamp: Any = None,
-                         comment: str = None,
-                         ) -> dict[str, object] | str:  # TODO not working
+                         endtime: Any = None,
+                         comment: str = None) -> dict[str, object] | str:
         """
-        Add a new bookmark to a recording.
+        Save a bookmark on a recording.
+
+        The panel wraps the name and the comment in quotes when it saves them,
+        and the same is done here, so they arrive as the panel sends them.
 
         Parameters
         ----------
-        id : int, optional
-            ID of the bookmark.
-        eventId : int, optional
-            ID of the associated event.
-        cameraId : int, optional
-            ID of the camera.
+        ids : Any, optional
+            The bookmark being edited, when editing an existing one.
+        cameraIds : Any, optional
+            The camera, or cameras, the bookmark belongs to.
         archId : int, optional
-            ID of the archive.
+            Archive to write to; 0 for the local one.
         name : str, optional
-            Name of the bookmark.
+            Name of the bookmark, written plain.
         timestamp : Any, optional
-            Timestamp for the bookmark.
+            Where the bookmark starts, as a Unix timestamp.
+        endtime : Any, optional
+            Where it ends, when the bookmark covers a range.
         comment : str, optional
-            Comment for the bookmark.
+            Comment shown with the bookmark, written plain.
 
         Returns
         -------
-        dict of str to object or str
-            API response indicating the result of the add operation.
+        dict[str, object] or str
+            The response. Read the bookmark back with :meth:`list_bookmarks`.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Bookmark'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'SaveBookmark'}
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'SaveBookmark'}
+
+        ids = self._json_param(ids)
+        cameraIds = self._json_param(cameraIds)
+        if name is not None:
+            name = json.dumps(name)
+        if comment is not None:
+            comment = json.dumps(comment)
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -11379,6 +11506,2413 @@ class SurveillanceStation(base_api.BaseApi):
         info = self.gen_list[api_name]
         api_path = info['path']
         req_param = {'version': info['maxVersion'], 'method': 'DeleteBookmark'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    # ------------------------------------------------------------------
+    # Recovered from a browser session against DSM 7.4.
+    #
+    # The version each call asks for is the one that session sent, capped at
+    # what the namespace advertises. DSM reports the newest version of a
+    # namespace, not of its individual methods, and a method asked for a
+    # version it does not serve answers 103.
+    # ------------------------------------------------------------------
+
+    def get_apps_status(self,
+                        lang: str = None) -> dict[str, object] | str:
+        """
+        Read the enabled state of each Surveillance Station application.
+
+        Parameters
+        ----------
+        lang : str, optional
+            Language of the status text, as the UI writes it: `'"ita"'`.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``appsStatus`` maps each application
+            name to ``True`` or ``False``, which is how the UI knows what to
+            show.
+        """
+        api_name = 'SYNO.SurveillanceStation.AddOns'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetAppsStatus'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_app_center_apps(self,
+                             includeCMSSync: bool = None
+                             ) -> dict[str, object] | str:
+        """
+        List the packages in App Center.
+
+        Parameters
+        ----------
+        includeCMSSync : bool, optional
+            Also list the packages that come from a CMS host.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``appList`` holds one entry per
+            package with its name, version and install state.
+        """
+        api_name = 'SYNO.SurveillanceStation.AppCenter'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'List'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def app_center_operation(self,
+                             id: int = None,
+                             operation: str = None) -> dict[str, object] | str:
+        """
+        Install, enable, disable or remove a package.
+
+        This changes the installed packages.
+
+        Parameters
+        ----------
+        id : int, optional
+            Identifier of the package, from :meth:`list_app_center_apps`.
+        operation : str, optional
+            What to do with it: install, enable, disable or remove, as the UI
+            names it.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It reports that the operation was accepted; the
+            package state is read back with :meth:`list_app_center_apps`.
+        """
+        api_name = 'SYNO.SurveillanceStation.AppCenter'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Operation'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_audio_patterns(self,
+                            blGetSortInfo: bool = None,
+                            blReset: bool = None) -> dict[str, object] | str:
+        """
+        List the audio patterns audio detection can listen for.
+
+        Parameters
+        ----------
+        blGetSortInfo : bool, optional
+            Also return the current sort order.
+        blReset : bool, optional
+            Drop the saved sort order before answering.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``audioPattern`` lists the patterns
+            the audio detection can be told to listen for, and ``total`` counts
+            them.
+        """
+        api_name = 'SYNO.SurveillanceStation.AudioPattern'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'List'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def delete_camera(self,
+                      idList: Any = None,
+                      keepRecording: bool = None,
+                      blIncludeDeletedCam: bool = None
+                      ) -> dict[str, object] | str:
+        """
+        Remove cameras from Surveillance Station.
+
+        This removes cameras from Surveillance Station.
+
+        Parameters
+        ----------
+        idList : Any, optional
+            One camera id or a list of them.
+        keepRecording : bool, optional
+            Keep the recordings of the deleted cameras.
+        blIncludeDeletedCam : bool, optional
+            Count already removed cameras when resolving the ids.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. The camera disappears from :meth:`get_camera_info`
+            and from the live view; its recordings stay or go depending on
+            ``keepRecording``.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 9),
+                     'method': 'Delete'}
+
+        idList = self._json_param(idList)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def enum_filter_data(self) -> dict[str, object] | str:
+        """
+        List the values the camera list can be filtered by.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, the lists of values the camera list
+            can be filtered by: ``analytics``, ``fisheye``, ``audio`` and the
+            rest.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 8),
+                     'method': 'EnumFilterData'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def custom_detection_ext_device_enum(self,
+                                         ds_id: int = None,
+                                         camera_id: int = None
+                                         ) -> dict[str, object] | str:
+        """
+        List the external devices a camera can trigger.
+
+        Parameters
+        ----------
+        ds_id : int, optional
+            Recording server id; 0 is the local one.
+        camera_id : int, optional
+            Camera whose schedule is being edited.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``detection_device`` and ``device``
+            list the external devices the camera can trigger, with their
+            ``index``.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera.Schedule.CustomDetection'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'ExtDeviceEnum'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def batch_add_progress_done(self,
+                                pid: int = None,
+                                camIdList: Any = None
+                                ) -> dict[str, object] | str:
+        """
+        Close the add-cameras wizard process.
+
+        This ends a wizard session.
+
+        Parameters
+        ----------
+        pid : int, optional
+            Process id the wizard handed out.
+        camIdList : Any, optional
+            Cameras the wizard created, as ids or a list of them.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It closes the wizard process; the cameras it added
+            are then in :meth:`get_camera_info`.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'BatAddProgressDone'}
+
+        camIdList = self._json_param(camIdList)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def batch_add_check(self,
+                        camDSList: Any = None) -> dict[str, object] | str:
+        """
+        Ask the wizard whether the cameras it holds can be added.
+
+        It changes nothing on its own; the wizard uses the answer to continue.
+
+        Parameters
+        ----------
+        camDSList : Any, optional
+            The cameras the wizard is about to add, with the recording server
+            for each.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It tells whether the cameras can be added as they
+            are, or whether one of them clashes with something already
+            configured.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 3),
+                     'method': 'CamBatAddCheck'}
+
+        camDSList = self._json_param(camDSList)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def batch_add_save_easy(self,
+                            camGeneralParams: Any = None,
+                            camDevDependentParamsList: Any = None,
+                            SkipStoragePathExistCheck: bool = None
+                            ) -> dict[str, object] | str:
+        """
+        Add the cameras the wizard is holding.
+
+        This adds cameras.
+
+        Parameters
+        ----------
+        camGeneralParams : Any, optional
+            The settings shared by the cameras being added.
+        camDevDependentParamsList : Any, optional
+            The settings that depend on the camera model, one entry per camera.
+        SkipStoragePathExistCheck : bool, optional
+            Add them even if the storage path is already taken.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. The cameras appear in :meth:`get_camera_info` once it
+            comes back successful.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CamBatAddSaveEasy'}
+
+        camGeneralParams = self._json_param(camGeneralParams)
+        camDevDependentParamsList = self._json_param(camDevDependentParamsList)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_batch_save_progress(self,
+                                pid: int = None) -> dict[str, object] | str:
+        """
+        Read how far the add-cameras wizard has gone.
+
+        Parameters
+        ----------
+        pid : int, optional
+            Process id the wizard handed out.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It reports how far the wizard has gone; a process id
+            from a wizard that already finished answers with an error.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetBatSaveProgress'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_batch_verify_info(self,
+                              pid: int = None,
+                              offset: int = None) -> dict[str, object] | str:
+        """
+        Read the verdict of a batch camera verification.
+
+        Parameters
+        ----------
+        pid : int, optional
+            Process id of a verification started with
+            :meth:`start_batch_verify`.
+        offset : int, optional
+            Where to resume reading the result list.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``verifyStatus`` says whether the
+            check is still running, ``camVerifyCount`` counts the cameras and
+            ``resultList`` holds one verdict per camera.
+        """
+        api_name = 'SYNO.SurveillanceStation.CameraCap'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CamBatAddVerifyGetInfo'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def start_batch_verify(self,
+                           blAuthByDefUserPass: bool = None,
+                           blGetSnapShot: bool = None
+                           ) -> dict[str, object] | str:
+        """
+        Start verifying the cameras about to be added.
+
+        It starts a verification run on the cameras being added.
+
+        Parameters
+        ----------
+        blAuthByDefUserPass : bool, optional
+            Try the camera's default user and password first.
+        blGetSnapShot : bool, optional
+            Also take a snapshot as proof the camera answers.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data`` there is a ``pid`` to poll with
+            :meth:`get_batch_verify_info`.
+        """
+        api_name = 'SYNO.SurveillanceStation.CameraCap'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CamBatAddVerifyStart'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_camera_capabilities(self,
+                                vendor: str = None,
+                                model: str = None,
+                                channel: int = None,
+                                firmware: str = None,
+                                camId: int = None,
+                                blAppendCamId: bool = None
+                                ) -> dict[str, object] | str:
+        """
+        Read what a camera model supports.
+
+        Parameters
+        ----------
+        vendor : str, optional
+            Camera vendor, as the camera reports it.
+        model : str, optional
+            Camera model.
+        channel : int, optional
+            Channel number on multi-lens cameras.
+        firmware : str, optional
+            Firmware version, when it changes what the camera can do.
+        camId : int, optional
+            Camera id, to read the capabilities of a camera already added.
+        blAppendCamId : bool, optional
+            Repeat the camera id in every capability entry.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``camCap`` lists what the camera
+            supports: audio, PTZ, motion detection and the rest.
+        """
+        api_name = 'SYNO.SurveillanceStation.CameraCap'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CamCap'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_camera_capabilities(self,
+                                 camList: Any = None
+                                 ) -> dict[str, object] | str:
+        """
+        Read what each camera in a list supports.
+
+        Parameters
+        ----------
+        camList : Any, optional
+            The cameras to ask about, with the vendor, model, ip and port of
+            each.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``camCapList`` holds the capabilities
+            of each camera in the list, in the same order.
+        """
+        api_name = 'SYNO.SurveillanceStation.CameraCap'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CamCapList'}
+
+        camList = self._json_param(camList)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_detection_event_setting(self) -> dict[str, object] | str:
+        """
+        Read the archive policy of detection events.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``log_archive_cfg`` is the archive
+            policy: how many days of detection events to keep and where they
+            are written.
+        """
+        api_name = 'SYNO.SurveillanceStation.DetectionEvent'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetSetting'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def detection_event_migrating_status(self) -> dict[str, object] | str:
+        """
+        Ask whether detection events are being moved.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``blMigrating`` is ``True`` while
+            detection events are being moved to another volume.
+        """
+        api_name = 'SYNO.SurveillanceStation.DetectionEvent'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'MigratingStatus'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def set_detection_event_setting(self,
+                                    log_archive_cfg: Any = None
+                                    ) -> dict[str, object] | str:
+        """
+        Write the archive policy of detection events.
+
+        This changes where detection events are archived and for how long.
+
+        Parameters
+        ----------
+        log_archive_cfg : Any, optional
+            The archive policy to write: ``kept_days`` and ``archive_path``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read it back with
+            :meth:`get_detection_event_setting`.
+        """
+        api_name = 'SYNO.SurveillanceStation.DetectionEvent'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'SetSetting'}
+
+        log_archive_cfg = self._json_param(log_archive_cfg)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def event_center_capability(self) -> dict[str, object] | str:
+        """
+        List the filters the event center can offer.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``event_types`` and ``object_types``
+            list the filters the event center can offer.
+        """
+        api_name = 'SYNO.SurveillanceStation.EventCenter.Event'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Capability'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_event_center_events(self,
+                                 camera_ids: Any = None,
+                                 start_time: int = None,
+                                 end_time: int = None,
+                                 event_type: int = None,
+                                 locked_only: bool = None,
+                                 order_by_start_time: int = None,
+                                 limit: int = None) -> dict[str, object] | str:
+        """
+        List the recorded events of the cameras in a window.
+
+        Parameters
+        ----------
+        camera_ids : Any, optional
+            One camera id or a list of them.
+        start_time : int, optional
+            Start of the window, as a Unix timestamp.
+        end_time : int, optional
+            End of the window, as a Unix timestamp.
+        event_type : int, optional
+            Only this kind of event, when given.
+        locked_only : bool, optional
+            Only the events that are locked against deletion.
+        order_by_start_time : int, optional
+            1 orders the answer by time, 0 keeps the stored order.
+        limit : int, optional
+            How many events to return.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data`` the events are grouped by camera id,
+            so the answer is a mapping from id to a list of events.
+        """
+        api_name = 'SYNO.SurveillanceStation.EventCenter.Event'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'List'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def load_fisheye(self,
+                     camIdList: Any = None) -> dict[str, object] | str:
+        """
+        Read the dewarping regions of fisheye cameras.
+
+        Parameters
+        ----------
+        camIdList : Any, optional
+            One fisheye camera id or a list of them.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``feRegionList`` holds the dewarping
+            regions configured for each camera.
+        """
+        api_name = 'SYNO.SurveillanceStation.Fisheye'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Load'}
+
+        camIdList = self._json_param(camIdList)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def enum_ip_speakers(self) -> dict[str, object] | str:
+        """
+        List the IP speakers paired with this server.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It lists the IP speakers paired with this server. The
+            answer depends on the IP Speaker package being installed and
+            running: with the package stopped DSM reports the call as
+            unsupported.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Enum'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def enum_ip_speaker_groups(self) -> dict[str, object] | str:
+        """
+        List the IP speaker groups.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It lists the speaker groups configured on this
+            server, and is subject to the same package as
+            :meth:`enum_ip_speakers`.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker.Group'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Enum'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_counting_task_groups(self) -> dict[str, object] | str:
+        """
+        List the IVA counting task groups.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``task`` holds one entry per counting
+            task and ``total`` counts them.
+        """
+        api_name = 'SYNO.SurveillanceStation.IVA.CountingTaskGroup'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'List'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_login_info(self) -> dict[str, object] | str:
+        """
+        Read which user is logged in and on which server.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data`` it reports the server serial, the
+            Surveillance Station version, the current time and who is logged
+            in.
+        """
+        api_name = 'SYNO.SurveillanceStation.Info'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetLoginInfo'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_layouts(self,
+                     appType: int = None,
+                     blIncludePlaybackPriv: bool = None
+                     ) -> dict[str, object] | str:
+        """
+        List the saved layouts.
+
+        Parameters
+        ----------
+        appType : int, optional
+            Which client asks: 0 for the desktop one.
+        blIncludePlaybackPriv : bool, optional
+            Also return the layouts that only apply to playback.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``layout`` holds one entry per saved
+            layout with its cameras.
+        """
+        api_name = 'SYNO.SurveillanceStation.Layout'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 2),
+                     'method': 'List'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def batch_check_license_quota(self,
+                                  camList: Any = None
+                                  ) -> dict[str, object] | str:
+        """
+        Ask how many licences a list of cameras needs.
+
+        Parameters
+        ----------
+        camList : Any, optional
+            The cameras about to be added, with vendor, model, ip and port.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``licenseNeeded`` counts the licences
+            the cameras need, ``licenseAvailable`` what is left and
+            ``ServersList`` says which server has room.
+        """
+        api_name = 'SYNO.SurveillanceStation.License'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'BatCheckQuota'}
+
+        camList = self._json_param(camList)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def add_log_from_plugin(self,
+                            itemId: int = None,
+                            logType: int = None,
+                            param1: str = None,
+                            param2: str = None,
+                            param3: str = None,
+                            param4: str = None) -> dict[str, object] | str:
+        """
+        Write an entry in the Surveillance Station log.
+
+        This writes a line in the system log.
+
+        Parameters
+        ----------
+        itemId : int, optional
+            Identifier of the add-on the message comes from.
+        logType : int, optional
+            Severity of the message, as the log page shows it.
+        param1 : str, optional
+            First value of the message template.
+        param2 : str, optional
+            Second value of the message template.
+        param3 : str, optional
+            Third value of the message template.
+        param4 : str, optional
+            Fourth value of the message template.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It confirms the entry was written; the message then
+            shows in the Surveillance Station log.
+        """
+        api_name = 'SYNO.SurveillanceStation.Log'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 2),
+                     'method': 'AddLogFromPlugin'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def save_personal_image(self,
+                            clientType: int = None,
+                            data: Any = None) -> dict[str, object] | str:
+        """
+        Store the image settings of the client.
+
+        This changes the stored personal settings of the client.
+
+        Parameters
+        ----------
+        clientType : int, optional
+            Which client saved the image.
+        data : Any, optional
+            The image settings the client keeps.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. It confirms the client settings were stored.
+        """
+        api_name = 'SYNO.SurveillanceStation.PersonalSettings.Image'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Save'}
+
+        data = self._json_param(data)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def preload_camera_model_capabilities(self,
+                                          blAppendCamId: bool = None
+                                          ) -> dict[str, object] | str:
+        """
+        Read the capabilities known for each camera model.
+
+        Parameters
+        ----------
+        blAppendCamId : bool, optional
+            Repeat the camera id in every capability entry.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``camCap`` lists what each known
+            camera model can do, so the UI can preload the forms before a
+            camera is reached. The answer is large: a few megabytes with the
+            models this server knows.
+        """
+        api_name = 'SYNO.SurveillanceStation.Preload'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CamModelCapPreload'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_bookmarks(self,
+                       content: Any = None,
+                       limit: int = None,
+                       start: int = None,
+                       timestamp: int = None,
+                       endtime: int = None,
+                       lock: int = None,
+                       dayRangeFrom: int = None,
+                       dayRangeTo: int = None,
+                       archId: int = None,
+                       blOverLapped: bool = None,
+                       mergelist: bool = None,
+                       keyword: str = None,
+                       startIdMap: Any = None) -> dict[str, object] | str:
+        """
+        List the bookmarks of the cameras in a window.
+
+        Parameters
+        ----------
+        content : Any, optional
+            The cameras whose bookmarks to read, as ``[{"dsId": 0, "cameraIds":
+            "2"}]``.
+        limit : int, optional
+            How many bookmarks to return.
+        start : int, optional
+            Where to start in the list.
+        timestamp : int, optional
+            Start of the window, as a Unix timestamp; 0 for no lower bound.
+        endtime : int, optional
+            End of the window; 0 for no upper bound.
+        lock : int, optional
+            Filter by lock state: 0 for all, 1 for locked, 2 for unlocked.
+        dayRangeFrom : int, optional
+            First day of the window, as days before today.
+        dayRangeTo : int, optional
+            Last day of the window, as days before today.
+        archId : int, optional
+            Archive to read; 0 for the local one.
+        blOverLapped : bool, optional
+            Include bookmarks whose windows overlap.
+        mergelist : bool, optional
+            Merge the results of several cameras in one list.
+        keyword : str, optional
+            Only bookmarks whose name or comment contains this word.
+        startIdMap : Any, optional
+            Resume a paginated read, from the ``startIdMap`` of the previous
+            answer.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data`` there is one list of bookmarks, and
+            ``total`` counts them.
+        """
+        api_name = 'SYNO.SurveillanceStation.Recording.Bookmark'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 2),
+                     'method': 'ListBookmark'}
+
+        content = self._json_param(content)
+        startIdMap = self._json_param(startIdMap)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_shares(self,
+                    sharePriv: int = None) -> dict[str, object] | str:
+        """
+        List the shares Surveillance Station can write to.
+
+        Parameters
+        ----------
+        sharePriv : int, optional
+            Which shares to list, by privilege level: 3 returns all of them.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``sharelist`` holds the shares
+            Surveillance Station can write to, with ``total`` counting them.
+        """
+        api_name = 'SYNO.SurveillanceStation.Share'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'List'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_recording_shares(self,
+                              dsId: int = None,
+                              blIncldMigrating: bool = None,
+                              blIncldEncUnmount: bool = None,
+                              blIncldRemoteAbnormal: bool = None
+                              ) -> dict[str, object] | str:
+        """
+        List the shares used for recordings, with their state.
+
+        Parameters
+        ----------
+        dsId : int, optional
+            Recording server id; omit for the local one.
+        blIncldMigrating : bool, optional
+            Also list the shares that are being migrated.
+        blIncldEncUnmount : bool, optional
+            Also list encrypted shares that are currently unmounted.
+        blIncldRemoteAbnormal : bool, optional
+            Also list remote shares that are unreachable.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``sharelist`` holds the shares used
+            for recordings, with their state and ``total``.
+        """
+        api_name = 'SYNO.SurveillanceStation.Share'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'ListRecShare'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_firmware_info(self) -> dict[str, object] | str:
+        """
+        Read the installed firmware and the offered update.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``basicInfo`` describes the installed
+            firmware and ``upgradeInfo`` the update DSM offers, if any.
+        """
+        api_name = 'SYNO.SurveillanceStation.System'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetFirmwareInfo'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_system_info(self) -> dict[str, object] | str:
+        """
+        Read the machine the package runs on.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data`` it reports the machine: cpu family,
+            series and vendor, core count, clock speed and the package version.
+        """
+        api_name = 'SYNO.SurveillanceStation.System'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Info'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_system_time(self) -> dict[str, object] | str:
+        """
+        Read the server time.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``list`` holds the server time, which
+            is what the event windows are compared against.
+        """
+        api_name = 'SYNO.SurveillanceStation.System'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'TimeGet'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_alert_advanced_setting(self) -> dict[str, object] | str:
+        """
+        Read the advanced settings of the alert panel.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``: whether the panel pops up, whether a
+            beep sounds and for how long, and whether the log and the recording
+            rotate by number or by size.
+        """
+        api_name = 'SYNO.SurveillanceStation.Alert.Setting'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetAdvSetting'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def set_camera_parameter(self,
+                             camId: int = None,
+                             volume: int = None) -> dict[str, object] | str:
+        """
+        Write a camera parameter that is not part of its configuration.
+
+        Each parameter travels as its own field, not inside a block: this
+        method exposes ``volume``, the one the session showed.
+
+        Parameters
+        ----------
+        camId : int, optional
+            The camera to change.
+        volume : int, optional
+            Volume of the audio the camera plays, from 0 to 100.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read the value back with :meth:`get_camera_info`.
+        """
+        api_name = 'SYNO.SurveillanceStation.Camera'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 8),
+                     'method': 'SetParameter'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_hybrid_login_info(self) -> dict[str, object] | str:
+        """
+        Read where the client is sent to log in.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``redirect_to`` holds the address of
+            the cloud page this NAS hands the client over to.
+        """
+        api_name = 'SYNO.SurveillanceStation.Hybrid'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetLoginInfo'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def enum_io_module_log(self,
+                           offset: int = None,
+                           limit: int = None,
+                           dsId: int = None,
+                           srcType: int = None,
+                           ioModuleIds: str = None,
+                           port: str = None,
+                           from_time: int = None,
+                           to: int = None,
+                           eventType: str = None,
+                           keyword: str = None,
+                           blTotalCntOnly: bool = None) -> dict[str, object] | str:
+        """
+        Read the log of the I/O modules.
+
+        Parameters
+        ----------
+        offset : int, optional
+            Where to start.
+        limit : int, optional
+            How many entries to return.
+        dsId : int, optional
+            The Recording Server to read; 0 is the local one.
+        srcType : int, optional
+            The kind of source that wrote the entry.
+        ioModuleIds : str, optional
+            Comma separated identifiers of the modules to read.
+        port : str, optional
+            Port of the module, to narrow the search.
+        from_time : int, optional
+            Start of the interval, as a Unix timestamp. The field is sent to
+            the server as ``from``.
+        to : int, optional
+            End of the interval, as a Unix timestamp.
+        eventType : str, optional
+            Event type to keep, as the UI names them.
+        keyword : str, optional
+            Text the entry must contain.
+        blTotalCntOnly : bool, optional
+            Count the entries instead of returning them.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``logs`` holds the entries, newest
+            first.
+        """
+        api_name = 'SYNO.SurveillanceStation.IOModule'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'EnumLog'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param',
+                           'from_time']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        if from_time is not None:
+            req_param['from'] = from_time
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_io_module_archive_setting(self) -> dict[str, object] | str:
+        """
+        Read how the I/O module log is archived.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``log_archive_cfg`` holds the
+            retention: how many days and how much space, and where the archive
+            is written.
+        """
+        api_name = 'SYNO.SurveillanceStation.IOModule'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetArchiveSetting'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def count_io_module_log_by_category(self,
+                                        blTotalCntOnly: bool = None,
+                                        dateFmt: str = None,
+                                        dsId: int = None,
+                                        srcType: int = None,
+                                        ioModuleIds: str = None,
+                                        port: str = None,
+                                        from_time: int = None,
+                                        to: int = None,
+                                        eventType: str = None,
+                                        keyword: str = None,
+                                        limit: int = None,
+                                        timezoneOffset: int = None) -> dict[str, object] | str:
+        """
+        Count the I/O module log, grouped by day and by module.
+
+        Parameters
+        ----------
+        blTotalCntOnly : bool, optional
+            Count everything, without the per day table.
+        dateFmt : str, optional
+            Format the dates are keyed by, for example ``d/m/Y``.
+        dsId : int, optional
+            The Recording Server to read; 0 is the local one.
+        srcType : int, optional
+            The kind of source that wrote the entry.
+        ioModuleIds : str, optional
+            Comma separated identifiers of the modules to count.
+        port : str, optional
+            Port of the module, to narrow the count.
+        from_time : int, optional
+            Start of the interval, as a Unix timestamp. The field is sent to
+            the server as ``from``.
+        to : int, optional
+            End of the interval, as a Unix timestamp.
+        eventType : str, optional
+            Event type to keep, as the UI names them.
+        keyword : str, optional
+            Text the entry must contain.
+        limit : int, optional
+            Stop after this many groups; 0 for no limit.
+        timezoneOffset : int, optional
+            Offset of the client timezone, in minutes.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``: ``total``, the per day table in
+            ``date``, the per module table in ``iomodule_name``, and
+            ``recCntTmstmp`` with when the count was made.
+        """
+        api_name = 'SYNO.SurveillanceStation.IOModule'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'LogCountByCategory'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param',
+                           'from_time']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        if from_time is not None:
+            req_param['from'] = from_time
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def set_io_module_archive_setting(self,
+                                      log_archive_cfg: Any = None) -> dict[str, object] | str:
+        """
+        Write how the I/O module log is archived.
+
+        Parameters
+        ----------
+        log_archive_cfg : Any, optional
+            The retention block, as :meth:`get_io_module_archive_setting`
+            returns it.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read it back with
+            :meth:`get_io_module_archive_setting`.
+        """
+        api_name = 'SYNO.SurveillanceStation.IOModule'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'SetArchiveSetting'}
+
+        log_archive_cfg = self._json_param(log_archive_cfg)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def count_ip_speaker_by_category(self,
+                                     start: int = None,
+                                     limit: int = None,
+                                     blIncludeDeleted: bool = None,
+                                     needMask: bool = None,
+                                     dateFmt: str = None) -> dict[str, object] | str:
+        """
+        Count the IP speakers by state.
+
+        Parameters
+        ----------
+        start : int, optional
+            Where to start.
+        limit : int, optional
+            How many groups to return; 0 for no limit.
+        blIncludeDeleted : bool, optional
+            Also count the speakers that were removed.
+        needMask : bool, optional
+            Return the counts without the labels.
+        dateFmt : str, optional
+            Format the dates are keyed by.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``total`` and ``ipspeaker_status``,
+            the count for each state.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CountByCategory'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def delete_ip_speaker(self,
+                          ipSpeakerIds: str = None) -> dict[str, object] | str:
+        """
+        Remove one or more IP speakers.
+
+        Parameters
+        ----------
+        ipSpeakerIds : str, optional
+            Comma separated identifiers of the speakers to remove.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read the list back with :meth:`enum_ip_speakers`.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Delete'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def disable_ip_speaker(self,
+                           ipSpeakerIds: str = None) -> dict[str, object] | str:
+        """
+        Disable one or more IP speakers, without removing them.
+
+        Parameters
+        ----------
+        ipSpeakerIds : str, optional
+            Comma separated identifiers of the speakers to disable.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read the list back with :meth:`enum_ip_speakers`.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Disable'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def enum_ip_speaker_vendor_model(self) -> dict[str, object] | str:
+        """
+        List the speaker vendors and models the server knows.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``speaker`` holds one entry per
+            vendor and model, the pairs :meth:`get_ip_speaker_capabilities`
+            takes.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'EnumVendorModel'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_ip_speaker_capabilities(self,
+                                    vendor: str = None,
+                                    model: str = None) -> dict[str, object] | str:
+        """
+        Read what a speaker model can do.
+
+        Parameters
+        ----------
+        vendor : str, optional
+            Vendor of the speaker, as the list reports it.
+        model : str, optional
+            Model of the speaker, as the list reports it.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``speakerCap`` holds the audio
+            formats, whether it has an output, and the format it uses by
+            default.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetCap'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def save_ip_speaker(self,
+                        id: int = None,
+                        dsId: int = None,
+                        actFromHost: bool = None,
+                        name: str = None,
+                        ip: str = None,
+                        port: int = None,
+                        vendor: str = None,
+                        model: str = None,
+                        audioCodec: int = None,
+                        userName: str = None,
+                        sipId: str = None,
+                        isKeepOutputSetting: bool = None,
+                        audioOutGain: int = None,
+                        isPairedCamEnabled: bool = None,
+                        pairedCamId: int = None,
+                        liveviewAudioSource: str = None,
+                        timeServer: str = None) -> dict[str, object] | str:
+        """
+        Create an IP speaker, or save the changes to one.
+
+        The UI also sends ``__cIpHeRtExT``, the password encrypted with a
+        public key from the server. That field is generated in the browser and
+        is not exposed here.
+
+        Parameters
+        ----------
+        id : int, optional
+            The speaker to edit; 0 creates a new one.
+        dsId : int, optional
+            The Recording Server that owns it; 0 is the local one.
+        actFromHost : bool, optional
+            Whether the actions of the host reach the speaker.
+        name : str, optional
+            Name shown in the list.
+        ip : str, optional
+            Address of the speaker.
+        port : int, optional
+            Port the speaker answers on.
+        vendor : str, optional
+            Vendor of the speaker.
+        model : str, optional
+            Model of the speaker.
+        audioCodec : int, optional
+            Codec to send, as the capability list numbers them.
+        userName : str, optional
+            User the speaker answers to.
+        sipId : str, optional
+            SIP identifier, when the speaker is reached over SIP.
+        isKeepOutputSetting : bool, optional
+            Keep the output settings of the speaker.
+        audioOutGain : int, optional
+            Gain of the audio output.
+        isPairedCamEnabled : bool, optional
+            Whether the speaker is paired with a camera.
+        pairedCamId : int, optional
+            The camera it is paired with.
+        liveviewAudioSource : str, optional
+            Where the live view takes its audio from.
+        timeServer : str, optional
+            Time server the speaker is pointed at.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``id`` of the speaker and
+            ``ipSpeakers`` with the list as it reads after the save.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Save'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def delete_ip_speaker_broadcast(self,
+                                    ids: str = None) -> dict[str, object] | str:
+        """
+        Remove one or more speaker broadcasts.
+
+        Parameters
+        ----------
+        ids : str, optional
+            Comma separated identifiers of the broadcasts to remove.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read the list back with
+            :meth:`enum_ip_speaker_broadcasts`.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker.Broadcast'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Delete'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def enum_ip_speaker_broadcasts(self) -> dict[str, object] | str:
+        """
+        List the broadcasts waiting to be played.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``ipSpeakerBroadcast`` holds the
+            broadcast tasks.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker.Broadcast'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Enum'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def save_ip_speaker_broadcast(self,
+                                  ipSpeakerBroadcast: Any = None) -> dict[str, object] | str:
+        """
+        Queue a broadcast on the IP speakers.
+
+        Parameters
+        ----------
+        ipSpeakerBroadcast : Any, optional
+            The broadcast, as the UI builds it.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``ipSpeakerBroadcast`` with the list
+            as it reads after the save.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker.Broadcast'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Save'}
+
+        ipSpeakerBroadcast = self._json_param(ipSpeakerBroadcast)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def update_ip_speaker_broadcast_status(self,
+                                           ids: str = None,
+                                           status: int = None) -> dict[str, object] | str:
+        """
+        Change the state of a broadcast.
+
+        Parameters
+        ----------
+        ids : str, optional
+            Comma separated identifiers of the broadcasts to change.
+        status : int, optional
+            The state to set.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read it back with :meth:`enum_ip_speaker_broadcasts`.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker.Broadcast'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'UpdateStatus'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def delete_ip_speaker_group(self,
+                                grpIds: str = None) -> dict[str, object] | str:
+        """
+        Remove one or more speaker groups.
+
+        Parameters
+        ----------
+        grpIds : str, optional
+            Comma separated identifiers of the groups to remove.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read the list back with
+            :meth:`enum_ip_speaker_groups`.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker.Group'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Delete'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def save_ip_speaker_group(self,
+                              id: int = None,
+                              name: str = None,
+                              description: str = None,
+                              pairedCamId: int = None,
+                              grpIpSpeakers: Any = None) -> dict[str, object] | str:
+        """
+        Create a group of IP speakers, or save the changes to one.
+
+        Parameters
+        ----------
+        id : int, optional
+            The group to edit; 0 creates a new one.
+        name : str, optional
+            Name of the group.
+        description : str, optional
+            Line shown under the name.
+        pairedCamId : int, optional
+            Camera the group is bound to, when it is.
+        grpIpSpeakers : Any, optional
+            The speakers that belong to the group.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``ipSpeakerGrps`` with the list as it
+            reads after the save.
+        """
+        api_name = 'SYNO.SurveillanceStation.IPSpeaker.Group'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Save'}
+
+        grpIpSpeakers = self._json_param(grpIpSpeakers)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def load_personal_layout_setting(self,
+                                     client_type: int = None) -> dict[str, object] | str:
+        """
+        Read the layout preferences of the client.
+
+        Parameters
+        ----------
+        client_type : int, optional
+            The client whose layout is read; 0 is the desktop one.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, which panels are shown, whether the
+            viewers are kept in step, and the options of the widgets.
+        """
+        api_name = 'SYNO.SurveillanceStation.PersonalSettings.Layout'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'LoadSetting'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def save_personal_layout_setting(self,
+                                     lastLayoutId: int = None,
+                                     client_type: int = None) -> dict[str, object] | str:
+        """
+        Write the layout preferences of the client.
+
+        Parameters
+        ----------
+        lastLayoutId : int, optional
+            The layout that was open when the client closed.
+        client_type : int, optional
+            The client the setting belongs to; 0 is the desktop one.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, the settings as they read after the
+            save.
+        """
+        api_name = 'SYNO.SurveillanceStation.PersonalSettings.Layout'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'SaveSetting'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_recording_label_setting(self,
+                                    eventType: int = None) -> dict[str, object] | str:
+        """
+        Read the labels the recordings of an event type carry.
+
+        Parameters
+        ----------
+        eventType : int, optional
+            The event type whose labels are read; 0 asks for all.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``setting`` holds one entry per
+            label.
+        """
+        api_name = 'SYNO.SurveillanceStation.Recording'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 5),
+                     'method': 'GetLabelSetting'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_recording_thumbnail(self,
+                                eventInfo: Any = None) -> dict[str, object] | str:
+        """
+        Read the thumbnail of one or more recordings.
+
+        The image arrives inside the JSON, not as a file: decode the string to
+        get the bytes.
+
+        Parameters
+        ----------
+        eventInfo : Any, optional
+            The recordings to draw: a list of objects with ``cameraId``,
+            ``archId``, ``mountId``, ``startTime`` and ``endTime``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, one entry per recording, with
+            ``thumbnail`` holding the image as base64 JPEG.
+        """
+        api_name = 'SYNO.SurveillanceStation.Recording'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 5),
+                     'method': 'GetThumbnail'}
+
+        eventInfo = self._json_param(eventInfo)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param,
+                                 method='post')
+
+    def search_available_dates(self,
+                               start: int = None,
+                               day_count: int = None,
+                               timezoneOffset: int = None,
+                               dstInfo: str = None,
+                               UserId: int = None,
+                               content: str = None) -> dict[str, object] | str:
+        """
+        Read which days hold recordings, for the calendar of the picker.
+
+        Parameters
+        ----------
+        start : int, optional
+            First day of the range, as a Unix timestamp.
+        day_count : int, optional
+            How many days the range covers.
+        timezoneOffset : int, optional
+            Offset of the client timezone, in minutes.
+        dstInfo : str, optional
+            Whether the client is in daylight saving time, as JSON text, for
+            example ``{"isDst": false}``.
+        UserId : int, optional
+            The user whose recordings are searched.
+        content : str, optional
+            The cameras to search, as the picker sends them: the JSON list of
+            ``dsId``, ``mountId`` and camera identifiers, quoted once more. A
+            bare JSON list makes the server answer 502.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``available_day`` lists the days that
+            hold recordings and ``search_time`` the moment they were searched.
+        """
+        api_name = 'SYNO.SurveillanceStation.RecordingPicker'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'SearchAvaiDate'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param,
+                                 method='post')
+
+    def check_share_privilege(self,
+                              shareName: str = None) -> dict[str, object] | str:
+        """
+        Read what the logged in user may do on a share.
+
+        Parameters
+        ----------
+        shareName : str, optional
+            Name of the share, as it appears in the list.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``blAdmin`` and ``blWritable``.
+        """
+        api_name = 'SYNO.SurveillanceStation.Share'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CheckSharePriv'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_share_usage(self,
+                         ShareId: int = None) -> dict[str, object] | str:
+        """
+        Read how much space each share takes.
+
+        Parameters
+        ----------
+        ShareId : int, optional
+            The share to measure; -1 asks for all of them.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``usage`` holds one entry per share.
+        """
+        api_name = 'SYNO.SurveillanceStation.Share'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'ListShareUsage'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def snapshot_migrating_status(self) -> dict[str, object] | str:
+        """
+        Read whether the snapshots are being moved to another volume.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``blMigrating`` is true while the
+            move runs.
+        """
+        api_name = 'SYNO.SurveillanceStation.SnapShot'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'MigratingStatus'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def set_sort_order(self,
+                       moduleName: str = None,
+                       sortInfo: str = None) -> dict[str, object] | str:
+        """
+        Save the order a client sorts a list by.
+
+        Parameters
+        ----------
+        moduleName : str, optional
+            The page whose order is saved, for example ``export``.
+        sortInfo : str, optional
+            Column and direction, as ``id,asc``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. The order is per user and per page: it comes back the
+            next time the client opens that page.
+        """
+        api_name = 'SYNO.SurveillanceStation.Sort'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Set'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def list_task_queue(self,
+                        isReading: bool = None,
+                        nonRecMode: bool = None) -> dict[str, object] | str:
+        """
+        Read the tasks that are waiting.
+
+        Parameters
+        ----------
+        isReading : bool, optional
+            Report the tasks that are being read rather than run.
+        nonRecMode : bool, optional
+            Leave out the recording tasks.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, the tasks and the count of cameras
+            that are not recording.
+        """
+        api_name = 'SYNO.SurveillanceStation.TaskQueue'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'List'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def clear_task_queue(self) -> dict[str, object] | str:
+        """
+        Empty the queue of waiting tasks.
+
+        Everything waiting is dropped: the exports and the moves that were
+        queued do not run.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read the queue back with :meth:`list_task_queue`.
+        """
+        api_name = 'SYNO.SurveillanceStation.TaskQueue'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'Clear'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def count_transaction_devices_by_category(self,
+                                              start: int = None,
+                                              limit: int = None,
+                                              needMask: bool = None,
+                                              dateFmt: str = None) -> dict[str, object] | str:
+        """
+        Count the point of sale devices by state.
+
+        Parameters
+        ----------
+        start : int, optional
+            Where to start.
+        limit : int, optional
+            How many groups to return; 0 for no limit.
+        needMask : bool, optional
+            Return the counts without the labels.
+        dateFmt : str, optional
+            Format the dates are keyed by.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``total`` and ``pos_status``, the
+            count for each state.
+        """
+        api_name = 'SYNO.SurveillanceStation.Transactions.Device'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CountByCategory'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def count_transactions_by_category(self,
+                                       blTotalCntOnly: bool = None,
+                                       dateFmt: str = None,
+                                       start: int = None,
+                                       limit: int = None,
+                                       filterDev: bool = None,
+                                       timezoneOffset: int = None,
+                                       needMask: bool = None) -> dict[str, object] | str:
+        """
+        Count the transactions by day, device and state.
+
+        Parameters
+        ----------
+        blTotalCntOnly : bool, optional
+            Count everything, without the per day table.
+        dateFmt : str, optional
+            Format the dates are keyed by.
+        start : int, optional
+            Where to start.
+        limit : int, optional
+            How many groups to return; 0 for no limit.
+        filterDev : bool, optional
+            Split the count by device.
+        timezoneOffset : int, optional
+            Offset of the client timezone, in minutes.
+        needMask : bool, optional
+            Return the counts without the labels.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``: ``total``, the per day table in
+            ``date``, the per device table in ``pos_device``, the per state
+            table in ``trans_status``, and ``recCntTmstmp`` with when the count
+            was made.
+        """
+        api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'CountByCategory'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_transaction_advanced_conf(self) -> dict[str, object] | str:
+        """
+        Read the advanced settings of the transaction page.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``pos_advanced_cfg`` holds them.
+        """
+        api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetAdvancedConf'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_transaction_archive_conf(self) -> dict[str, object] | str:
+        """
+        Read how the transactions are archived.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``log_archive_cfg`` holds the
+            retention and where the archive is written.
+        """
+        api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetArchiveConf'}
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def set_transaction_advanced_conf(self,
+                                      pos_advanced_cfg: Any = None) -> dict[str, object] | str:
+        """
+        Write the advanced settings of the transaction page.
+
+        Parameters
+        ----------
+        pos_advanced_cfg : Any, optional
+            The settings block, as :meth:`get_transaction_advanced_conf`
+            returns it.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Read them back with
+            :meth:`get_transaction_advanced_conf`.
+        """
+        api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'SetAdvancedConf'}
+
+        pos_advanced_cfg = self._json_param(pos_advanced_cfg)
+
+        for key, val in locals().items():
+            if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
+                if val is not None:
+                    req_param[str(key)] = val
+
+        return self.request_data(api_name, api_path, req_param)
+
+    def get_youtube_live_status(self) -> dict[str, object] | str:
+        """
+        Read whether the YouTube broadcast is connected.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``connect``.
+        """
+        api_name = 'SYNO.SurveillanceStation.YoutubeLive'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': min(info['maxVersion'], 1),
+                     'method': 'GetConnectStatus'}
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:

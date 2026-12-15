@@ -1229,20 +1229,23 @@ class Authentication:
             return response
 
     @staticmethod
-    def _get_error_code(response: dict[str, object]) -> int:
+    def _get_error_code(response: dict[str, object] | list) -> int:
         """
         Extract the error code from an API response.
 
         Parameters
         ----------
-        response : dict
-            The API response.
+        response : dict or list
+            The API response. A few endpoints answer with a list of
+            records and no envelope around them.
 
         Returns
         -------
         int
             Error code, or 0 if successful.
         """
+        if not isinstance(response, dict):
+            return CODE_SUCCESS
         if response.get('success'):
             return CODE_SUCCESS
         error = response.get('error')
