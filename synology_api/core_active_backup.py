@@ -228,7 +228,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         Set the maximum number of concurrent devices that can be backed up at the same time.
 
-            Note: You can run multiple concurrent backup devices, but only up to the maximum limit you set—provided that your NAS's RAM usage does not exceed its limit.
+            Note: You can run multiple concurrent backup devices, but only up to the maximum limit you set-provided that your NAS's RAM usage does not exceed its limit.
 
             Note: This setting will be effective starting from the next backup.
 
@@ -1115,7 +1115,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         info = self.gen_list[api_name]
         api_path = info['path']
         filter = self.__create_filter(
-            status=status,
+            result_status=status,
             keyword=keyword,
             backup_type=backup_type,
             action_type=action_type,
@@ -1454,3 +1454,4474 @@ class ActiveBackupBusiness(base_api.BaseApi):
         }
 
         return self.request_data(api_name, api_path, req_param)
+    # ------------------------------------------------------------------
+    # SYNO.ActiveBackup.Inventory, RestoreVM and AEM.Version.
+    # These three namespaces of the same package were not covered. The
+    # Inventory list already exists as list_vm_hypervisor and is not
+    # duplicated here. Parameters are forwarded unchanged because the
+    # package does not document them; the DSM interface shows the names.
+    # ------------------------------------------------------------------
+
+    INVENTORY = 'SYNO.ActiveBackup.Inventory'
+    RESTORE_VM = 'SYNO.ActiveBackup.RestoreVM'
+    AEM = 'SYNO.ActiveBackup.AEM.Version'
+
+    def _ns_call(self,
+                 api_name: str,
+                 method: str,
+                 post: bool = False,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.ActiveBackup.Inventory``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def inventory_list_child(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the children of an inventory node.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'list_child',
+                             post=False, **params)
+
+    def inventory_list_node(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        List the inventory nodes.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'list_node',
+                             post=False, **params)
+
+    def inventory_get_node_infos(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Read the details of the given nodes.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'get_node_infos',
+                             post=False, **params)
+
+    def inventory_get_node_path(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Read the path of a node in the tree.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'get_node_path',
+                             post=False, **params)
+
+    def inventory_list_guest_node(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        List the guest machines under a node.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'list_guest_node',
+                             post=False, **params)
+
+    def inventory_get_server_info(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Information about a protected server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'get_server_info',
+                             post=False, **params)
+
+    def inventory_get_server_cache(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Read the cached data of a protected server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'get_server_cache',
+                             post=False, **params)
+
+    def inventory_update_cache(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Refresh the cached information of a server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'update_cache',
+                             post=True, **params)
+
+    def inventory_get_host_interface(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        List the network interfaces seen on a host.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'get_host_interface',
+                             post=False, **params)
+
+    def inventory_check_identity(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Check the identity of a host.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'check_identity',
+                             post=True, **params)
+
+    def inventory_check_iscsi(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Check the iSCSI connection of a host.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'check_iscsi',
+                             post=True, **params)
+
+    def inventory_list_cluster_shared_volume(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        List the shared volumes of a cluster.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'list_cluster_shared_volume',
+                             post=False, **params)
+
+    def inventory_create(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Add a host to the inventory.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'create',
+                             post=True, **params)
+
+    def inventory_update(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Change a host in the inventory.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'update',
+                             post=True, **params)
+
+    def inventory_remove(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Remove a host from the inventory.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'remove',
+                             post=True, **params)
+
+    def inventory_test_connection(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Test the connection to a host.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'test_connection',
+                             post=True, **params)
+
+    def inventory_create_check_job(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Start a check job on a host.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'create_check_job',
+                             post=True, **params)
+
+    def inventory_cancel_check_job(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Cancel a running check job.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'cancel_check_job',
+                             post=True, **params)
+
+    def inventory_get_check_status(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Read the status of a check job.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'get_check_status',
+                             post=False, **params)
+
+    def inventory_merge_auto_backup_rule(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Merge an automatic backup rule.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Inventory'
+        return self._ns_call(api_name, 'merge_auto_backup_rule',
+                             post=True, **params)
+
+    def restore_vm_list_latest_version(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Read the latest version available for the restorable items.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'list_latest_version',
+                             post=False, **params)
+
+    def restore_vm_list_spec(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the settings a VM restore can use.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'list_spec',
+                             post=False, **params)
+
+    def restore_vm_default_name(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Read the name proposed for the restored VM.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'default_restore_name',
+                             post=False, **params)
+
+    def restore_vm_check_spec(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Check the settings of a VM restore.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'check_spec',
+                             post=True, **params)
+
+    def restore_vm_check_vmm(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Check whether Virtual Machine Manager is available.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``vmmSupported`` and ``installed``
+            say whether Virtual Machine Manager is available and
+            ``dsmSupported`` whether DSM can run it.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'check_vmm',
+                             post=False, **params)
+
+    def restore_vm_restore(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Start the restore of a VM.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'restore',
+                             post=True, **params)
+
+    def restore_vm_migrate(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Migrate a restored VM to another host.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'migrate',
+                             post=True, **params)
+
+    def restore_vm_create_image(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Create the disk image of a restored VM.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'create_image',
+                             post=True, **params)
+
+    def restore_vm_remove_image(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Remove the disk image of a restored VM.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'remove_image',
+                             post=True, **params)
+
+    def restore_vm_status_image(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Read the status of a disk image.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'status_image',
+                             post=False, **params)
+
+    def restore_vm_get_vmm_meta(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Read the VMM metadata of a backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'get_vmm_meta',
+                             post=False, **params)
+
+    def restore_vm_set_vmm_meta(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Write the VMM metadata of a backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'set_vmm_meta',
+                             post=True, **params)
+
+    def restore_vm_remove_vmm_meta(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Remove the VMM metadata of a backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'remove_vmm_meta',
+                             post=True, **params)
+
+    def restore_vm_check_support_tcmu(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Check whether the TCMU driver is available.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'check_support_tcmu',
+                             post=False, **params)
+
+    def restore_vm_clone_enc_cmp_image(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Clone the image of an encrypted VM.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'clone_enc_cmp_image',
+                             post=True, **params)
+
+    def restore_vm_abe_verify(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Verify the backup of a restored VM.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'abe_verify',
+                             post=True, **params)
+
+    def restore_vm_job_check(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Read the status of a VM restore job.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'job_check',
+                             post=True, **params)
+
+    def restore_vm_abe_cancel(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Cancel the verification of a VM backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'abe_cancel',
+                             post=True, **params)
+
+    def restore_vm_get_available_mem(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Read the memory available for a VM restore.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``avaiable_mb`` is the memory
+            available for a VM restore in MB (DSM spells it this way).
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'get_available_mem',
+                             post=False, **params)
+
+    def restore_vm_state_writable_fuse_path(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Read whether the mounted VM path can be written.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.RestoreVM'
+        return self._ns_call(api_name, 'state_writable_fuse_path',
+                             post=False, **params)
+
+    def aem_list_entry(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        List the versions available for an agentless entry.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'list_entry',
+                             post=False, **params)
+
+    def aem_cloud_list_entry(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the versions available in the cloud tier.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'cloud_list_entry',
+                             post=False, **params)
+
+    def aem_download(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Start the download of an AEM version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'download',
+                             post=True, **params)
+
+    def aem_cloud_portal_download(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Start the download of a version from the cloud portal.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'cloud_portal_download',
+                             post=True, **params)
+
+    def aem_cloud_get_os_info(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Operating system information for a cloud version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'cloud_get_os_info',
+                             post=False, **params)
+
+    def aem_cloud_db_verification(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Run the database verification of a cloud copy.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'cloud_db_verification',
+                             post=True, **params)
+
+    def aem_download_meta(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Read the metadata of a downloadable version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'download_meta',
+                             post=False, **params)
+
+    def aem_pre_hook(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Run the pre-hook of an AEM job.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'pre_hook',
+                             post=True, **params)
+
+    def aem_post_hook(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Run the post-hook of an AEM job.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'post_hook',
+                             post=True, **params)
+
+    def aem_lock(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Lock a version so that retention cannot delete it.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'lock',
+                             post=True, **params)
+
+    def aem_rollback_copy_versions(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Roll back the copies of an AEM version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'rollback_copy_versions',
+                             post=True, **params)
+
+    def aem_get_detail(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Read the details of a version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'get_detail',
+                             post=False, **params)
+
+    def aem_create(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Create an AEM version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'create',
+                             post=True, **params)
+
+    def aem_validate_external_storage(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Check that the external storage is usable.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'validate_external_storage',
+                             post=True, **params)
+
+    def aem_get_db_backup_info(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Read the database backup information of a version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'get_db_backup_info',
+                             post=False, **params)
+
+    def aem_get_volume_info(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Read the volume information of a version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'get_volume_info',
+                             post=False, **params)
+
+    def aem_get_apdb_result(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Read the result of the application database step.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'get_apdb_result',
+                             post=False, **params)
+
+    def aem_restore_entry(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Restore one entry of an AEM version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Version'
+        return self._ns_call(api_name, 'restore_entry',
+                             post=True, **params)
+
+    # ------------------------------------------------------------------
+    # SYNO.ActiveBackup.Agentless: physical servers backed up without an
+    # agent. Same package as the rest of this class.
+    # ------------------------------------------------------------------
+
+    def agentless_test_connection(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Test the connection to a physical server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'test_connection',
+                             post=True, **params)
+
+    def agentless_test_task_settings(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Check the settings of an agentless task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'test_task_settings',
+                             post=True, **params)
+
+    def agentless_list_device_folder(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        List the folders of an agentless device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'list_device_folder',
+                             post=False, **params)
+
+    def agentless_smb_list_remote_folder(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        List a remote folder over SMB.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'smb_list_remote_folder',
+                             post=False, **params)
+
+    def agentless_test_rsync_module_connection(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Test the connection to an rsync module.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'test_rsync_module_connection',
+                             post=True, **params)
+
+    def agentless_test_ssh_key(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Test the SSH key of an agentless device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'test_ssh_key',
+                             post=True, **params)
+
+    def agentless_upload_ssh_key(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Upload the SSH key used by an agentless device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'upload_ssh_key',
+                             post=True, **params)
+
+    def agentless_remove_ssh_key_tmp_file(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Remove the temporary SSH key file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'remove_ssh_key_tmp_file',
+                             post=True, **params)
+
+    def agentless_create_device(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Add an agentless device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'create_device',
+                             post=True, **params)
+
+    def agentless_set_device(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Change an agentless device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'set_device',
+                             post=True, **params)
+
+    def agentless_get_task_setting(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Read the settings of the agentless task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'get_task_setting',
+                             post=False, **params)
+
+    def agentless_get_datapath_on_storage(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Read the data path on the storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agentless'
+        return self._ns_call(api_name, 'get_datapath_on_storage',
+                             post=False, **params)
+
+    # ------------------------------------------------------------------
+    # SYNO.ActiveBackup.AEM: cluster AEM, attivita, installer degli agenti,
+    # NFS, script e modelli di task. AEM.Version e sopra.
+    # ------------------------------------------------------------------
+
+    def aem_check_key(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Check that the key used to join the AEM site is valid.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'check_key',
+                             post=True, **params)
+
+    def aem_check_leader_address(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Check that the leader address of the AEM site answers.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'check_leader_address',
+                             post=True, **params)
+
+    def aem_join(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Join this NAS to an AEM site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'join',
+                             post=True, **params)
+
+    def aem_get_join_state(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Report whether the NAS has joined an AEM site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'get_join_state',
+                             post=False, **params)
+
+    def aem_get_info(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Read the AEM site the NAS belongs to.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``addr`` is the site address,
+            ``role`` and ``status`` the role and state of the NAS in the site.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'get_info',
+                             post=False, **params)
+
+    def aem_leave(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Leave the AEM site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'leave',
+                             post=True, **params)
+
+    def aem_leave_by_leader(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Leave the AEM site when the leader asks for it.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'leave_by_leader',
+                             post=True, **params)
+
+    def aem_edit_connection(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Change the connection settings of the AEM site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'edit_connection',
+                             post=True, **params)
+
+    def aem_rebuild_workload(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Rebuild the workload of a device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'rebuild_workload',
+                             post=True, **params)
+
+    def aem_rebuild_version(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Rebuild one backup version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'rebuild_version',
+                             post=True, **params)
+
+    def aem_get_timezone(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Read the time zone used by the AEM site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``tz_identifier`` is the time zone of
+            the site.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM'
+        return self._ns_call(api_name, 'get_timezone',
+                             post=False, **params)
+
+    def aem_activity_backup_status(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Read the status of a running AEM backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` was an empty object on a machine with no AEM
+            job running.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Activity'
+        return self._ns_call(api_name, 'backup_status',
+                             post=False, **params)
+
+    def aem_activity_backup_result(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Read the result of an AEM backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Activity'
+        return self._ns_call(api_name, 'backup_result',
+                             post=False, **params)
+
+    def aem_activity_restore_result(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Read the result of an AEM restore.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Activity'
+        return self._ns_call(api_name, 'restore_result',
+                             post=False, **params)
+
+    def aem_activity_write_vmm_log(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Write an entry in the VMM log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Activity'
+        return self._ns_call(api_name, 'write_vmm_log',
+                             post=True, **params)
+
+    def aem_agent_installer_update(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Update the installer of the AEM agent.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.AgentInstaller'
+        return self._ns_call(api_name, 'update',
+                             post=True, **params)
+
+    def aem_nfs_check_state(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Check the state of the NFS export used by AEM.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.NFS'
+        return self._ns_call(api_name, 'check_state',
+                             post=False, **params)
+
+    def aem_nfs_apply_state(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Apply the NFS export settings the AEM site asks for.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.NFS'
+        return self._ns_call(api_name, 'apply_state',
+                             post=True, **params)
+
+    def aem_script_update(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Change an AEM script.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Script'
+        return self._ns_call(api_name, 'update',
+                             post=True, **params)
+
+    def aem_script_delete(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Delete an AEM script.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Script'
+        return self._ns_call(api_name, 'delete',
+                             post=True, **params)
+
+    def aem_script_prepare_file_for_join(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Prepare the file needed to join the cluster.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Script'
+        return self._ns_call(api_name, 'prepare_file_for_join',
+                             post=True, **params)
+
+    def aem_task_list_with_device(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        List the AEM tasks together with their devices.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Task'
+        return self._ns_call(api_name, 'list_with_device',
+                             post=False, **params)
+
+    def aem_task_list_auto_backup_rule(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        List the auto backup rules of the AEM tasks.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.Task'
+        return self._ns_call(api_name, 'list_auto_backup_rule',
+                             post=False, **params)
+
+    def aem_task_template_create(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Create an AEM task template.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.TaskTemplate'
+        return self._ns_call(api_name, 'create',
+                             post=True, **params)
+
+    def aem_task_template_update(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Change an AEM task template.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.TaskTemplate'
+        return self._ns_call(api_name, 'update',
+                             post=True, **params)
+
+    def aem_task_template_delete(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Delete an AEM task template.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.TaskTemplate'
+        return self._ns_call(api_name, 'delete',
+                             post=True, **params)
+
+    def aem_task_template_set_order(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Change the order of the AEM task templates.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.AEM.TaskTemplate'
+        return self._ns_call(api_name, 'set_order',
+                             post=True, **params)
+
+    # ------------------------------------------------------------------
+    # Resto di Active Backup for Business: attivazione, agenti, dispositivi,
+    # log, panoramica, piani, report, ripristini, impostazioni, share,
+    # storage, task, modelli, versioni, carichi di lavoro e wrapper di
+    # dominio, file e LDAP. I metodi gia' presenti sopra non sono ripetuti.
+    # ------------------------------------------------------------------
+
+    def activation_get(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Read whether the package is activated.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``activated`` says whether the
+            package is licensed and ``serial_number`` the serial it is bound
+            to.
+        """
+        api_name = 'SYNO.ActiveBackup.Activation'
+        return self._ns_call(api_name, 'get',
+                             post=False, **params)
+
+    def activation_set(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Activate or deactivate the package.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Activation'
+        return self._ns_call(api_name, 'set',
+                             post=True, **params)
+
+    def agent_get_client_dl_link(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Get the download link of the Agent for end devices.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agent'
+        return self._ns_call(api_name, 'get_client_dl_link',
+                             post=False, **params)
+
+    def agent_get_creator_dl_link(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get the download link of the Agent Creator.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agent'
+        return self._ns_call(api_name, 'get_creator_dl_link',
+                             post=False, **params)
+
+    def agent_device_list_nodes(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        List the device nodes an agent manages.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agent.Device'
+        return self._ns_call(api_name, 'list_nodes',
+                             post=False, **params)
+
+    def agent_device_update_agent(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Update the agent on a device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Agent.Device'
+        return self._ns_call(api_name, 'update_agent',
+                             post=True, **params)
+
+    def agent_device_upgrade(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Upgrade the agent on a device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agent.Device'
+        return self._ns_call(api_name, 'upgrade',
+                             post=True, **params)
+
+    def agent_device_duplicate_workload(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Duplicate the workload of an agent device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agent.Device'
+        return self._ns_call(api_name, 'duplicate_workload',
+                             post=True, **params)
+
+    def agent_device_set_update_policy(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Change when the agent on a device updates itself.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Agent.Device'
+        return self._ns_call(api_name, 'set_update_policy',
+                             post=True, **params)
+
+    def delegation_create_or_update(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Grant or change a delegation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Delegation'
+        return self._ns_call(api_name, 'create_or_update',
+                             post=True, **params)
+
+    def delegation_list(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        List the delegations.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``users`` lists the delegations and
+            ``total`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Delegation'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def delegation_delete(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Revoke a delegation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Delegation'
+        return self._ns_call(api_name, 'delete',
+                             post=True, **params)
+
+    def device_list(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        List the protected devices.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``devices`` lists the protected
+            devices, ``total`` counts them and ``total_devices_of_backup_type``
+            the ones of the requested backup type.
+        """
+        api_name = 'SYNO.ActiveBackup.Device'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def device_remove(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Remove a device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Device'
+        return self._ns_call(api_name, 'remove',
+                             post=True, **params)
+
+    def device_list_restorable_version(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        List the versions of a device that can be restored.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Device'
+        return self._ns_call(api_name, 'list_restorable_version',
+                             post=False, **params)
+
+    def device_list_tasks(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the tasks of a device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Device'
+        return self._ns_call(api_name, 'list_tasks',
+                             post=False, **params)
+
+    def device_set_credential(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Change the credentials of a device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Device'
+        return self._ns_call(api_name, 'set_credential',
+                             post=True, **params)
+
+    def general_fsync(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Force the general information to disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.General'
+        return self._ns_call(api_name, 'fsync',
+                             post=True, **params)
+
+    def general_get_sys_mem_info(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Read how much memory the package is using.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``sysMemInfo`` holds ``free``,
+            ``total`` and ``used`` memory in bytes.
+        """
+        api_name = 'SYNO.ActiveBackup.General'
+        return self._ns_call(api_name, 'get_sys_mem_info',
+                             post=False, **params)
+
+    def general_is_syno_internal(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Report whether the machine is a Synology internal host.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``is_internal`` is 1 on a Synology
+            internal host and 0 otherwise.
+        """
+        api_name = 'SYNO.ActiveBackup.General'
+        return self._ns_call(api_name, 'is_syno_internal',
+                             post=False, **params)
+
+    def log_list_log(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        List the package logs.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``logs`` lists the log entries and
+            ``count`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'list_log',
+                             post=False, **params)
+
+    def log_list_result(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        List the task results.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``results`` lists the task results
+            and ``count`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'list_result',
+                             post=False, **params)
+
+    def log_clear(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Clear the logs.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'clear',
+                             post=True, **params)
+
+    def log_list_result_detail(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Read the details of a task result.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``result_detail_list`` lists the
+            details and ``count`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'list_result_detail',
+                             post=False, **params)
+
+    def log_set_info(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Change the log settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'set_info',
+                             post=True, **params)
+
+    def log_set_send_log_setting(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Change where the logs are sent.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'set_send_log_setting',
+                             post=True, **params)
+
+    def log_get_info(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Read the log settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``retention_policy`` holds
+            ``retention_days`` and ``retention_counts`` and
+            ``send_log_setting`` where the logs are sent.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'get_info',
+                             post=False, **params)
+
+    def log_upload_cert(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Upload the certificate used to send the logs.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'upload_cert',
+                             post=True, **params)
+
+    def log_send_test_log(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Send a test log to the configured server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'send_test_log',
+                             post=True, **params)
+
+    def log_download(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Start the download of a log archive.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'download',
+                             post=False, **params)
+
+    def log_check_progress(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Read the progress of the log download.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'check_progress',
+                             post=False, **params)
+
+    def log_cancel_download(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Cancel the log download.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Log'
+        return self._ns_call(api_name, 'cancel_download',
+                             post=True, **params)
+
+    def overview_list_device_last_backup(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Read when each device was last backed up.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``device_list`` holds the last backup
+            of each device and ``total`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Overview'
+        return self._ns_call(api_name, 'list_device_last_backup',
+                             post=False, **params)
+
+    def overview_list_activity(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        List the recent activity.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``activity_list`` lists the recent
+            activity and ``total`` counts it.
+        """
+        api_name = 'SYNO.ActiveBackup.Overview'
+        return self._ns_call(api_name, 'list_activity',
+                             post=False, **params)
+
+    def overview_list_device_transfer_size(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Read the transferred size for each device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Overview'
+        return self._ns_call(api_name, 'list_device_transfer_size',
+                             post=False, **params)
+
+    def overview_list_type_transfer_size(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Read the transferred size for each backup type.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Overview'
+        return self._ns_call(api_name, 'list_type_transfer_size',
+                             post=False, **params)
+
+    def overview_list_result_status_summary(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Count the task results by status.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Overview'
+        return self._ns_call(api_name, 'list_result_status_summary',
+                             post=False, **params)
+
+    def plan_get(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Read one backup plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Plan'
+        return self._ns_call(api_name, 'get',
+                             post=False, **params)
+
+    def plan_list(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        List the backup plans.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null on a machine with no plans.
+        """
+        api_name = 'SYNO.ActiveBackup.Plan'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def plan_create(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Create a backup plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Plan'
+        return self._ns_call(api_name, 'create',
+                             post=True, **params)
+
+    def plan_update(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Change a backup plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Plan'
+        return self._ns_call(api_name, 'update',
+                             post=True, **params)
+
+    def plan_delete(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Delete a backup plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Plan'
+        return self._ns_call(api_name, 'delete',
+                             post=True, **params)
+
+    def report_create(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Create a report.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Report'
+        return self._ns_call(api_name, 'create',
+                             post=True, **params)
+
+    def report_list(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        List the reports.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``reports`` lists the reports and
+            ``total`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Report'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def report_delete(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Delete a report.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Report'
+        return self._ns_call(api_name, 'delete',
+                             post=True, **params)
+
+    def report_config_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Read the report schedule settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``configs`` holds the report
+            schedule: ``run_hour``, ``run_min``, ``repeat_type``, ``interval``,
+            ``email`` and the other fields of the form.
+        """
+        api_name = 'SYNO.ActiveBackup.ReportConfig'
+        return self._ns_call(api_name, 'get',
+                             post=False, **params)
+
+    def report_config_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Change the report schedule settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.ReportConfig'
+        return self._ns_call(api_name, 'set',
+                             post=True, **params)
+
+    def report_get_get(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Read one generated report.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.ReportGet'
+        return self._ns_call(api_name, 'get',
+                             post=False, **params)
+
+    def restore_list(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        List the restores.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``restore_infos`` lists the restores
+            and ``total`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Restore'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def restore_status(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Read the status of a restore.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Restore'
+        return self._ns_call(api_name, 'status',
+                             post=False, **params)
+
+    def restore_stop(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Stop a restore.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Restore'
+        return self._ns_call(api_name, 'stop',
+                             post=True, **params)
+
+    def restore_clear(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Clear the finished restores from the list.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Restore'
+        return self._ns_call(api_name, 'clear',
+                             post=True, **params)
+
+    def restore_pause(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Pause a restore.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Restore'
+        return self._ns_call(api_name, 'pause',
+                             post=True, **params)
+
+    def restore_resume(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Resume a paused restore.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Restore'
+        return self._ns_call(api_name, 'resume',
+                             post=True, **params)
+
+    def setting_list(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Read the package settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``settings`` lists the current values
+            and ``cert_info`` the package and DSM certificates.
+        """
+        api_name = 'SYNO.ActiveBackup.Setting'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def setting_set(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Change a package setting.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Setting'
+        return self._ns_call(api_name, 'set',
+                             post=True, **params)
+
+    def setting_get_phys_memsize(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Read the physical memory size seen by the package.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``memory_size`` is the physical
+            memory size in MB.
+        """
+        api_name = 'SYNO.ActiveBackup.Setting'
+        return self._ns_call(api_name, 'get_phys_memsize',
+                             post=False, **params)
+
+    def setting_renew_certificate(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Renew the certificate used by the package.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Setting'
+        return self._ns_call(api_name, 'renew_certificate',
+                             post=True, **params)
+
+    def share_list_storage(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the storages of the shared folders.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``storages`` lists the storages of
+            the shared folders.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'list_storage',
+                             post=False, **params)
+
+    def share_list_volume(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the volumes of the shared folders.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``volumes`` lists the volumes of the
+            shared folders.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'list_volume',
+                             post=False, **params)
+
+    def share_list_file(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        List the files of the shared folders.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'list_file',
+                             post=False, **params)
+
+    def share_list(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        List the shared folders used for backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``shares`` lists the shared folders
+            and ``default_share`` names the default one.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def share_list_encrypted(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the encrypted shared folders.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``shares`` lists the encrypted shared
+            folders.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'list_encrypted',
+                             post=False, **params)
+
+    def share_check_file(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Check the files of a shared folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``error_files`` lists the files that
+            failed the check and is empty when all is well.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'check_file',
+                             post=False, **params)
+
+    def share_create_fs_dir(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Create a folder in the shared folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'create_fs_dir',
+                             post=True, **params)
+
+    def share_relink(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Relink the backup shared folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'relink',
+                             post=True, **params)
+
+    def share_remove(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Remove a shared folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Share'
+        return self._ns_call(api_name, 'remove',
+                             post=True, **params)
+
+    def storage_verify(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Check the backup storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'verify',
+                             post=True, **params)
+
+    def storage_unmount(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Unmount the backup storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'unmount',
+                             post=True, **params)
+
+    def storage_check_mount(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Check whether the backup storage is mounted.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'check_mount',
+                             post=False, **params)
+
+    def storage_upload_private_key(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Upload the private key of the backup storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'upload_private_key',
+                             post=True, **params)
+
+    def storage_download_private_key(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Download the private key of the backup storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'download_private_key',
+                             post=False, **params)
+
+    def storage_automount_get(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Read the automount settings of the storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'automount_get',
+                             post=False, **params)
+
+    def storage_automount_list_location(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        List the locations where the storage can be mounted.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'automount_list_location',
+                             post=False, **params)
+
+    def storage_list_dsm_share(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        List the DSM shared folders offered as storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'list_dsm_share',
+                             post=False, **params)
+
+    def storage_mount_dsm_enc_share(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Mount the backup storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'mount_dsm_enc_share',
+                             post=True, **params)
+
+    def storage_check_dsm_share_mount(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Check whether a DSM share is mounted.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'check_dsm_share_mount',
+                             post=True, **params)
+
+    def storage_umount_dsm_enc_share(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Unmount the backup storage.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Storage'
+        return self._ns_call(api_name, 'umount_dsm_enc_share',
+                             post=True, **params)
+
+    def task_list(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        List the backup tasks.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``tasks`` lists the tasks and the
+            ``has_*`` flags say which backup types have devices.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def task_list_with_device(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        List the backup tasks together with their devices.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``tasks`` lists the tasks,
+            ``cms_info`` describes the CMS state and ``total`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'list_with_device',
+                             post=False, **params)
+
+    def task_create_vm_check(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Check whether a VM task can be created.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``check_list`` and ``aem_check_list``
+            list the checks to pass before creating a VM task; empty means
+            ready.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'create_vm_check',
+                             post=True, **params)
+
+    def task_list_vm_check(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the checks of the VM tasks.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'list_vm_check',
+                             post=False, **params)
+
+    def task_vm_check_cancel(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Cancel a VM task check.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'vm_check_cancel',
+                             post=True, **params)
+
+    def task_create_vm(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Create a backup task for virtual machines.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'create_vm',
+                             post=True, **params)
+
+    def task_create_agent(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Create a backup task for a device with the agent.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'create_agent',
+                             post=True, **params)
+
+    def task_create_agentless(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Create a backup task for an agentless device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'create_agentless',
+                             post=True, **params)
+
+    def task_set(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Change a backup task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'set',
+                             post=True, **params)
+
+    def task_backup(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Start a backup task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'backup',
+                             post=True, **params)
+
+    def task_remove(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Remove a backup task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'remove',
+                             post=True, **params)
+
+    def task_cancel(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Cancel a running backup task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'cancel',
+                             post=True, **params)
+
+    def task_cancel_waiting_backup(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Cancel the backups waiting to start.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'cancel_waiting_backup',
+                             post=True, **params)
+
+    def task_get_default_task_name(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Read the default name proposed for a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Task'
+        return self._ns_call(api_name, 'get_default_task_name',
+                             post=False, **params)
+
+    def task_template_list(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the task templates.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``template_list`` lists the templates
+            and ``total`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.TaskTemplate'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def task_template_create(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Create a task template.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.TaskTemplate'
+        return self._ns_call(api_name, 'create',
+                             post=True, **params)
+
+    def task_template_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Change a task template.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.TaskTemplate'
+        return self._ns_call(api_name, 'set',
+                             post=True, **params)
+
+    def task_template_set_priority(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Change the priority of the task templates.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.TaskTemplate'
+        return self._ns_call(api_name, 'set_priority',
+                             post=True, **params)
+
+    def task_template_remove(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Remove a task template.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.TaskTemplate'
+        return self._ns_call(api_name, 'remove',
+                             post=True, **params)
+
+    def task_template_translate_target_id(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Translate a target id into the ids the templates use.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.TaskTemplate'
+        return self._ns_call(api_name, 'translate_target_id',
+                             post=True, **params)
+
+    def user_group_list(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        List the users and groups that can be delegated.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``users_groups`` lists users and
+            groups and ``total`` counts them.
+        """
+        api_name = 'SYNO.ActiveBackup.UserGroup'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def user_group_list_admin(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        List the administrators.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``users`` and ``groups`` list the
+            administrators.
+        """
+        api_name = 'SYNO.ActiveBackup.UserGroup'
+        return self._ns_call(api_name, 'list_admin',
+                             post=False, **params)
+
+    def version_list(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        List the backup versions.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Version'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def version_list_node(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the versions of a node.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Version'
+        return self._ns_call(api_name, 'list_node',
+                             post=False, **params)
+
+    def version_restore(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Restore a version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Version'
+        return self._ns_call(api_name, 'restore',
+                             post=True, **params)
+
+    def version_lock(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Lock the backup version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Version'
+        return self._ns_call(api_name, 'lock',
+                             post=True, **params)
+
+    def version_download(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Start the download of a version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Version'
+        return self._ns_call(api_name, 'download',
+                             post=False, **params)
+
+    def version_delete(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Delete a version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Version'
+        return self._ns_call(api_name, 'delete',
+                             post=True, **params)
+
+    def workload_create(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Create a workload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'create',
+                             post=True, **params)
+
+    def workload_update(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Change a workload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'update',
+                             post=True, **params)
+
+    def workload_delete(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Delete a workload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'delete',
+                             post=True, **params)
+
+    def workload_backup(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Start the backup of a workload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'backup',
+                             post=True, **params)
+
+    def workload_cancel(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Cancel the backup of a workload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'cancel',
+                             post=True, **params)
+
+    def workload_cancel_by_activity_uid(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Cancel a workload backup by activity id.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'cancel_by_activity_uid',
+                             post=True, **params)
+
+    def workload_cancel_then_delete(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Cancel the backup of a workload and then delete it.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'cancel_then_delete',
+                             post=True, **params)
+
+    def workload_delete_without_dedup(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Delete a workload without touching its deduplicated data.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'delete_without_dedup',
+                             post=True, **params)
+
+    def workload_get_status(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Read the status of a workload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. ``data`` is null when the call succeeds.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'get_status',
+                             post=False, **params)
+
+    def workload_get_plan(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Read the plan a workload belongs to.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Workload'
+        return self._ns_call(api_name, 'get_plan',
+                             post=False, **params)
+
+    def wrapper_domain_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Read the domain settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``enable_domain`` says whether the
+            domain is joined.
+        """
+        api_name = 'SYNO.ActiveBackup.Wrapper.Domain'
+        return self._ns_call(api_name, 'get',
+                             post=False, **params)
+
+    def wrapper_domain_test_dc(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Test the connection to the domain controller.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``test_join_success`` says whether
+            the domain controller answered.
+        """
+        api_name = 'SYNO.ActiveBackup.Wrapper.Domain'
+        return self._ns_call(api_name, 'test_dc',
+                             post=True, **params)
+
+    def wrapper_domain_get_domain_list(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        List the domains.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, ``domain_list`` lists the domains.
+        """
+        api_name = 'SYNO.ActiveBackup.Wrapper.Domain'
+        return self._ns_call(api_name, 'get_domain_list',
+                             post=False, **params)
+
+    def wrapper_file_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the files of the wrapper.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.ActiveBackup.Wrapper.File'
+        return self._ns_call(api_name, 'list',
+                             post=False, **params)
+
+    def wrapper_ldap_get(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Read the LDAP settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The response. Under ``data``, the LDAP settings: ``host``,
+            ``base_dn``, ``profile``, ``encryption`` and the flags of the
+            connection.
+        """
+        api_name = 'SYNO.ActiveBackup.Wrapper.LDAP'
+        return self._ns_call(api_name, 'get',
+                             post=False, **params)
