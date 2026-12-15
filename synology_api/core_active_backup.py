@@ -1525,7 +1525,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_child',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_list_node(self,
                             **params: object,
@@ -1545,7 +1545,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_node',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_get_node_infos(self,
                                  **params: object,
@@ -1565,7 +1565,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_node_infos',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_get_node_path(self,
                                 **params: object,
@@ -1585,7 +1585,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_node_path',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_list_guest_node(self,
                                   **params: object,
@@ -1605,7 +1605,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_guest_node',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_get_server_info(self,
                                   **params: object,
@@ -1625,7 +1625,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_server_info',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_get_server_cache(self,
                                    **params: object,
@@ -1645,7 +1645,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_server_cache',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_update_cache(self,
                                **params: object,
@@ -1665,7 +1665,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'update_cache',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_get_host_interface(self,
                                      **params: object,
@@ -1685,7 +1685,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_host_interface',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_check_identity(self,
                                  **params: object,
@@ -1705,7 +1705,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'check_identity',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_check_iscsi(self,
                               **params: object,
@@ -1725,7 +1725,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'check_iscsi',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_list_cluster_shared_volume(self,
                                              **params: object,
@@ -1745,7 +1745,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_cluster_shared_volume',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_create(self,
                          **params: object,
@@ -1765,7 +1765,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'create',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_update(self,
                          **params: object,
@@ -1785,7 +1785,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'update',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_remove(self,
                          **params: object,
@@ -1805,7 +1805,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'remove',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_test_connection(self,
                                   **params: object,
@@ -1825,7 +1825,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'test_connection',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_create_check_job(self,
                                    **params: object,
@@ -1845,7 +1845,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'create_check_job',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_cancel_check_job(self,
                                    **params: object,
@@ -1865,7 +1865,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'cancel_check_job',
-                                post=True, **params)
+                             post=True, **params)
 
     def inventory_get_check_status(self,
                                    **params: object,
@@ -1885,7 +1885,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_check_status',
-                                post=False, **params)
+                             post=False, **params)
 
     def inventory_merge_auto_backup_rule(self,
                                          **params: object,
@@ -1905,7 +1905,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'merge_auto_backup_rule',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_list_latest_version(self,
                                        **params: object,
@@ -1925,7 +1925,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'list_latest_version',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_list_spec(self,
                              **params: object,
@@ -1945,7 +1945,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'list_spec',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_default_name(self,
                                 **params: object,
@@ -1965,7 +1965,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'default_restore_name',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_check_spec(self,
                               **params: object,
@@ -1985,7 +1985,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'check_spec',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_check_vmm(self,
                              **params: object,
@@ -2007,7 +2007,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'check_vmm',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_restore(self,
                            **params: object,
@@ -2027,7 +2027,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'restore',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_migrate(self,
                            **params: object,
@@ -2047,7 +2047,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'migrate',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_create_image(self,
                                 **params: object,
@@ -2067,7 +2067,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'create_image',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_remove_image(self,
                                 **params: object,
@@ -2087,7 +2087,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'remove_image',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_status_image(self,
                                 **params: object,
@@ -2107,7 +2107,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'status_image',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_get_vmm_meta(self,
                                 **params: object,
@@ -2127,7 +2127,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'get_vmm_meta',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_set_vmm_meta(self,
                                 **params: object,
@@ -2147,7 +2147,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'set_vmm_meta',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_remove_vmm_meta(self,
                                    **params: object,
@@ -2167,7 +2167,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'remove_vmm_meta',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_check_support_tcmu(self,
                                       **params: object,
@@ -2187,7 +2187,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'check_support_tcmu',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_clone_enc_cmp_image(self,
                                        **params: object,
@@ -2207,7 +2207,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'clone_enc_cmp_image',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_abe_verify(self,
                               **params: object,
@@ -2227,7 +2227,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'abe_verify',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_job_check(self,
                              **params: object,
@@ -2247,7 +2247,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'job_check',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_abe_cancel(self,
                               **params: object,
@@ -2267,7 +2267,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'abe_cancel',
-                                post=True, **params)
+                             post=True, **params)
 
     def restore_vm_get_available_mem(self,
                                      **params: object,
@@ -2288,7 +2288,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'get_available_mem',
-                                post=False, **params)
+                             post=False, **params)
 
     def restore_vm_state_writable_fuse_path(self,
                                             **params: object,
@@ -2308,7 +2308,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'state_writable_fuse_path',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_list_entry(self,
                        **params: object,
@@ -2328,7 +2328,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'list_entry',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_cloud_list_entry(self,
                              **params: object,
@@ -2348,7 +2348,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_list_entry',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_download(self,
                      **params: object,
@@ -2368,7 +2368,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'download',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_cloud_portal_download(self,
                                   **params: object,
@@ -2388,7 +2388,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_portal_download',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_cloud_get_os_info(self,
                               **params: object,
@@ -2408,7 +2408,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_get_os_info',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_cloud_db_verification(self,
                                   **params: object,
@@ -2428,7 +2428,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_db_verification',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_download_meta(self,
                           **params: object,
@@ -2448,7 +2448,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'download_meta',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_pre_hook(self,
                      **params: object,
@@ -2468,7 +2468,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'pre_hook',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_post_hook(self,
                       **params: object,
@@ -2488,7 +2488,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'post_hook',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_lock(self,
                  **params: object,
@@ -2508,7 +2508,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'lock',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_rollback_copy_versions(self,
                                    **params: object,
@@ -2528,7 +2528,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'rollback_copy_versions',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_get_detail(self,
                        **params: object,
@@ -2548,7 +2548,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_detail',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_create(self,
                    **params: object,
@@ -2568,7 +2568,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'create',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_validate_external_storage(self,
                                       **params: object,
@@ -2588,7 +2588,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'validate_external_storage',
-                                post=True, **params)
+                             post=True, **params)
 
     def aem_get_db_backup_info(self,
                                **params: object,
@@ -2608,7 +2608,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_db_backup_info',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_get_volume_info(self,
                             **params: object,
@@ -2628,7 +2628,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_volume_info',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_get_apdb_result(self,
                             **params: object,
@@ -2648,7 +2648,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_apdb_result',
-                                post=False, **params)
+                             post=False, **params)
 
     def aem_restore_entry(self,
                           **params: object,
@@ -2668,7 +2668,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'restore_entry',
-                                post=True, **params)
+                             post=True, **params)
 
     # ------------------------------------------------------------------
     # SYNO.ActiveBackup.Agentless: physical servers backed up without an
@@ -2693,7 +2693,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'test_connection',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_test_task_settings(self,
                                      **params: object,
@@ -2713,7 +2713,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'test_task_settings',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_list_device_folder(self,
                                      **params: object,
@@ -2733,7 +2733,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'list_device_folder',
-                                post=False, **params)
+                             post=False, **params)
 
     def agentless_smb_list_remote_folder(self,
                                          **params: object,
@@ -2753,7 +2753,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'smb_list_remote_folder',
-                                post=False, **params)
+                             post=False, **params)
 
     def agentless_test_rsync_module_connection(self,
                                                **params: object,
@@ -2773,7 +2773,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'test_rsync_module_connection',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_test_ssh_key(self,
                                **params: object,
@@ -2793,7 +2793,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'test_ssh_key',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_upload_ssh_key(self,
                                  **params: object,
@@ -2813,7 +2813,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'upload_ssh_key',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_remove_ssh_key_tmp_file(self,
                                           **params: object,
@@ -2833,7 +2833,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'remove_ssh_key_tmp_file',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_create_device(self,
                                 **params: object,
@@ -2853,7 +2853,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'create_device',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_set_device(self,
                              **params: object,
@@ -2873,7 +2873,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'set_device',
-                                post=True, **params)
+                             post=True, **params)
 
     def agentless_get_task_setting(self,
                                    **params: object,
@@ -2893,7 +2893,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'get_task_setting',
-                                post=False, **params)
+                             post=False, **params)
 
     def agentless_get_datapath_on_storage(self,
                                           **params: object,
@@ -2913,7 +2913,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'get_datapath_on_storage',
-                                post=False, **params)
+                             post=False, **params)
 
     # ------------------------------------------------------------------
     # SYNO.ActiveBackup.AEM: cluster AEM, attivita, installer degli agenti,
