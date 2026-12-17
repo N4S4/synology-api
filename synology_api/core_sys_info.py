@@ -858,7 +858,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            The raw namespace answer from DSM.
         """
         info = self.core_list[api_name]
         return self.request_data(api_name, info['path'],
@@ -913,7 +913,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The set result for the fan speed.
         """
         return self._hw_call('SYNO.Core.Hardware.FanSpeed', 'set',
                              dual_fan_speed=fan_speed)
@@ -933,7 +933,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when ZRAM is switched on or off.
         """
         return self._hw_call('SYNO.Core.Hardware.ZRAM', 'set',
                              enable_zram=str(enable_zram).lower())
@@ -960,7 +960,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the power recovery options.
         """
         return self._hw_call('SYNO.Core.Hardware.PowerRecovery', 'set',
                              rc_power_config=str(
@@ -998,7 +998,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the beep control options are saved.
         """
         flags = {'fan_fail': fan_fail, 'volume_crash': volume_crash,
                  'poweron_beep': poweron_beep, 'poweroff_beep': poweroff_beep}
@@ -1036,7 +1036,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The set result for the LED brightness.
         """
         api_name = 'SYNO.Core.Hardware.Led.Brightness'
         info = self.core_list[api_name]
@@ -1064,7 +1064,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the hibernation times are saved.
         """
         return self._hw_call('SYNO.Core.Hardware.Hibernation', 'set',
                              internal_hd_idletime=internal_hd_idletime,
@@ -1097,7 +1097,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the external UPS settings are saved.
         """
         api_name = 'SYNO.Core.ExternalDevice.UPS'
         info = self.core_list[api_name]
@@ -1218,7 +1218,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The shutdown request result for DSM.
         """
         api_name = 'SYNO.Core.System'
         info = self.core_list[api_name]
@@ -1235,7 +1235,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The reboot request result for DSM.
         """
         api_name = 'SYNO.Core.System'
         info = self.core_list[api_name]
@@ -1966,7 +1966,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the Smart Nano update setting.
         """
         api_name = 'SYNO.Core.Upgrade.Setting'
         info = self.core_list[api_name]
@@ -2219,7 +2219,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.DSM.FindMe``.
+            The start result for Find Me tracking.
         """
         api_name = "SYNO.DSM.FindMe"
         info = self.core_list[api_name]
@@ -2237,7 +2237,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.DSM.FindMe``.
+            The stop result for Find Me tracking.
         """
         api_name = "SYNO.DSM.FindMe"
         info = self.core_list[api_name]
@@ -2255,7 +2255,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.DSM.FindMe``.
+            The email providers Find Me supports.
         """
         api_name = "SYNO.DSM.FindMe"
         info = self.core_list[api_name]
@@ -2273,7 +2273,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.DSM.Network``.
+            The network entries DSM reports.
         """
         api_name = "SYNO.DSM.Network"
         info = self.core_list[api_name]
@@ -2339,7 +2339,7 @@ class SysInfo(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.DSM.PortEnable``.
+            The open result for the firewall port.
         """
         api_name = "SYNO.DSM.PortEnable"
         info = self.core_list[api_name]

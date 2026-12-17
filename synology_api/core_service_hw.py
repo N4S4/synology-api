@@ -99,7 +99,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the group extra admin get operation.
+            The extra admin group settings.
         """
         api_name = 'SYNO.Core.Group.ExtraAdmin'
         info = self.gen_list[api_name]
@@ -118,7 +118,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the group member list operation.
+            The members of the group.
         """
         api_name = 'SYNO.Core.Group.Member'
         info = self.gen_list[api_name]
@@ -132,7 +132,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the group valid local admin get operation.
+            The valid local admin information.
         """
         api_name = 'SYNO.Core.Group.ValidLocalAdmin'
         info = self.gen_list[api_name]
@@ -150,7 +150,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware lcm get operation.
+            The LCD panel settings.
         """
         api_name = 'SYNO.Core.Hardware.LCM'
         info = self.gen_list[api_name]
@@ -547,7 +547,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware memory layout get operation.
+            The memory layout information.
         """
         api_name = 'SYNO.Core.Hardware.MemoryLayout'
         info = self.gen_list[api_name]
@@ -561,7 +561,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware need reboot get operation.
+            Whether a reboot is needed.
         """
         api_name = 'SYNO.Core.Hardware.NeedReboot'
         info = self.gen_list[api_name]
@@ -575,7 +575,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware oob management get operation.
+            The out-of-band management (IPMI/BMC) settings.
         """
         api_name = 'SYNO.Core.Hardware.OOBManagement'
         info = self.gen_list[api_name]
@@ -589,7 +589,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware remote fan status get operation.
+            The remote fan status.
         """
         api_name = 'SYNO.Core.Hardware.RemoteFanStatus'
         info = self.gen_list[api_name]
@@ -603,7 +603,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware spectre meltdown get operation.
+            The Spectre/Meltdown mitigation status.
         """
         api_name = 'SYNO.Core.Hardware.SpectreMeltdown'
         info = self.gen_list[api_name]
@@ -617,7 +617,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the hardware video transcoding get operation.
+            Whether hardware video transcoding is available.
         """
         api_name = 'SYNO.Core.Hardware.VideoTranscoding'
         info = self.gen_list[api_name]
@@ -635,7 +635,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the iscsi fc target get operation.
+            The Fibre Channel target settings.
         """
         api_name = 'SYNO.Core.ISCSI.FCTarget'
         info = self.gen_list[api_name]
@@ -649,7 +649,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the iscsi host get operation.
+            The iSCSI host settings.
         """
         api_name = 'SYNO.Core.ISCSI.Host'
         info = self.gen_list[api_name]
@@ -663,7 +663,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the iscsi lunbkp get operation.
+            The iSCSI LUN backup settings.
         """
         api_name = 'SYNO.Core.ISCSI.Lunbkp'
         info = self.gen_list[api_name]
@@ -677,7 +677,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the iscsi node get operation.
+            The iSCSI node information.
         """
         api_name = 'SYNO.Core.ISCSI.Node'
         info = self.gen_list[api_name]
@@ -691,7 +691,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the iscsi replication get operation.
+            The iSCSI replication settings.
         """
         api_name = 'SYNO.Core.ISCSI.Replication'
         info = self.gen_list[api_name]
@@ -705,7 +705,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the iscsi vmware get operation.
+            The iSCSI VMware integration settings.
         """
         api_name = 'SYNO.Core.ISCSI.VMware'
         info = self.gen_list[api_name]
@@ -723,7 +723,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the media indexing get operation.
+            The media indexing settings.
         """
         api_name = 'SYNO.Core.MediaIndexing'
         info = self.gen_list[api_name]
@@ -742,7 +742,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the media indexing set operation.
+            The save result for the media indexing settings.
         """
         api_name = 'SYNO.Core.MediaIndexing'
         info = self.gen_list[api_name]
@@ -757,7 +757,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the media indexing index folder get operation.
+            The indexed folders.
         """
         api_name = 'SYNO.Core.MediaIndexing.IndexFolder'
         info = self.gen_list[api_name]
@@ -771,7 +771,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the media indexing media converter get operation.
+            The media converter settings.
         """
         api_name = 'SYNO.Core.MediaIndexing.MediaConverter'
         info = self.gen_list[api_name]
@@ -785,7 +785,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the media indexing scheduler get operation.
+            The media indexing scheduler settings.
         """
         api_name = 'SYNO.Core.MediaIndexing.Scheduler'
         info = self.gen_list[api_name]
@@ -799,7 +799,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the media indexing thumbnail quality get operation.
+            The thumbnail quality settings.
         """
         api_name = 'SYNO.Core.MediaIndexing.ThumbnailQuality'
         info = self.gen_list[api_name]
@@ -817,7 +817,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the mydscenter get operation.
+            The MyDS Center settings.
         """
         api_name = 'SYNO.Core.MyDSCenter'
         info = self.gen_list[api_name]
@@ -831,7 +831,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the mydscenter account get operation.
+            The MyDS Center account information.
         """
         api_name = 'SYNO.Core.MyDSCenter.Account'
         info = self.gen_list[api_name]
@@ -852,7 +852,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the mydscenter login operation.
+            The login result for MyDS Center.
         """
         api_name = 'SYNO.Core.MyDSCenter.Login'
         info = self.gen_list[api_name]
@@ -867,7 +867,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the mydscenter logout operation.
+            The logout result for MyDS Center.
         """
         api_name = 'SYNO.Core.MyDSCenter.Logout'
         info = self.gen_list[api_name]
@@ -881,7 +881,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the mydscenter purchase get operation.
+            The MyDS Center purchase information.
         """
         api_name = 'SYNO.Core.MyDSCenter.Purchase'
         info = self.gen_list[api_name]
@@ -899,7 +899,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the normal user get operation.
+            The normal user settings.
         """
         api_name = 'SYNO.Core.NormalUser'
         info = self.gen_list[api_name]
@@ -913,7 +913,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the normal user login notify get operation.
+            The normal user login notification settings.
         """
         api_name = 'SYNO.Core.NormalUser.LoginNotify'
         info = self.gen_list[api_name]
@@ -931,7 +931,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the oauth scope get operation.
+            The OAuth scope settings.
         """
         api_name = 'SYNO.Core.OAuth.Scope'
         info = self.gen_list[api_name]
@@ -945,7 +945,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the oauth server get operation.
+            The OAuth server settings.
         """
         api_name = 'SYNO.Core.OAuth.Server'
         info = self.gen_list[api_name]
@@ -964,7 +964,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the oauth server set operation.
+            The save result for the OAuth server settings.
         """
         api_name = 'SYNO.Core.OAuth.Server'
         info = self.gen_list[api_name]
@@ -983,7 +983,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package auto upgrade progress get operation.
+            The package auto-upgrade progress.
         """
         api_name = 'SYNO.Core.Package.AutoUpgrade.Progress'
         info = self.gen_list[api_name]
@@ -1004,7 +1004,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package control operation.
+            The run result for the package control action.
         """
         api_name = 'SYNO.Core.Package.Control'
         info = self.gen_list[api_name]
@@ -1018,7 +1018,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package fake iframe get operation.
+            The package fake iframe info.
         """
         api_name = 'SYNO.Core.Package.FakeIFrame'
         info = self.gen_list[api_name]
@@ -1032,7 +1032,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package feed list operation.
+            The package feeds.
         """
         api_name = 'SYNO.Core.Package.Feed'
         info = self.gen_list[api_name]
@@ -1051,7 +1051,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package feed set operation.
+            The save result for the package feed settings.
         """
         api_name = 'SYNO.Core.Package.Feed'
         info = self.gen_list[api_name]
@@ -1066,7 +1066,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package legal prerelease get operation.
+            Whether the pre-release legal agreement is accepted.
         """
         api_name = 'SYNO.Core.Package.Legal.PreRelease'
         info = self.gen_list[api_name]
@@ -1085,7 +1085,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package log get operation.
+            The package log entries.
         """
         api_name = 'SYNO.Core.Package.Log'
         info = self.gen_list[api_name]
@@ -1101,7 +1101,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package myds get operation.
+            The MyDS package information.
         """
         api_name = 'SYNO.Core.Package.MyDS'
         info = self.gen_list[api_name]
@@ -1115,7 +1115,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package myds purchase get operation.
+            The MyDS package purchase information.
         """
         api_name = 'SYNO.Core.Package.MyDS.Purchase'
         info = self.gen_list[api_name]
@@ -1134,7 +1134,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package progress get operation.
+            The package installation or upgrade progress.
         """
         api_name = 'SYNO.Core.Package.Progress'
         info = self.gen_list[api_name]
@@ -1155,7 +1155,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package screenshot get operation.
+            The package screenshots.
         """
         api_name = 'SYNO.Core.Package.Screenshot'
         info = self.gen_list[api_name]
@@ -1174,7 +1174,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package screenshot server get operation.
+            The package screenshot from the server.
         """
         api_name = 'SYNO.Core.Package.Screenshot.Server'
         info = self.gen_list[api_name]
@@ -1188,7 +1188,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package setting update get operation.
+            The package update settings.
         """
         api_name = 'SYNO.Core.Package.Setting.Update'
         info = self.gen_list[api_name]
@@ -1207,7 +1207,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package thumb get operation.
+            The package thumbnail.
         """
         api_name = 'SYNO.Core.Package.Thumb'
         info = self.gen_list[api_name]
@@ -1226,7 +1226,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the package thumb server get operation.
+            The package thumbnail from the server.
         """
         api_name = 'SYNO.Core.Package.Thumb.Server'
         info = self.gen_list[api_name]
@@ -1244,7 +1244,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the personal notification device get operation.
+            The personal notification device settings.
         """
         api_name = 'SYNO.Core.PersonalNotification.Device'
         info = self.gen_list[api_name]
@@ -1258,7 +1258,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the personal notification event get operation.
+            The personal notification events.
         """
         api_name = 'SYNO.Core.PersonalNotification.Event'
         info = self.gen_list[api_name]
@@ -1272,7 +1272,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the personal notification filter get operation.
+            The personal notification filter settings.
         """
         api_name = 'SYNO.Core.PersonalNotification.Filter'
         info = self.gen_list[api_name]
@@ -1291,7 +1291,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the personal notification filter set operation.
+            The save result for the notification filter settings.
         """
         api_name = 'SYNO.Core.PersonalNotification.Filter'
         info = self.gen_list[api_name]
@@ -1306,7 +1306,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the personal notification mobile get operation.
+            The personal notification mobile settings.
         """
         api_name = 'SYNO.Core.PersonalNotification.Mobile'
         info = self.gen_list[api_name]
@@ -1320,7 +1320,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the personal notification settings get operation.
+            The personal notification settings.
         """
         api_name = 'SYNO.Core.PersonalNotification.Settings'
         info = self.gen_list[api_name]
@@ -1339,7 +1339,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the personal notification settings set operation.
+            The save result for the personal notification settings.
         """
         api_name = 'SYNO.Core.PersonalNotification.Settings'
         info = self.gen_list[api_name]
@@ -1358,7 +1358,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the photo viewer get operation.
+            The photo viewer settings.
         """
         api_name = 'SYNO.Core.PhotoViewer'
         info = self.gen_list[api_name]
@@ -1376,7 +1376,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the port forwarding get operation.
+            The port forwarding settings.
         """
         api_name = 'SYNO.Core.PortForwarding'
         info = self.gen_list[api_name]
@@ -1390,7 +1390,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the port forwarding compatibility get operation.
+            Whether port forwarding is compatible.
         """
         api_name = 'SYNO.Core.PortForwarding.Compatibility'
         info = self.gen_list[api_name]
@@ -1404,7 +1404,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the port forwarding router info get operation.
+            The router information for port forwarding.
         """
         api_name = 'SYNO.Core.PortForwarding.RouterInfo'
         info = self.gen_list[api_name]
@@ -1418,7 +1418,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the port forwarding router list operation.
+            The detected routers.
         """
         api_name = 'SYNO.Core.PortForwarding.RouterList'
         info = self.gen_list[api_name]
@@ -1432,7 +1432,7 @@ class CoreServiceHW(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the port forwarding rules serv get operation.
+            The service-based port forwarding rules.
         """
         api_name = 'SYNO.Core.PortForwarding.Rules.Serv'
         info = self.gen_list[api_name]

@@ -58,7 +58,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the 802.1X authentication settings.
         """
         api_name = 'SYNO.Core.Network.Authentication'
         info = self.core_list[api_name]
@@ -114,7 +114,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The upload result for the 802.1X authentication certificates.
         """
         api_name = 'SYNO.Core.Network.Authentication.Cert'
         info = self.core_list[api_name]
@@ -136,7 +136,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the 802.1X authentication certificates.
         """
         api_name = 'SYNO.Core.Network.Authentication.Cert'
         info = self.core_list[api_name]
@@ -183,7 +183,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the external ethernet configuration.
         """
         api_name = 'SYNO.Core.Network.Ethernet.External'
         info = self.core_list[api_name]
@@ -265,7 +265,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the IPv6 settings.
         """
         api_name = 'SYNO.Core.Network.IPv6'
         info = self.core_list[api_name]
@@ -380,7 +380,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the IPv6 router advertisement settings.
         """
         api_name = 'SYNO.Core.Network.IPv6.Router'
         info = self.core_list[api_name]
@@ -441,7 +441,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the IPv6 router prefix settings.
         """
         api_name = 'SYNO.Core.Network.IPv6.Router.Prefix'
         info = self.core_list[api_name]
@@ -498,7 +498,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the MAC cloning configuration.
         """
         api_name = 'SYNO.Core.Network.MACClone'
         info = self.core_list[api_name]
@@ -547,7 +547,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the Open vSwitch settings.
         """
         api_name = 'SYNO.Core.Network.OVS'
         info = self.core_list[api_name]
@@ -601,7 +601,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the PPPoE relay settings.
         """
         api_name = 'SYNO.Core.Network.PPPoE.Relay'
         info = self.core_list[api_name]
@@ -740,7 +740,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new static route.
         """
         api_name = 'SYNO.Core.Network.Router.Static.Route'
         info = self.core_list[api_name]
@@ -770,7 +770,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the static route.
         """
         api_name = 'SYNO.Core.Network.Router.Static.Route'
         info = self.core_list[api_name]
@@ -831,7 +831,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the router traffic control rules.
         """
         api_name = 'SYNO.Core.Network.TrafficControl.RouterRules'
         info = self.core_list[api_name]
@@ -907,7 +907,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new traffic control rule.
         """
         api_name = 'SYNO.Core.Network.TrafficControl.Rules'
         info = self.core_list[api_name]
@@ -937,7 +937,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the traffic control rule.
         """
         api_name = 'SYNO.Core.Network.TrafficControl.Rules'
         info = self.core_list[api_name]
@@ -982,7 +982,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the UPnP server settings.
         """
         api_name = 'SYNO.Core.Network.UPnPServer'
         info = self.core_list[api_name]
@@ -1027,7 +1027,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the Wake on LAN settings.
         """
         api_name = 'SYNO.Core.Network.WOL'
         info = self.core_list[api_name]
@@ -1054,7 +1054,7 @@ class CoreNetwork(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The send result for the magic packet.
         """
         api_name = 'SYNO.Core.Network.WOL'
         info = self.core_list[api_name]
