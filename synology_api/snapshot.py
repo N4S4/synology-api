@@ -1394,3 +1394,2740 @@ class Snapshot(base_api.BaseApi):
         req_param = {'version': info['maxVersion'], 'method': 'list'}
 
         return self.request_data(api_name, api_path, req_param)
+
+    def _replication_call(self,
+                          api_name: str,
+                          method: str,
+                          post: bool = False,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call a replication namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.DR.Plan.DRSite``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def replication_plan_create(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Create a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'create',
+                                      post=True, **params)
+
+    def replication_plan_delete(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Delete a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'delete',
+                                      post=True, **params)
+
+    def replication_plan_export(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Export a replication plan configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'export',
+                                      post=True, **params)
+
+    def replication_plan_import_plan(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Import a replication plan from an exported configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'import_plan',
+                                      post=True, **params)
+
+    def replication_plan_edit(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Edit a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'edit',
+                                      post=True, **params)
+
+    def replication_plan_refresh(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Refresh the state of a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'refresh',
+                                      post=True, **params)
+
+    def replication_plan_stop(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Stop a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'stop',
+                                      post=True, **params)
+
+    def replication_plan_pause(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Pause a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'pause',
+                                      post=True, **params)
+
+    def replication_plan_switchover(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Swap roles with the replication site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'switchover',
+                                      post=True, **params)
+
+    def replication_plan_testfailover(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Start a test failover for a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'testfailover',
+                                      post=True, **params)
+
+    def replication_plan_cleanup_testfailover(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Clean up a test failover.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'cleanup_testfailover',
+                                      post=True, **params)
+
+    def replication_plan_failover(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Start the failover of a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'failover',
+                                      post=True, **params)
+
+    def replication_plan_commit_failover(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Commit the failover, making the replica the primary site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'commit_failover',
+                                      post=True, **params)
+
+    def replication_plan_undo_failover(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Undo a failover and go back to normal replication.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'undo_failover',
+                                      post=True, **params)
+
+    def replication_plan_reprotect(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Reprotect a replication plan after a failover.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'reprotect',
+                                      post=True, **params)
+
+    def replication_plan_failback(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Fail back the service to the original site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'failback',
+                                      post=True, **params)
+
+    def replication_plan_relay(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Forward a request to the remote site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'relay',
+                                      post=True, **params)
+
+    def replication_plan_check_remote_conn(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Check the connection to the remote site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'check_remote_conn',
+                                      post=True, **params)
+
+    def replication_plan_get_poll_task(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Get the status of a polled operation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'get_poll_task',
+                                      post=False, **params)
+
+    def replication_plan_stop_poll_task(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Stop polling an operation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'stop_poll_task',
+                                      post=True, **params)
+
+    def replication_plan_get_op_profile(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Get the operation profile of a replication plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'get_op_profile',
+                                      post=False, **params)
+
+    def replication_plan_can_switchover(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Check whether the plan can switch over.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_switchover',
+                                      post=False, **params)
+
+    def replication_plan_can_testfailover(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Check whether the plan can run a test failover.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_testfailover',
+                                      post=False, **params)
+
+    def replication_plan_can_cleanup_testfailover(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Check whether a test failover can be cleaned up.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_cleanup_testfailover',
+                                      post=False, **params)
+
+    def replication_plan_can_failover(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Check whether the plan can fail over.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_failover',
+                                      post=False, **params)
+
+    def replication_plan_can_commit_failover(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Check whether a failover can be committed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_commit_failover',
+                                      post=False, **params)
+
+    def replication_plan_can_undo_failover(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Check whether a failover can be undone.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_undo_failover',
+                                      post=False, **params)
+
+    def replication_plan_can_sync(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Check whether the plan can sync.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_sync',
+                                      post=False, **params)
+
+    def replication_plan_can_edit(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Check whether the plan can be edited.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_edit',
+                                      post=False, **params)
+
+    def replication_plan_can_delete(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Check whether the plan can be deleted.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_delete',
+                                      post=False, **params)
+
+    def replication_plan_can_export(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Check whether the plan can be exported.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_export',
+                                      post=False, **params)
+
+    def replication_plan_can_import(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Check whether a plan can be imported.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_import',
+                                      post=False, **params)
+
+    def replication_plan_can_reprotect(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Check whether the plan can be reprotected.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'can_reprotect',
+                                      post=False, **params)
+
+    def replication_site_can_create(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Check whether a replication site can be created.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_create',
+                                      post=False, **params)
+
+    def replication_site_create(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Create a replication site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'create',
+                                      post=True, **params)
+
+    def replication_site_import_plan(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Import a plan on a replication site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'import_plan',
+                                      post=True, **params)
+
+    def replication_site_edit(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Edit a replication site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'edit',
+                                      post=True, **params)
+
+    def replication_site_sync(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Sync a replication site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'sync',
+                                      post=True, **params)
+
+    def replication_site_can_sync(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Check whether the site can sync.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_sync',
+                                      post=False, **params)
+
+    def replication_site_can_edit(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Check whether the site can be edited.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_edit',
+                                      post=False, **params)
+
+    def replication_site_can_export(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Check whether the site can be exported.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_export',
+                                      post=False, **params)
+
+    def replication_site_can_import(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Check whether a plan can be imported on the site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_import',
+                                      post=False, **params)
+
+    def replication_site_switchover(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Swap roles from the site side.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'switchover',
+                                      post=True, **params)
+
+    def replication_site_can_switchover(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Check whether the site can switch over.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_switchover',
+                                      post=False, **params)
+
+    def replication_site_backup_conf(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Back up the site configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'backup_conf',
+                                      post=True, **params)
+
+    def replication_site_testfailover(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Start a test failover on the site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'testfailover',
+                                      post=True, **params)
+
+    def replication_site_can_testfailover(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Check whether the site can run a test failover.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_testfailover',
+                                      post=False, **params)
+
+    def replication_site_cleanup_testfailover(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Clean up a test failover on the site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'cleanup_testfailover',
+                                      post=True, **params)
+
+    def replication_site_can_cleanup_testfailover(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Check whether a test failover on the site can be cleaned up.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_cleanup_testfailover',
+                                      post=False, **params)
+
+    def replication_site_failover(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Start the failover of a replication site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'failover',
+                                      post=True, **params)
+
+    def replication_site_can_failover(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Check whether the site can fail over.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_failover',
+                                      post=False, **params)
+
+    def replication_site_reprotect(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Reprotect a replication site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'reprotect',
+                                      post=True, **params)
+
+    def replication_site_can_reprotect(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Check whether the site can be reprotected.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'can_reprotect',
+                                      post=False, **params)
+
+    def replication_site_create_target_name(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Get a target name for a new site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'create_target_name',
+                                      post=False, **params)
+
+    def replication_site_receive_snapshot(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Receive a snapshot from the remote site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.DRSite'
+        return self._replication_call(api_name, 'receive_snapshot',
+                                      post=True, **params)
+
+    def replication_main_site_can_create(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Check whether a main site can be created.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_create',
+                                      post=False, **params)
+
+    def replication_main_site_create(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Create a main site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'create',
+                                      post=True, **params)
+
+    def replication_main_site_edit(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Edit a main site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'edit',
+                                      post=True, **params)
+
+    def replication_main_site_can_edit(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Check whether the main site can be edited.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_edit',
+                                      post=False, **params)
+
+    def replication_main_site_sync(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Sync a main site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'sync',
+                                      post=True, **params)
+
+    def replication_main_site_can_sync(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Check whether the main site can sync.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_sync',
+                                      post=False, **params)
+
+    def replication_main_site_stop(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Stop a main site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'stop',
+                                      post=True, **params)
+
+    def replication_main_site_unsync_size(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Get the size of the data not yet synchronized.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'unsync_size',
+                                      post=False, **params)
+
+    def replication_main_site_switchover(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Swap roles from the main site side.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'switchover',
+                                      post=True, **params)
+
+    def replication_main_site_can_switchover(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Check whether the main site can switch over.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_switchover',
+                                      post=False, **params)
+
+    def replication_main_site_can_testfailover(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Check whether the main site can run a test failover.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_testfailover',
+                                      post=False, **params)
+
+    def replication_main_site_can_cleanup_testfailover(self,
+                                                       **params: object,
+                                                       ) -> dict[str, object] | str:
+        """
+        Check whether a test failover on the main site can be cleaned up.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_cleanup_testfailover',
+                                      post=False, **params)
+
+    def replication_main_site_can_failover(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Check whether the main site can fail over.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_failover',
+                                      post=False, **params)
+
+    def replication_main_site_reprotect(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Reprotect the main site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'reprotect',
+                                      post=True, **params)
+
+    def replication_main_site_can_reprotect(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Check whether the main site can be reprotected.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_reprotect',
+                                      post=False, **params)
+
+    def replication_main_site_export(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Export the main site configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'export',
+                                      post=True, **params)
+
+    def replication_main_site_can_export(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Check whether the main site can be exported.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.MainSite'
+        return self._replication_call(api_name, 'can_export',
+                                      post=False, **params)
+
+    def replication_plan_site_can_delete(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Check whether the plan site can be deleted.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'can_delete',
+                                      post=False, **params)
+
+    def replication_plan_site_delete(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Delete a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'delete',
+                                      post=True, **params)
+
+    def replication_plan_site_stop(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Stop a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'stop',
+                                      post=True, **params)
+
+    def replication_plan_site_pause(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Pause a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'pause',
+                                      post=True, **params)
+
+    def replication_plan_site_edit(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Edit a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'edit',
+                                      post=True, **params)
+
+    def replication_plan_site_notify(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Send a notification on a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'notify',
+                                      post=True, **params)
+
+    def replication_plan_site_add_log(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Add a log entry to a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'add_log',
+                                      post=True, **params)
+
+    def replication_plan_site_list(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        List the plan sites.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The API response with the list of plan sites under ``data``, or a
+            string with error details.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'list',
+                                      post=False, **params)
+
+    def replication_plan_site_list_snapshot(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        List the snapshots of a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'list_snapshot',
+                                      post=False, **params)
+
+    def replication_plan_site_info(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Get information about the replication site configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The replica support flags under ``data`` (``is_replica_supported``,
+            ``max_dr_replica``, ``adv_replica_support``,
+            ``global_setting_support``), or a string with error details.
+
+            Examples
+            --------
+            ```json
+            {
+                "data": {
+                    "adv_replica_support": [
+                        "btrfs_replica_cert",
+                        "data_ip",
+                        "encrypted_share",
+                        "homes",
+                        "multiple_homes",
+                        "src_interface",
+                        "sync_local_schedule_snapshots",
+                        "sync_window"
+                    ],
+                    "global_setting_support": null,
+                    "is_replica_supported": true,
+                    "max_dr_replica": 64
+                },
+                "success": true
+            }
+            ```
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'info',
+                                      post=False, **params)
+
+    def replication_plan_site_get_setting(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Get the settings of a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The site settings under ``data`` (``max_sending_size``,
+            ``window_sched_id``), or a string with error details.
+
+            Examples
+            --------
+            ```json
+            {
+                "data": {
+                    "max_sending_size": 1,
+                    "window_sched_id": -1
+                },
+                "success": true
+            }
+            ```
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'get_setting',
+                                      post=False, **params)
+
+    def replication_plan_site_set_setting(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Set the settings of a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'set_setting',
+                                      post=True, **params)
+
+    def replication_plan_site_set(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Set the configuration of a plan site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'set',
+                                      post=True, **params)
+
+    def replication_plan_site_check_replica_conn(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Check the connection to the replica site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'check_replica_conn',
+                                      post=True, **params)
+
+    def replication_plan_site_check_supported(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Check which replication features the site supports.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Plan.Site'
+        return self._replication_call(api_name, 'check_supported',
+                                      post=False, **params)
+
+    # Alias dei nomi precedenti, mantenuti per compatibilita.
+    dr_plan_info = replication_plan_info
+    dr_plan_get = replication_plan_get
+    dr_topology_get = replication_topology_get
+    dr_topology_list = replication_topology_list
+
+    # ------------------------------------------------------------------
+    # SYNO.Replica.Share and SYNO.Replica.Volume: replication of shared
+    # folders and volumes, same package as the plans above.
+    # ------------------------------------------------------------------
+
+    def replica_share_create(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Create a share replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'create',
+                                      post=True, **params)
+
+    def replica_share_create_share(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Create the shared folder on the replica side.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'create_share',
+                                      post=True, **params)
+
+    def replica_share_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the replica of a shared folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'get',
+                                      post=False, **params)
+
+    def replica_share_get_share_status(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Get the status of a shared folder replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'get_share_status',
+                                      post=False, **params)
+
+    def replica_share_lock_snap(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Lock the snapshots of a share replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'lock_snap',
+                                      post=True, **params)
+
+    def replica_share_unlock_snap(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Unlock the snapshots of a share replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'unlock_snap',
+                                      post=True, **params)
+
+    def replica_share_lock_snap_path(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Lock the snapshots of a path in a share replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'lock_snap_path',
+                                      post=True, **params)
+
+    def replica_share_unlock_snap_path(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Unlock the snapshots of a path in a share replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'unlock_snap_path',
+                                      post=True, **params)
+
+    def replica_share_pre_recv(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Prepare the receive of a share snapshot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'pre_recv',
+                                      post=True, **params)
+
+    def replica_share_post_recv(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Finish the receive of a share snapshot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'post_recv',
+                                      post=True, **params)
+
+    def replica_share_get_recv_sync_status(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Get the receive sync status of a share replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'get_recv_sync_status',
+                                      post=False, **params)
+
+    def replica_share_validate_share_set(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Validate a share replica configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'validate_share_set',
+                                      post=True, **params)
+
+    def replica_share_validate_share_delete(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Validate the deletion of a share replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'validate_share_delete',
+                                      post=True, **params)
+
+    def replica_share_receive(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Receive a snapshot from the remote site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'receive',
+                                      post=True, **params)
+
+    def replica_share_sync_finish(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Mark a share replica sync as finished.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Share'
+        return self._replication_call(api_name, 'sync_finish',
+                                      post=True, **params)
+
+    def replica_volume_create_volume(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Create a volume replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Volume'
+        return self._replication_call(api_name, 'create_volume',
+                                      post=True, **params)
+
+    def replica_volume_get_volume_status(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Get the status of a volume replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Volume'
+        return self._replication_call(api_name, 'get_volume_status',
+                                      post=False, **params)
+
+    def replica_volume_lock_snap(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Lock the snapshots of a volume replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Volume'
+        return self._replication_call(api_name, 'lock_snap',
+                                      post=True, **params)
+
+    def replica_volume_unlock_snap(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Unlock the snapshots of a volume replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Volume'
+        return self._replication_call(api_name, 'unlock_snap',
+                                      post=True, **params)
+
+    def replica_volume_pre_recv(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Prepare the receive of a volume snapshot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Volume'
+        return self._replication_call(api_name, 'pre_recv',
+                                      post=True, **params)
+
+    def replica_volume_post_recv(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Finish the receive of a volume snapshot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Volume'
+        return self._replication_call(api_name, 'post_recv',
+                                      post=True, **params)
+
+    def replica_volume_list_snaps(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        List the snapshots of a volume replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Replica.Volume'
+        return self._replication_call(api_name, 'list_snaps',
+                                      post=False, **params)
+
+
+class BtrfsReplica(base_api.BaseApi):
+    """
+    Btrfs replication between volumes and NAS: snapshots, tokens and receive.
+
+    The namespace does not contain ``Core``: without ``application`` the API list
+    would stay empty and every method would raise KeyError.
+
+    Parameters
+    ----------
+    *args : Any
+        Positional arguments forwarded to ``BaseApi``.
+    **kwargs : dict[str, object]
+        Keyword arguments forwarded to ``BaseApi``. ``application`` is
+        forced to ``Btrfs.Replica`` unless the caller sets it.
+    """
+
+    def __init__(self,
+                 *args,
+                 **kwargs,
+                 ) -> None:
+        """
+        Initialize the client with the right API list context.
+
+        Parameters
+        ----------
+        *args : Any
+            Positional arguments forwarded to ``BaseApi``.
+        **kwargs : dict[str, object]
+            Keyword arguments forwarded to ``BaseApi``. ``application`` is
+            forced to ``Btrfs.Replica`` unless the caller sets it.
+        """
+        kwargs.setdefault('application', 'Btrfs.Replica')
+        super().__init__(*args, **kwargs)
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Btrfs.Replica.Core``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        info = self.core_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def replica_list_snap(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the snapshots of a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'list_snap',
+                              post=False, **params)
+
+    def replica_get(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Get a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def replica_set(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Set a replica configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def replica_create(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Create a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'create',
+                              post=True, **params)
+
+    def replica_receive(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Receive a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'receive',
+                              post=True, **params)
+
+    def replica_set_token(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Set the token used to receive a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'set_token',
+                              post=True, **params)
+
+    def replica_set_direction(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Set the direction of a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'set_direction',
+                              post=True, **params)
+
+    def replica_get_remote_snap_path(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Get the remote snapshot path of a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'get_remote_snap_path',
+                              post=False, **params)
+
+    def replica_delete_subvol(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Delete the subvolume of a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'delete_subvol',
+                              post=True, **params)
+
+    def replica_start_recv_server(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Start the receive server for a replica.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica'
+        return self._pkg_call(api_name, 'start_recv_server',
+                              post=True, **params)
+
+    def core_get_recv_token(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get the receive token.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica.Core'
+        return self._pkg_call(api_name, 'get_recv_token',
+                              post=False, **params)
+
+    def core_drop_recv_token(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Drop the receive token.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica.Core'
+        return self._pkg_call(api_name, 'drop_recv_token',
+                              post=True, **params)
+
+    def core_get_sync_size(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get the size of the data to sync.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.Btrfs.Replica.Core'
+        return self._pkg_call(api_name, 'get_sync_size',
+                              post=False, **params)
+
+
+class DRCredential(base_api.BaseApi):
+    """
+    Disaster Recovery: replication credentials, configuration and test.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.DR.Credential``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def dr_credential_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Set the replication credentials.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Credential'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def dr_credential_reverse_set(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Set the credentials in reverse, from the remote site.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Credential'
+        return self._pkg_call(api_name, 'reverse_set',
+                              post=True, **params)
+
+    def dr_credential_test_set(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Test the credentials before saving them.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Credential'
+        return self._pkg_call(api_name, 'test_set',
+                              post=True, **params)
+
+    def dr_credential_test_cred_id(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Test an existing credential by id.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            API response.
+        """
+        api_name = 'SYNO.DR.Credential'
+        return self._pkg_call(api_name, 'test_cred_id',
+                              post=True, **params)
