@@ -1285,44 +1285,92 @@ class Snapshot(base_api.BaseApi):
 
     def dr_plan_info(self) -> dict[str, object] | str:
         """
-        Get disaster recovery plan information (read-only).
+        Get disaster recovery plan information.
+
+        Name kept for compatibility with the version published on the
+        mainline, which exposes it as ``dr_plan_info``. Delegates to
+        ``replication_plan_info``, which uses the same endpoint with the
+        new naming. Do not remove: it would break the code of anyone already
+        using this wrapper.
 
         Returns
         -------
         dict[str, object] or str
             DR plan info or error message.
         """
-        api_name = 'SYNO.DR.Plan'
-        info = self.gen_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'info'}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self.replication_plan_info()
 
     def dr_plan_get(self) -> dict[str, object] | str:
         """
-        Get disaster recovery plan details (read-only).
+        Get disaster recovery plan details.
+
+        Compatibility alias for ``replication_plan_get``.
 
         Returns
         -------
         dict[str, object] or str
             DR plan details or error message.
         """
-        api_name = 'SYNO.DR.Plan'
-        info = self.gen_list[api_name]
-        api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'get'}
-
-        return self.request_data(api_name, api_path, req_param)
+        return self.replication_plan_get()
 
     def dr_topology_get(self) -> dict[str, object] | str:
         """
-        Get disaster recovery topology (read-only).
+        Get disaster recovery topology.
+
+        Compatibility alias for ``replication_topology_get``.
 
         Returns
         -------
         dict[str, object] or str
             DR topology or error message.
+        """
+        return self.replication_topology_get()
+
+    def dr_topology_list(self) -> dict[str, object] | str:
+        """
+        List disaster recovery topology entries.
+
+        Compatibility alias for ``replication_topology_list``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            DR topology list or error message.
+        """
+        return self.replication_topology_list()
+
+    def replication_plan_info(self) -> dict[str, object] | str:
+        """
+        Get information about the disaster recovery plans.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Disaster recovery plan information or error message.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'info')
+
+    def replication_plan_get(self) -> dict[str, object] | str:
+        """
+        Get the details of a disaster recovery plan.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Disaster recovery plan details or error message.
+        """
+        api_name = 'SYNO.DR.Plan'
+        return self._replication_call(api_name, 'get')
+
+    def replication_topology_get(self) -> dict[str, object] | str:
+        """
+        Get the disaster recovery topology.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Disaster recovery topology or error message.
         """
         api_name = 'SYNO.DR.Topology'
         info = self.gen_list[api_name]
@@ -1331,14 +1379,14 @@ class Snapshot(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    def dr_topology_list(self) -> dict[str, object] | str:
+    def replication_topology_list(self) -> dict[str, object] | str:
         """
-        List disaster recovery topology entries (read-only).
+        List the entries of the disaster recovery topology.
 
         Returns
         -------
         dict[str, object] or str
-            DR topology list or error message.
+            Disaster recovery topology list or error message.
         """
         api_name = 'SYNO.DR.Topology'
         info = self.gen_list[api_name]
