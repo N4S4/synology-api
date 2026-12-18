@@ -91,7 +91,7 @@ class ChatUser(BaseApi):
     """
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Channel Management (SYNO.Chat.Channel — maxVersion 5)
+    # Channel Management (SYNO.Chat.Channel - maxVersion 5)
     # ═══════════════════════════════════════════════════════════════════════
 
     def channel_list(
@@ -109,8 +109,8 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str or dict[int, str]
-            Full API response, or ``{channel_id: name}`` dict
-            when ``simple=True``.
+            The channels under ``data['channels']``, or a ``{channel_id:
+            name}`` mapping when ``simple=True``.
 
         Examples
         --------
@@ -131,7 +131,7 @@ class ChatUser(BaseApi):
                 if name:
                     simple_dict[ch_id] = name
                 elif ch.get("members"):
-                    # Empty name = DM/bot channel — show member IDs
+                    # Empty name = DM/bot channel - show member IDs
                     members = ",".join(str(m) for m in ch["members"])
                     prefix = "BOT" if ch.get("type") == "chatbot" else "DM"
                     simple_dict[ch_id] = f"({prefix}:[{members}])"
@@ -181,7 +181,7 @@ class ChatUser(BaseApi):
 
         # Step 2: Auto-join (like the Synology Chat UI does)
         # Note: join may return error 117 if create already auto-joined the
-        # caller — that is NOT a failure, the user is already a member.
+        # caller - that is NOT a failure, the user is already a member.
         join_result = self.request_data(
             api_name, info["path"],
             {"version": 1, "method": "join", "channel_id": ch_id},
@@ -216,7 +216,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The close result for the chat channel.
 
         Examples
         --------
@@ -241,7 +241,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The archive result for the chat channel.
 
         Examples
         --------
@@ -270,7 +270,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The invite result for the named channel.
 
         Examples
         --------
@@ -301,7 +301,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The join result for the channel.
 
         Examples
         --------
@@ -331,7 +331,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The leave result for the channel.
 
         Examples
         --------
@@ -361,7 +361,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The view result for the channel.
 
         Examples
         --------
@@ -395,7 +395,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The channel notification preferences.
         """
         api_name = "SYNO.Chat.Channel.Preference"
         info = self.gen_list[api_name]
@@ -406,7 +406,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # User Management (SYNO.Chat.User — maxVersion 3)
+    # User Management (SYNO.Chat.User - maxVersion 3)
     # ═══════════════════════════════════════════════════════════════════════
 
     def user_list(self) -> dict[str, object] | str:
@@ -416,7 +416,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The Chat users under ``data['users']``.
         """
         api_name = "SYNO.Chat.User"
         info = self.gen_list[api_name]
@@ -437,7 +437,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The details of the Chat user.
         """
         api_name = "SYNO.Chat.User"
         info = self.gen_list[api_name]
@@ -459,7 +459,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The online status of the Chat user.
         """
         api_name = "SYNO.Chat.User.Status"
         info = self.gen_list[api_name]
@@ -481,7 +481,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The avatar of the Chat user.
         """
         api_name = "SYNO.Chat.User.Avatar"
         info = self.gen_list[api_name]
@@ -498,7 +498,8 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The Chat preferences of the current user under
+            ``data['preferences']``.
         """
         api_name = "SYNO.Chat.User.Preference"
         info = self.gen_list[api_name]
@@ -508,7 +509,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Webhooks — Incoming (SYNO.Chat.Webhook.Incoming — maxVersion 1)
+    # Webhooks - Incoming (SYNO.Chat.Webhook.Incoming - maxVersion 1)
     # ═══════════════════════════════════════════════════════════════════════
 
     def incoming_webhook_list(self) -> dict[str, object] | str:
@@ -518,7 +519,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The incoming webhooks under ``data['webhook_incomings']``.
         """
         api_name = "SYNO.Chat.Webhook.Incoming"
         info = self.gen_list[api_name]
@@ -579,7 +580,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the incoming webhook.
         """
         api_name = "SYNO.Chat.Webhook.Incoming"
         info = self.gen_list[api_name]
@@ -590,7 +591,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Webhooks — Outgoing (SYNO.Chat.Webhook.Outgoing — maxVersion 1)
+    # Webhooks - Outgoing (SYNO.Chat.Webhook.Outgoing - maxVersion 1)
     # ═══════════════════════════════════════════════════════════════════════
 
     def outgoing_webhook_list(self) -> dict[str, object] | str:
@@ -600,7 +601,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The outgoing webhooks under ``data['webhook_outgoings']``.
         """
         api_name = "SYNO.Chat.Webhook.Outgoing"
         info = self.gen_list[api_name]
@@ -629,7 +630,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The created outgoing webhook.
         """
         if events is None:
             events = ["message"]
@@ -655,7 +656,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the outgoing webhook.
         """
         api_name = "SYNO.Chat.Webhook.Outgoing"
         info = self.gen_list[api_name]
@@ -666,7 +667,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Webhooks — Slash Commands (SYNO.Chat.Webhook.Slash — maxVersion 2)
+    # Webhooks - Slash Commands (SYNO.Chat.Webhook.Slash - maxVersion 2)
     # ═══════════════════════════════════════════════════════════════════════
 
     def slash_command_list(self) -> dict[str, object] | str:
@@ -676,7 +677,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The slash commands under ``data['webhook_slashs']``.
         """
         api_name = "SYNO.Chat.Webhook.Slash"
         info = self.gen_list[api_name]
@@ -705,7 +706,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The created slash command.
         """
         api_name = "SYNO.Chat.Webhook.Slash"
         info = self.gen_list[api_name]
@@ -729,7 +730,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the slash command.
         """
         api_name = "SYNO.Chat.Webhook.Slash"
         info = self.gen_list[api_name]
@@ -740,7 +741,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Webhooks — BuiltIn (SYNO.Chat.Webhook.BuiltIn — maxVersion 2)
+    # Webhooks - BuiltIn (SYNO.Chat.Webhook.BuiltIn - maxVersion 2)
     # ═══════════════════════════════════════════════════════════════════════
 
     def builtin_webhook_list(self) -> dict[str, object] | str:
@@ -750,7 +751,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The built-in webhook integrations.
         """
         api_name = "SYNO.Chat.Webhook.BuiltIn"
         info = self.gen_list[api_name]
@@ -760,7 +761,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Webhooks — Broadcast (SYNO.Chat.Webhook.Broadcast — maxVersion 1)
+    # Webhooks - Broadcast (SYNO.Chat.Webhook.Broadcast - maxVersion 1)
     # ═══════════════════════════════════════════════════════════════════════
 
     def broadcast_webhook_list(self) -> dict[str, object] | str:
@@ -770,7 +771,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The broadcast webhooks.
         """
         api_name = "SYNO.Chat.Webhook.Broadcast"
         info = self.gen_list[api_name]
@@ -780,7 +781,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Bots (SYNO.Chat.Bot — maxVersion 1)
+    # Bots (SYNO.Chat.Bot - maxVersion 1)
     # ═══════════════════════════════════════════════════════════════════════
 
     def bot_set(
@@ -803,7 +804,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the chat bot user.
 
         Examples
         --------
@@ -832,7 +833,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the chat bot user.
 
         Examples
         --------
@@ -846,7 +847,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # External Integrations (SYNO.Chat.External — maxVersion 3)
+    # External Integrations (SYNO.Chat.External - maxVersion 3)
     # ═══════════════════════════════════════════════════════════════════════
 
     def external_list(self) -> dict[str, object] | str:
@@ -856,7 +857,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The external integrations.
         """
         api_name = "SYNO.Chat.External"
         info = self.gen_list[api_name]
@@ -866,7 +867,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Posts / Messages (SYNO.Chat.Post — maxVersion 8)
+    # Posts / Messages (SYNO.Chat.Post - maxVersion 8)
     # ═══════════════════════════════════════════════════════════════════════
 
     def post_list(
@@ -887,7 +888,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The messages of the channel.
         """
         api_name = "SYNO.Chat.Post"
         info = self.gen_list[api_name]
@@ -1063,7 +1064,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The attachments of the post.
         """
         api_name = "SYNO.Chat.Post.Attachment"
         info = self.gen_list[api_name]
@@ -1158,7 +1159,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The result of adding the reaction to the post.
 
         Examples
         --------
@@ -1189,7 +1190,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The pin result for the post.
 
         Examples
         --------
@@ -1215,7 +1216,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The unpin result for the post.
         """
         api_name = "SYNO.Chat.Post"
         info = self.gen_list[api_name]
@@ -1317,7 +1318,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the post reminder.
         """
         api_name = "SYNO.Chat.Post.Reminder"
         info = self.gen_list[api_name]
@@ -1343,7 +1344,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            ``{"data": {"remind_at": 0}, "success": True}`` —
+            ``{"data": {"remind_at": 0}, "success": True}`` -
             ``remind_at`` is 0 if no reminder is set, otherwise a Unix
             timestamp in **milliseconds**.
         """
@@ -1374,7 +1375,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The set result for the post reminder.
 
         Examples
         --------
@@ -1472,7 +1473,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the scheduled post.
         """
         api_name = "SYNO.Chat.Post.Schedule"
         info = self.gen_list[api_name]
@@ -1485,7 +1486,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Chatbot (SYNO.Chat.Chatbot — maxVersion 1)
+    # Chatbot (SYNO.Chat.Chatbot - maxVersion 1)
     # ═══════════════════════════════════════════════════════════════════════
 
     def chatbot_list(self) -> dict[str, object] | str:
@@ -1495,7 +1496,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The chatbots under ``data['chatbots']``.
         """
         api_name = "SYNO.Chat.Chatbot"
         info = self.gen_list[api_name]
@@ -1535,7 +1536,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the chatbot integration.
 
         Examples
         --------
@@ -1558,7 +1559,7 @@ class ChatUser(BaseApi):
         return self.request_data(api_name, info["path"], req)
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Stickers (SYNO.Chat.Sticker — maxVersion 2)
+    # Stickers (SYNO.Chat.Sticker - maxVersion 2)
     # ═══════════════════════════════════════════════════════════════════════
 
     def sticker_list(self) -> dict[str, object] | str:
@@ -1568,7 +1569,8 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The sticker categories and their stickers under
+            ``data['categories']``.
         """
         api_name = "SYNO.Chat.Sticker"
         info = self.gen_list[api_name]
@@ -1578,7 +1580,7 @@ class ChatUser(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # Admin Settings (SYNO.Chat.Admin.Setting — maxVersion 5)
+    # Admin Settings (SYNO.Chat.Admin.Setting - maxVersion 5)
     # ═══════════════════════════════════════════════════════════════════════
 
     def admin_setting_get(self) -> dict[str, object] | str:
@@ -1588,7 +1590,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The Chat Server administration settings under ``data``.
         """
         api_name = "SYNO.Chat.Admin.Setting"
         info = self.gen_list[api_name]
@@ -1608,7 +1610,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The Chat application information.
         """
         api_name = "SYNO.Chat.App"
         info = self.gen_list[api_name]
@@ -1624,7 +1626,7 @@ class ChatUser(BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The miscellaneous Chat information.
         """
         api_name = "SYNO.Chat.Misc"
         info = self.gen_list[api_name]
@@ -1642,7 +1644,7 @@ class ChatUser(BaseApi):
         Build the incoming webhook URL from a UI-created token.
 
         Use a token from the Chat UI Integration → Incoming Webhook page
-        (64 characters).  API-created webhook tokens will NOT work —
+        (64 characters).  API-created webhook tokens will NOT work -
         only UI-created ones are valid for ``SYNO.Chat.External``.
 
         Parameters
@@ -1672,7 +1674,7 @@ class ChatUser(BaseApi):
         """
         Send a message via incoming webhook token (UI-created).
 
-        No DSM session required — just the webhook token and NAS URL.
+        No DSM session required - just the webhook token and NAS URL.
 
         Parameters
         ----------
@@ -1714,20 +1716,2450 @@ class ChatUser(BaseApi):
         except requests.exceptions.RequestException as e:
             return {"success": False, "error": str(e)}
 
-
 # ── Token-based external API (no DSM session required) ──────────────────
+
+    def _chat_call(self,
+                   api_name: str,
+                   method: str,
+                   post: bool = False,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a Chat namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Chat.Post``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer of the Chat namespace call after walking the versions
+            down.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def admin_setting_refresh_permission(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Refresh the permission cache of Chat.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The refresh result for the Chat permission cache.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'refresh_permission',
+                               post=True, **params)
+
+    def admin_setting_log_export(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Export the Chat administration log as CSV.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``type``,
+            ``keyword``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The CSV export of the administration log.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'log_export',
+                               post=False, **params)
+
+    def admin_setting_log(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the Chat administration log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``action``,
+            ``keyword``, ``limit``, ``offset``, ``sort_by``,
+            ``sort_direction``, ``type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The administration log entries.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'log',
+                               post=False, **params)
+
+    def admin_setting_import_status(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Get the status of the running import.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the running import.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'import_status',
+                               post=False, **params)
+
+    def admin_setting_import(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Import the users and the settings from a file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``file``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The import result for the users and settings.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'import',
+                               post=True, **params)
+
+    def admin_setting_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Update the Chat administration settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys:
+            ``account_type``, ``allow_auto_import``, ``allow_drive_upload``,
+            ``allow_ds_upload``, ``allow_edit_message``,
+            ``allow_edit_message_time_within_min``, ``allow_encryption``,
+            ``allow_guest``, ``allow_read_status``, ``disable_safe_browsing``,
+            ``file_size_limit``, ``force_ad_fullname``,
+            ``guest_manager_user_id``, ``hide_post_url_preview``,
+            ``jitsi_base_urls``, ``notification_render_nickname``,
+            ``notify_type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the Chat administration settings.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def admin_setting_set_batch_delete(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Set the automatic batch delete schedule.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys:
+            ``batch_delete_schedule_hour``, ``batch_delete_schedule_min``,
+            ``delete_before_day_count``, ``enable_batch_delete``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the automatic batch delete schedule.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'set_batch_delete',
+                               post=True, **params)
+
+    def admin_setting_background_job_status(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Get the status of an admin setting background job.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys:
+            ``background_job_type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the background job.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'background_job_status',
+                               post=False, **params)
+
+    def admin_setting_remove_batch_delete(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Remove the batch delete setting.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the batch delete setting.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'remove_batch_delete',
+                               post=True, **params)
+
+    def admin_setting_set_batch_delete_by_admin_setting(self,
+                                                        **params: object,
+                                                        ) -> dict[str, object] | str:
+        """
+        Set the automatic batch delete from the admin setting page.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the automatic batch delete from the admin
+            setting page.
+        """
+        api_name = 'SYNO.Chat.Admin.Setting'
+        return self._chat_call(api_name, 'set_batch_delete_by_admin_setting',
+                               post=True, **params)
+
+    def app_list(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        List the Chat integration apps.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Chat integration apps.
+        """
+        api_name = 'SYNO.Chat.App'
+        return self._chat_call(api_name, 'list',
+                               post=False, **params)
+
+    def app_list_bot(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        List the bots of a Chat integration app.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The bots of the Chat integration app.
+        """
+        api_name = 'SYNO.Chat.App'
+        return self._chat_call(api_name, 'list_bot',
+                               post=False, **params)
+
+    def app_delete(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Delete a Chat integration app.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the Chat integration app.
+        """
+        api_name = 'SYNO.Chat.App'
+        return self._chat_call(api_name, 'delete',
+                               post=True, **params)
+
+    def app_icon(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Get the icon of a Chat integration app.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``app_id``,
+            ``type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The icon of the Chat integration app.
+        """
+        api_name = 'SYNO.Chat.App'
+        return self._chat_call(api_name, 'icon',
+                               post=False, **params)
+
+    def app_create(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Create a Chat integration app.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``name``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the Chat integration app.
+        """
+        api_name = 'SYNO.Chat.App'
+        return self._chat_call(api_name, 'create',
+                               post=True, **params)
+
+    def app_set(self,
+                **params: object,
+                ) -> dict[str, object] | str:
+        """
+        Update a Chat integration app.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the Chat integration app.
+        """
+        api_name = 'SYNO.Chat.App'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def archive_delete(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Delete an archived channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``archive_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the archived channel.
+        """
+        api_name = 'SYNO.Chat.Archive'
+        return self._chat_call(api_name, 'delete',
+                               post=True, **params)
+
+    def archive_list(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        List the archived channels.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The archived channels.
+        """
+        api_name = 'SYNO.Chat.Archive'
+        return self._chat_call(api_name, 'list',
+                               post=False, **params)
+
+    def archive_list_name(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the names of the archived channels.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``type``,
+            ``archives``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The names of the archived channels.
+
+        Examples
+        --------
+        ```json
+        {
+            "data": {
+                "channel_names": [
+                    "bhe",
+                    "test1",
+                    "test2",
+                    "testtest"
+                ]
+            },
+            "success": true
+        }
+        ```
+        """
+        api_name = 'SYNO.Chat.Archive'
+        return self._chat_call(api_name, 'list_name',
+                               post=False, **params)
+
+    def bot_disable(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Disable a bot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disable result for the bot.
+        """
+        api_name = 'SYNO.Chat.Bot'
+        return self._chat_call(api_name, 'disable',
+                               post=True, **params)
+
+    def bot_enable(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Enable a bot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The enable result for the bot.
+        """
+        api_name = 'SYNO.Chat.Bot'
+        return self._chat_call(api_name, 'enable',
+                               post=True, **params)
+
+    def bot_regen_token(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Regenerate the token of a bot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The regenerated token of the bot.
+        """
+        api_name = 'SYNO.Chat.Bot'
+        return self._chat_call(api_name, 'regen_token',
+                               post=True, **params)
+
+    def channel_rescue(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Recover an encrypted channel with the channel key.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``,
+            ``channel_id``, ``channel_key_enc``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The rescue result for the encrypted channel.
+        """
+        api_name = 'SYNO.Chat.Channel'
+        return self._chat_call(api_name, 'rescue',
+                               post=True, **params)
+
+    def channel_hide(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Hide a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The hide result for the channel.
+        """
+        api_name = 'SYNO.Chat.Channel'
+        return self._chat_call(api_name, 'hide',
+                               post=True, **params)
+
+    def channel_unstar(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Unstar a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unstar result for the channel.
+        """
+        api_name = 'SYNO.Chat.Channel'
+        return self._chat_call(api_name, 'unstar',
+                               post=True, **params)
+
+    def channel_star(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Star a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The star result for the channel.
+        """
+        api_name = 'SYNO.Chat.Channel'
+        return self._chat_call(api_name, 'star',
+                               post=True, **params)
+
+    def channel_enter(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Enter a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``conn_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The enter result for the channel.
+        """
+        api_name = 'SYNO.Chat.Channel'
+        return self._chat_call(api_name, 'enter',
+                               post=True, **params)
+
+    def channel_hide_global(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Hide a channel from all the devices.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``show``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The hide result for the channel across all devices.
+        """
+        api_name = 'SYNO.Chat.Channel'
+        return self._chat_call(api_name, 'hide_global',
+                               post=True, **params)
+
+    def channel_get(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Get a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The channel.
+        """
+        api_name = 'SYNO.Chat.Channel'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def channel_anonymous_initiate(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Create an anonymous channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created anonymous channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Anonymous'
+        return self._chat_call(api_name, 'initiate',
+                               post=True, **params)
+
+    def channel_anonymous_promote(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Promote an anonymous channel to a named channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``name``, ``purpose``, ``members``, ``message_stay``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The promotion result for the anonymous channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Anonymous'
+        return self._chat_call(api_name, 'promote',
+                               post=True, **params)
+
+    def channel_chatbot_list_blocked(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        List the blocked chatbots.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The blocked chatbots of the channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Chatbot'
+        return self._chat_call(api_name, 'list_blocked',
+                               post=False, **params)
+
+    def channel_chatbot_block(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Block the chatbot of a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The block result for the channel chatbot.
+        """
+        api_name = 'SYNO.Chat.Channel.Chatbot'
+        return self._chat_call(api_name, 'block',
+                               post=True, **params)
+
+    def channel_chatbot_initiate(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Start a conversation with a chatbot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The conversation started with the chatbot.
+        """
+        api_name = 'SYNO.Chat.Channel.Chatbot'
+        return self._chat_call(api_name, 'initiate',
+                               post=True, **params)
+
+    def channel_guest_resend_email(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Resend the invitation email to a guest user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``guest_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The resend result for the guest invitation email.
+        """
+        api_name = 'SYNO.Chat.Channel.GuestUser'
+        return self._chat_call(api_name, 'resend_email',
+                               post=True, **params)
+
+    def channel_guest_kick(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Remove a guest user from a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``guest_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the guest user.
+        """
+        api_name = 'SYNO.Chat.Channel.GuestUser'
+        return self._chat_call(api_name, 'kick',
+                               post=True, **params)
+
+    def channel_guest_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Update a guest user of a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``guest_id``, ``expire_at``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the guest user.
+        """
+        api_name = 'SYNO.Chat.Channel.GuestUser'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def channel_guest_list(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the guest users of a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The guest users of the channel.
+        """
+        api_name = 'SYNO.Chat.Channel.GuestUser'
+        return self._chat_call(api_name, 'list',
+                               post=False, **params)
+
+    def channel_guest_register(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Register a guest user in a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``email``, ``language``, ``expire_at``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The registration result for the guest user.
+        """
+        api_name = 'SYNO.Chat.Channel.GuestUser'
+        return self._chat_call(api_name, 'register',
+                               post=True, **params)
+
+    def channel_hashtag_list(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the hashtags of a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The hashtags of the channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Hashtag'
+        return self._chat_call(api_name, 'list',
+                               post=False, **params)
+
+    def channel_hidden_initiate(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Create a hidden channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created hidden channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Hidden'
+        return self._chat_call(api_name, 'initiate',
+                               post=True, **params)
+
+    def channel_member_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the members of a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The members of the channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Member'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def channel_named_kick(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Remove a user from a named channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the user in the named channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Named'
+        return self._chat_call(api_name, 'kick',
+                               post=True, **params)
+
+    def channel_named_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Update a named channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``name``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the named channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Named'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def channel_named_create(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Create a named channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``encrypted``,
+            ``name``, ``purpose``, ``type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created named channel.
+        """
+        api_name = 'SYNO.Chat.Channel.Named'
+        return self._chat_call(api_name, 'create',
+                               post=True, **params)
+
+    def channel_preference_set(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Set the notification preferences of a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``notification_desktop``, ``notification_mobile``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the channel notification preferences.
+        """
+        api_name = 'SYNO.Chat.Channel.Preference'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def chatbot_create(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Create a chatbot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created chatbot.
+        """
+        api_name = 'SYNO.Chat.Chatbot'
+        return self._chat_call(api_name, 'create',
+                               post=True, **params)
+
+    def chatbot_get(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Get a chatbot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The chatbot.
+        """
+        api_name = 'SYNO.Chat.Chatbot'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def external_chatbot(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Post a message through a chatbot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``token``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result through the chatbot.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'chatbot',
+                               post=False, **params)
+
+    def external_broadcast(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Post a message through a broadcast webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result through the broadcast webhook.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'broadcast',
+                               post=False, **params)
+
+    def external_incoming(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Post a message through an incoming webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``token``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result through the incoming webhook.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'incoming',
+                               post=False, **params)
+
+    def external_post_file_get(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get the file of a post through an external webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The file of the post retrieved through the external webhook.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'post_file_get',
+                               post=False, **params)
+
+    def external_post_list(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the posts of a channel through an external webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The posts of the channel.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'post_list',
+                               post=False, **params)
+
+    def external_channel_list(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        List the channels visible to an external webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The channels visible to the webhook.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'channel_list',
+                               post=False, **params)
+
+    def external_user_list(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the users of the workspace.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The users of the workspace.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'user_list',
+                               post=False, **params)
+
+    def external_jitsi(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Start a Jitsi meeting.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the Jitsi meeting.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'jitsi',
+                               post=True, **params)
+
+    def external_jitsi_list(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        List the Jitsi meetings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Jitsi meetings.
+        """
+        api_name = 'SYNO.Chat.External'
+        return self._chat_call(api_name, 'jitsi_list',
+                               post=False, **params)
+
+    def misc_acl(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Get the permissions of the current Chat user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The permissions of the current Chat user.
+        """
+        api_name = 'SYNO.Chat.Misc'
+        return self._chat_call(api_name, 'acl',
+                               post=False, **params)
+
+    def misc_ntp(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Get the NTP settings of Chat.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The NTP settings of Chat.
+        """
+        api_name = 'SYNO.Chat.Misc'
+        return self._chat_call(api_name, 'ntp',
+                               post=False, **params)
+
+    def post_list_editable(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get the last editable post of a channel.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The last editable post of the channel.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'list_editable',
+                               post=False, **params)
+
+    def post_unstar(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Unstar a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unstar result for the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'unstar',
+                               post=True, **params)
+
+    def post_star(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Star a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The star result for the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'star',
+                               post=True, **params)
+
+    def post_delete(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Delete a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'delete',
+                               post=True, **params)
+
+    def post_set(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Update a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``message``, ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def post_unstick(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Unpin a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unpin result for the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'unstick',
+                               post=True, **params)
+
+    def post_stick(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Pin a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The pin result for the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'stick',
+                               post=True, **params)
+
+    def post_hide_og(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Hide the link preview of a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``,
+            ``idx``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The hide result for the link preview of the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'hide_og',
+                               post=True, **params)
+
+    def post_forward(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Forward a post to one or more channels.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The forward result for the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'forward',
+                               post=True, **params)
+
+    def post_delete_list(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        List the deleted posts.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The deleted posts.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'delete_list',
+                               post=True, **params)
+
+    def post_batch_delete(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Delete several posts.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the posts are deleted.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'batch_delete',
+                               post=True, **params)
+
+    def post_admin_search(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Search the posts as administrator.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``keyword``,
+            ``limit``, ``offset``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The search results.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'admin_search',
+                               post=False, **params)
+
+    def post_get_read_status(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the read status of a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The read status of the post.
+        """
+        api_name = 'SYNO.Chat.Post'
+        return self._chat_call(api_name, 'get_read_status',
+                               post=False, **params)
+
+    def post_attachment_trigger(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Trigger the attachments of a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``,
+            ``payload``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The trigger result for the post attachments.
+        """
+        api_name = 'SYNO.Chat.Post.Attachment'
+        return self._chat_call(api_name, 'trigger',
+                               post=True, **params)
+
+    def post_file_og(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Get the link preview image of a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``,
+            ``url``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The link preview image of the post file.
+        """
+        api_name = 'SYNO.Chat.Post.File'
+        return self._chat_call(api_name, 'og',
+                               post=False, **params)
+
+    def post_file_doc_convert(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Convert a post file for the Document Viewer.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The converted document of the post file.
+        """
+        api_name = 'SYNO.Chat.Post.File'
+        return self._chat_call(api_name, 'doc_convert',
+                               post=True, **params)
+
+    def post_file_thumbnail(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get the thumbnail of a post file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``,
+            ``type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The thumbnail of the post file.
+        """
+        api_name = 'SYNO.Chat.Post.File'
+        return self._chat_call(api_name, 'thumbnail',
+                               post=False, **params)
+
+    def post_file_video_link(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the link to play a post video in Video Station.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The link to play the post video in Video Station.
+        """
+        api_name = 'SYNO.Chat.Post.File'
+        return self._chat_call(api_name, 'video_link',
+                               post=False, **params)
+
+    def post_hashtag_delete(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Remove a hashtag from a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the hashtag on the post.
+        """
+        api_name = 'SYNO.Chat.Post.Hashtag'
+        return self._chat_call(api_name, 'delete',
+                               post=True, **params)
+
+    def post_hashtag_set(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Add a hashtag to a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``hashtag``,
+            ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The add result for the hashtag on the post.
+        """
+        api_name = 'SYNO.Chat.Post.Hashtag'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def post_reaction_delete(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Remove a reaction from a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the reaction on the post.
+        """
+        api_name = 'SYNO.Chat.Post.Reaction'
+        return self._chat_call(api_name, 'delete',
+                               post=True, **params)
+
+    def post_schedule_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Update a scheduled post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``cronjob_id``,
+            ``message``, ``send_at``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the scheduled post.
+        """
+        api_name = 'SYNO.Chat.Post.Schedule'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def post_snippet_set(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Set the snippet of a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the post snippet.
+        """
+        api_name = 'SYNO.Chat.Post.Snippet'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def post_snippet_get(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Get the snippet of a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The snippet of the post.
+        """
+        api_name = 'SYNO.Chat.Post.Snippet'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def post_subscribe_view(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Mark a post thread as viewed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``thread_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The mark-as-viewed result for the post thread.
+        """
+        api_name = 'SYNO.Chat.Post.Subscribe'
+        return self._chat_call(api_name, 'view',
+                               post=False, **params)
+
+    def post_subscribe_delete(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Unsubscribe from a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unsubscribe result for the post.
+        """
+        api_name = 'SYNO.Chat.Post.Subscribe'
+        return self._chat_call(api_name, 'delete',
+                               post=True, **params)
+
+    def post_subscribe_create(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Subscribe to a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The subscribe result for the post.
+        """
+        api_name = 'SYNO.Chat.Post.Subscribe'
+        return self._chat_call(api_name, 'create',
+                               post=True, **params)
+
+    def post_vote_get_choices(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the choices of a vote post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The choices of the vote post.
+        """
+        api_name = 'SYNO.Chat.Post.Vote'
+        return self._chat_call(api_name, 'get_choices',
+                               post=False, **params)
+
+    def post_vote_delete(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Delete a vote post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the vote post.
+        """
+        api_name = 'SYNO.Chat.Post.Vote'
+        return self._chat_call(api_name, 'delete',
+                               post=True, **params)
+
+    def post_vote_close(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Close the vote of a post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The close result for the vote post.
+        """
+        api_name = 'SYNO.Chat.Post.Vote'
+        return self._chat_call(api_name, 'close',
+                               post=True, **params)
+
+    def post_vote_create_option(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Add an option to a vote post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``post_id``,
+            ``text``, ``conn_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the vote option.
+        """
+        api_name = 'SYNO.Chat.Post.Vote'
+        return self._chat_call(api_name, 'create_option',
+                               post=True, **params)
+
+    def post_vote_vote(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Vote on a vote post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The vote result for the post vote.
+        """
+        api_name = 'SYNO.Chat.Post.Vote'
+        return self._chat_call(api_name, 'vote',
+                               post=True, **params)
+
+    def post_vote_set(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Update a vote post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the vote post.
+        """
+        api_name = 'SYNO.Chat.Post.Vote'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def post_vote_create(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Create a vote post.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``channel_id``,
+            ``choices``, ``message``, ``options``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created vote post.
+        """
+        api_name = 'SYNO.Chat.Post.Vote'
+        return self._chat_call(api_name, 'create',
+                               post=True, **params)
+
+    def sticker_get(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Get a sticker.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys:
+            ``sticker_name``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The sticker.
+        """
+        api_name = 'SYNO.Chat.Sticker'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def user_notify_encrypt(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Notify the users to update their encryption key.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_ids``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The notification result for the encryption key update.
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'notify_encrypt',
+                               post=False, **params)
+
+    def user_change_password(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Change the password of the user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``conn_id``,
+            ``private_key_enc``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The password change result for the user.
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'change_password',
+                               post=True, **params)
+
+    def user_update_key(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Upload the encryption keys of the user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``archive_ids``,
+            ``archive_key_encs``, ``channel_ids``, ``channel_key_encs``,
+            ``conn_id``, ``private_key_enc``, ``public_key``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the encryption keys are uploaded.
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'update_key',
+                               post=True, **params)
+
+    def user_notification_badge(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Get the notification badge of the user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The notification badge of the user.
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'notification_badge',
+                               post=False, **params)
+
+    def user_login(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Log in the Chat user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The login state under ``data`` (``user``, ``current_time``,
+            ``first_time``, ``db_uuid``).
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'login',
+                               post=False, **params)
+
+    def user_polling(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Poll the Chat events of the user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Chat events of the user.
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'polling',
+                               post=False, **params)
+
+    def user_set(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Update the profile of the current Chat user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``description``,
+            ``email``, ``is_always_offline``, ``nickname``, ``timezone``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The updated profile under ``data`` (``user_id``, ``username``,
+            ``nickname``, ``status``, ``user_props``).
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def user_privilege_user_count(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Count the users by account type.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys:
+            ``account_type``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The count of users by account type.
+        """
+        api_name = 'SYNO.Chat.User'
+        return self._chat_call(api_name, 'privilege_user_count',
+                               post=False, **params)
+
+    def user_preference_set(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Set the Chat preferences of the user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys:
+            ``calendar_enable``, ``notification_browser_active``,
+            ``notification_mute``, ``notification_showmessage``,
+            ``prefer_user_name_format``, ``sidebar_pinning_unread``,
+            ``theme_background``, ``theme_style``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the Chat preferences are saved.
+        """
+        api_name = 'SYNO.Chat.User.Preference'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def user_status_clear(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Clear the status of the user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The clear result for the user status.
+        """
+        api_name = 'SYNO.Chat.User.Status'
+        return self._chat_call(api_name, 'clear',
+                               post=True, **params)
+
+    def user_status_set(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Set the status of the user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The set result for the user status.
+        """
+        api_name = 'SYNO.Chat.User.Status'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def webhook_broadcast_get(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get a broadcast webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The broadcast webhook.
+        """
+        api_name = 'SYNO.Chat.Webhook.Broadcast'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def webhook_broadcast_create(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Create a broadcast webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created broadcast webhook.
+        """
+        api_name = 'SYNO.Chat.Webhook.Broadcast'
+        return self._chat_call(api_name, 'create',
+                               post=True, **params)
+
+    def webhook_builtin_conference(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Start a conference from a built-in webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The conference start result from the built-in webhook.
+        """
+        api_name = 'SYNO.Chat.Webhook.BuiltIn'
+        return self._chat_call(api_name, 'conference',
+                               post=True, **params)
+
+    def incoming_webhook_get(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get an incoming webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The incoming webhook.
+        """
+        api_name = 'SYNO.Chat.Webhook.Incoming'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def incoming_webhook_set(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Update an incoming webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the incoming webhook.
+        """
+        api_name = 'SYNO.Chat.Webhook.Incoming'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def outgoing_webhook_set(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Update an outgoing webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the outgoing webhook.
+        """
+        api_name = 'SYNO.Chat.Webhook.Outgoing'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def outgoing_webhook_get(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get an outgoing webhook.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The outgoing webhook.
+        """
+        api_name = 'SYNO.Chat.Webhook.Outgoing'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def webhook_slash_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get a slash command.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The slash command.
+        """
+        api_name = 'SYNO.Chat.Webhook.Slash'
+        return self._chat_call(api_name, 'get',
+                               post=False, **params)
+
+    def webhook_slash_set(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Update a slash command.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged. Known keys: ``user_id``,
+            ``url``, ``cmd``, ``description``, ``usage``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the slash command.
+        """
+        api_name = 'SYNO.Chat.Webhook.Slash'
+        return self._chat_call(api_name, 'set',
+                               post=True, **params)
+
+    def webhook_slash_create(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Create a slash command.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created slash command.
+        """
+        api_name = 'SYNO.Chat.Webhook.Slash'
+        return self._chat_call(api_name, 'create',
+                               post=True, **params)
+
+    def webhook_slash_execute(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Execute a slash command.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The execution result for the slash command.
+        """
+        api_name = 'SYNO.Chat.Webhook.Slash'
+        return self._chat_call(api_name, 'execute',
+                               post=True, **params)
 
 
 class ChatBot:
     """
-    Synology Chat bot/webhook API — no DSM session required.
+    Synology Chat bot/webhook API - no DSM session required.
 
     Works with tokens created in the Chat UI Integration page.
     Supports two token types:
 
-    * **Incoming Webhook token** — send messages to a channel via
+    * **Incoming Webhook token** - send messages to a channel via
       :meth:`send_incoming`.
-    * **Bot token** — list channels/users/messages, send DMs via
+    * **Bot token** - list channels/users/messages, send DMs via
       :meth:`send_message`.
 
     Parameters
@@ -1774,7 +4206,8 @@ class ChatBot:
         Returns
         -------
         dict[str, Any]
-            API response.
+            The request result with ``success`` and either ``data`` or
+            ``error``.
         """
         url_params = {
             "api": "SYNO.Chat.External",
@@ -1815,7 +4248,8 @@ class ChatBot:
         Returns
         -------
         dict[str, Any]
-            API response.
+            The request result with ``success`` and either ``data`` or
+            ``error``.
         """
         url_params: dict[str, Any] = {
             "api": "SYNO.Chat.External",
@@ -1856,7 +4290,7 @@ class ChatBot:
         Returns
         -------
         dict[str, Any]
-            API response.
+            The channels visible to the bot.
         """
         return self._get("channel_list")
 
@@ -1869,7 +4303,7 @@ class ChatBot:
         Returns
         -------
         dict[str, Any]
-            API response.
+            The users visible to the bot.
         """
         return self._get("user_list")
 
@@ -1891,7 +4325,7 @@ class ChatBot:
         channel_id : str
             Channel ID.
         post_id : str, optional
-            Anchor post — omit for newest.
+            Anchor post - omit for newest.
         next_count : int
             Messages after anchor.
         prev_count : int
@@ -1900,7 +4334,7 @@ class ChatBot:
         Returns
         -------
         dict[str, Any]
-            API response.
+            The messages of the channel.
         """
         params: dict[str, Any] = {
             "channel_id": channel_id,
@@ -1923,7 +4357,7 @@ class ChatBot:
         Returns
         -------
         dict[str, Any]
-            API response.
+            The file attachment of the post.
         """
         return self._get("post_file_get", post_id=post_id)
 
@@ -1937,14 +4371,14 @@ class ChatBot:
         Parameters
         ----------
         text : str
-            Message text. Supports \\n and \\<url|link\\> syntax.
+            Message text. Supports \n and \<url|link\> syntax.
         file_url : str, optional
             Publicly accessible file URL to attach (max 32 MB).
 
         Returns
         -------
         dict[str, Any]
-            API response.
+            The send result from the incoming webhook.
         """
         payload: dict[str, Any] = {"text": text}
         if file_url:
@@ -1965,7 +4399,7 @@ class ChatBot:
         Returns
         -------
         dict[str, Any]
-            API response.
+            The send result for the direct message.
 
         Notes
         -----
