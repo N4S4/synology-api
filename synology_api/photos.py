@@ -135,7 +135,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The folder information or an error message.
+            The information about a specific folder under ``data``
+            (``folder``).
         """
         api_name = 'SYNO.Foto.Browse.Folder'
         info = self.photos_list[api_name]
@@ -168,7 +169,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of folders or an error message.
+            The folders in Personal Space under ``data`` (``list``).
         """
         api_name = 'SYNO.Foto.Browse.Folder'
         return self._list_folders(folder_id, limit, offset, additional, api_name)
@@ -196,7 +197,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of team folders or an error message.
+            The folders in Team Space.
         """
         api_name = 'SYNO.FotoTeam.Browse.Folder'
         return self._list_folders(folder_id, limit, offset, additional, api_name)
@@ -222,7 +223,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response.
+            The result of the internal helper to list folders.
         """
         if additional is None:
             additional = []
@@ -245,7 +246,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of folders or an error message.
+            The number of folders in Personal Space under ``data`` (``count``).
         """
         api_name = 'SYNO.Foto.Browse.Folder'
         return self._count_folders(folder_id, api_name)
@@ -262,7 +263,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of team folders or an error message.
+            The number of folders in Team Space.
         """
         api_name = 'SYNO.FotoTeam.Browse.Folder'
         return self._count_folders(folder_id, api_name)
@@ -281,7 +282,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response.
+            The result of the internal helper to count folders.
         """
         info = self.photos_list[api_name]
         api_path = info['path']
@@ -377,7 +378,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The album information or an error message.
+            The information about a specific album.
         """
         if not isinstance(album_id, list):
             album_id = [int(album_id)]
@@ -407,7 +408,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of albums or an error message.
+            The albums under ``data`` (``list``).
         """
         api_name = 'SYNO.Foto.Browse.Album'
         info = self.photos_list[api_name]
@@ -437,7 +438,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The suggested conditions or an error message.
+            The suggest result for the album conditions based on a keyword.
         """
         if condition is None:
             condition = ['general_tag']
@@ -466,7 +467,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response for album creation.
+            The create result for the new album with the specified condition.
         """
         api_name = 'SYNO.Foto.Browse.ConditionAlbum'
         info = self.photos_list[api_name]
@@ -488,7 +489,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response for album deletion.
+            The delete result for the album by ID.
         """
         if not isinstance(album_id, list):
             album_id = [int(album_id)]
@@ -516,7 +517,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response. Album data is in ``data['album']``.
+            The create result for the normal (manual) album with the specified
+            items.
         """
         api_name = 'SYNO.Foto.Browse.NormalAlbum'
         info = self.photos_list[api_name]
@@ -541,7 +543,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            The rename result for the album.
         """
         api_name = 'SYNO.Foto.Browse.Album'
         info = self.photos_list[api_name]
@@ -563,7 +565,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The album information or an error message.
+            The information about a normal (manual) album.
         """
         api_name = 'SYNO.Foto.Browse.NormalAlbum'
         info = self.photos_list[api_name]
@@ -580,7 +582,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of categories or an error message.
+            The photo categories (recently added, geocoding, general tag,
+            video) under ``data`` (``list``).
         """
         api_name = 'SYNO.Foto.Browse.Category'
         info = self.photos_list[api_name]
@@ -603,7 +606,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of concepts or an error message.
+            The AI-detected concepts (tags, objects, scenes) under ``data``
+            (``list``).
         """
         api_name = 'SYNO.Foto.Browse.Concept'
         return self._list_tags(api_name, offset, limit)
@@ -622,7 +626,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of concepts or an error message.
+            The AI-detected concepts in Team Space.
         """
         return self._list_tags('SYNO.FotoTeam.Browse.Concept', offset, limit)
 
@@ -633,7 +637,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of concepts or an error message.
+            The number of AI-detected concepts under ``data`` (``count``).
         """
         return self._count_tags('SYNO.Foto.Browse.Concept')
 
@@ -644,7 +648,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of concepts or an error message.
+            The number of AI-detected concepts in Team Space.
         """
         return self._count_tags('SYNO.FotoTeam.Browse.Concept')
 
@@ -662,7 +666,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of tags or an error message.
+            The general tags under ``data`` (``list``).
         """
         api_name = 'SYNO.Foto.Browse.GeneralTag'
         return self._list_tags(api_name, offset, limit)
@@ -681,7 +685,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of tags or an error message.
+            The general tags in Team Space.
         """
         return self._list_tags('SYNO.FotoTeam.Browse.GeneralTag', offset, limit)
 
@@ -692,7 +696,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of tags or an error message.
+            The number of general tags under ``data`` (``count``).
         """
         return self._count_tags('SYNO.Foto.Browse.GeneralTag')
 
@@ -703,7 +707,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of tags or an error message.
+            The number of general tags in Team Space.
         """
         return self._count_tags('SYNO.FotoTeam.Browse.GeneralTag')
 
@@ -721,7 +725,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of geocoding locations or an error message.
+            The geocoding locations from all photos under ``data`` (``list``).
         """
         api_name = 'SYNO.Foto.Browse.Geocoding'
         return self._list_tags(api_name, offset, limit)
@@ -740,7 +744,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of geocoding locations or an error message.
+            The geocoding locations in Team Space.
         """
         return self._list_tags('SYNO.FotoTeam.Browse.Geocoding', offset, limit)
 
@@ -751,7 +755,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of geocoding locations or an error message.
+            The number of geocoding locations under ``data`` (``count``).
         """
         return self._count_tags('SYNO.Foto.Browse.Geocoding')
 
@@ -762,7 +766,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of geocoding locations or an error message.
+            The number of geocoding locations in Team Space.
         """
         return self._count_tags('SYNO.FotoTeam.Browse.Geocoding')
 
@@ -780,7 +784,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of persons or an error message.
+            The detected persons (face recognition) under ``data`` (``list``).
         """
         api_name = 'SYNO.Foto.Browse.Person'
         return self._list_tags(api_name, offset, limit)
@@ -799,7 +803,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of persons or an error message.
+            The detected persons in Team Space.
         """
         return self._list_tags('SYNO.FotoTeam.Browse.Person', offset, limit)
 
@@ -810,7 +814,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of persons or an error message.
+            The number of detected persons under ``data`` (``count``).
         """
         return self._count_tags('SYNO.Foto.Browse.Person')
 
@@ -821,7 +825,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of persons or an error message.
+            The number of detected persons in Team Space.
         """
         return self._count_tags('SYNO.FotoTeam.Browse.Person')
 
@@ -837,7 +841,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The person information or an error message.
+            The information about a detected person.
         """
         api_name = 'SYNO.Foto.Browse.Person'
         info = self.photos_list[api_name]
@@ -862,7 +866,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            The rename result for the detected person.
         """
         api_name = 'SYNO.Foto.Browse.Person'
         info = self.photos_list[api_name]
@@ -893,7 +897,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of photos or an error message.
+            The photos of a specific person.
         """
         api_name = 'SYNO.Foto.Browse.Item'
         info = self.photos_list[api_name]
@@ -919,7 +923,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The person information or an error message.
+            The information about a detected person in Team Space.
         """
         api_name = 'SYNO.FotoTeam.Browse.Person'
         info = self.photos_list[api_name]
@@ -950,7 +954,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of photos or an error message.
+            The Team Space photos of a specific person.
         """
         api_name = 'SYNO.FotoTeam.Browse.Item'
         info = self.photos_list[api_name]
@@ -978,7 +982,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of recently added items or an error message.
+            The recently added items under ``data`` (``list``).
         """
         api_name = 'SYNO.Foto.Browse.RecentlyAdded'
         return self._list_tags(api_name, offset, limit)
@@ -997,7 +1001,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of recently added items or an error message.
+            The recently added items in Team Space.
         """
         return self._list_tags('SYNO.FotoTeam.Browse.RecentlyAdded', offset, limit)
 
@@ -1008,7 +1012,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of recently added items or an error message.
+            The number of recently added items under ``data`` (``count``).
         """
         return self._count_tags('SYNO.Foto.Browse.RecentlyAdded')
 
@@ -1019,7 +1023,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of recently added items or an error message.
+            The number of recently added items in Team Space.
         """
         return self._count_tags('SYNO.FotoTeam.Browse.RecentlyAdded')
 
@@ -1030,7 +1034,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The timeline sections or an error message.
+            The timeline sections under ``data`` (``section``).
         """
         api_name = 'SYNO.Foto.Browse.Timeline'
         info = self.photos_list[api_name]
@@ -1046,7 +1050,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The timeline sections or an error message.
+            The Team Space timeline sections.
         """
         api_name = 'SYNO.FotoTeam.Browse.Timeline'
         info = self.photos_list[api_name]
@@ -1062,7 +1066,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The similar timeline sections or an error message.
+            The similar-items timeline under ``data`` (``section``).
         """
         api_name = 'SYNO.Foto.Browse.SimilarTimeline'
         info = self.photos_list[api_name]
@@ -1078,7 +1082,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The similar timeline sections or an error message.
+            The Team Space similar-items timeline.
         """
         api_name = 'SYNO.FotoTeam.Browse.SimilarTimeline'
         info = self.photos_list[api_name]
@@ -1103,7 +1107,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of similar items or an error message.
+            The items similar to the specified item.
         """
         api_name = 'SYNO.Foto.Browse.SimilarItem'
         info = self.photos_list[api_name]
@@ -1129,7 +1133,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of similar items or an error message.
+            The items similar to the specified item in Team Space.
         """
         api_name = 'SYNO.FotoTeam.Browse.SimilarItem'
         info = self.photos_list[api_name]
@@ -1155,7 +1159,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response.
+            The result of the internal helper to list tag-like entities
+            (concepts, tags, persons, etc.).
         """
         info = self.photos_list[api_name]
         api_path = info['path']
@@ -1176,7 +1181,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response.
+            The result of the internal helper to count tag-like entities.
         """
         info = self.photos_list[api_name]
         api_path = info['path']
@@ -1198,7 +1203,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response for setting the condition.
+            The save result for the condition for an album.
         """
         api_name = 'SYNO.Foto.Browse.ConditionAlbum'
         info = self.photos_list[api_name]
@@ -1231,7 +1236,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response for sharing the album.
+            The share result for the album with specified permissions.
         """
         api_name = 'SYNO.Foto.Sharing.Passphrase'
         return self._share(api_name, policy='album', permission=permission, album_id=album_id,
@@ -1260,7 +1265,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response for sharing the team folder.
+            The share result for the team folder with specified permissions.
         """
         api_name = 'SYNO.FotoTeam.Sharing.Passphrase'
         return self._share(api_name, policy='folder', permission=permission, folder_id=folder_id,
@@ -1292,7 +1297,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or Any
-            The API response for sharing.
+            The result of the internal helper to share an album or folder.
         """
         info = self.photos_list[api_name]
         api_path = info['path']
@@ -1324,7 +1329,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of users and groups or an error message.
+            The users and groups that can be shared with under ``data``
+            (``list``).
         """
         api_name = 'SYNO.Foto.Sharing.Misc'
         info = self.photos_list[api_name]
@@ -1365,7 +1371,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of items or an error message.
+            The items in a Personal Space folder.
         """
         return self._list_items_in_folder(
             'SYNO.Foto.Browse.Item', offset, limit, folder_id, sort_by, sort_direction, type, passphrase, additional)
@@ -1401,7 +1407,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of team items or an error message.
+            The items in a Team Space folder.
         """
         return self._list_items_in_folder(
             'SYNO.FotoTeam.Browse.Item', offset, limit, folder_id, sort_by, sort_direction, type, passphrase, additional)
@@ -1438,7 +1444,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of album items or an error message.
+            The items in an album.
         """
         return self._list_items_in_album(
             album_id, offset, limit, sort_by, sort_direction, type, passphrase, additional)
@@ -1455,7 +1461,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of album items or an error message.
+            The number of items in an album.
         """
         api_name = 'SYNO.Foto.Browse.Item'
         info = self.photos_list[api_name]
@@ -1493,7 +1499,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response.
+            The result of the internal helper to list items in an album.
         """
         if limit <= 0:
             raise ValueError(
@@ -1546,7 +1552,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of album items or an error message.
+            The items in a Team Space album.
         """
         return self._list_items_in_album_team(
             album_id, offset, limit, sort_by, sort_direction, type, passphrase, additional)
@@ -1563,7 +1569,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of album items or an error message.
+            The number of items in a Team Space album.
         """
         api_name = 'SYNO.FotoTeam.Browse.Item'
         info = self.photos_list[api_name]
@@ -1601,7 +1607,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response.
+            The result of the internal helper to list items in a Team Space
+            album.
         """
         if limit <= 0:
             raise ValueError(
@@ -1652,7 +1659,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         Any
-            The API response.
+            The result of the internal helper to list items in a Photos folder.
         """
         if folder_id is None:
             raise ValueError(
@@ -1682,7 +1689,10 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The list of search filters or an error message.
+            The available search filters under ``data`` (``aperture``,
+            ``camera``, ``exposure_time_group``, ``favorite``, ``flash``,
+            ``focal_length_group``, ``folder_filter``, ``general_tag``,
+            ``geocoding``, ``iso``).
         """
         api_name = 'SYNO.Foto.Search.Filter'
         info = self.photos_list[api_name]
@@ -1698,7 +1708,10 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The guest settings or an error message.
+            The guest settings for Photos under ``data`` (``alias``,
+            ``default_thumbnail_size``, ``display_photo_info_to_guest``,
+            ``enable_converted_original_jpeg``, ``enable_home_service``,
+            ``enable_team_space``, ``has_h264``, ``has_hevc``, ``has_vc1``).
         """
         api_name = 'SYNO.Foto.Setting.Guest'
         info = self.photos_list[api_name]
@@ -1714,8 +1727,10 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The index status counters (basic, thumbnail, metadata, face, concept, geo)
-            or an error message.
+            The indexing status for photos under ``data`` (``basic``,
+            ``concept_detection``, ``face_extraction``, ``geo_coding``,
+            ``metadata``, ``metadata_updating``, ``person_clustering``,
+            ``thumbnail``).
         """
         api_name = 'SYNO.Foto.Index'
         info = self.photos_list[api_name]
@@ -1731,7 +1746,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The index status counters or an error message.
+            The Team Space indexing status for photos.
         """
         api_name = 'SYNO.FotoTeam.Index'
         info = self.photos_list[api_name]
@@ -1747,7 +1762,12 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The admin settings (package version, global config) or an error message.
+            The admin settings for Photos under ``data``
+            (``default_thumbnail_size``, ``display_photo_info_to_guest``,
+            ``enable_concept``, ``enable_converted_original_jpeg``,
+            ``enable_person``, ``enable_personal_dsm_recycle_bin``,
+            ``enable_shared_dsm_recycle_bin``, ``enable_similar``,
+            ``enable_user_sharing``, ``exclude_extension``).
         """
         api_name = 'SYNO.Foto.Setting.Admin'
         info = self.photos_list[api_name]
@@ -1768,7 +1788,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            ``success`` true when the admin settings for Photos are saved.
         """
         api_name = 'SYNO.Foto.Setting.Admin'
         info = self.photos_list[api_name]
@@ -1784,7 +1804,11 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The user settings (theme, sort, AME status) or an error message.
+            The user settings for Photos under ``data`` (``alias``,
+            ``ame_status``, ``auto_generate_thumbnail``,
+            ``copy_move_default_action``, ``date_format``, ``enable_concept``,
+            ``enable_home_service``, ``enable_person``,
+            ``enable_regenerate_previews_by_nas``, ``enable_similar``).
         """
         api_name = 'SYNO.Foto.Setting.User'
         info = self.photos_list[api_name]
@@ -1805,7 +1829,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            ``success`` true when the user settings for Photos are saved.
         """
         api_name = 'SYNO.Foto.Setting.User'
         info = self.photos_list[api_name]
@@ -1821,7 +1845,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The Team Space settings (enabled, concepts, person, similar) or an error message.
+            The Team Space settings under ``data`` (``enabled``,
+            ``team_space_disabled_by_share_folder_disabled``).
         """
         api_name = 'SYNO.Foto.Setting.TeamSpace'
         info = self.photos_list[api_name]
@@ -1842,7 +1867,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            ``success`` true when the Team Space settings are saved.
         """
         api_name = 'SYNO.Foto.Setting.TeamSpace'
         info = self.photos_list[api_name]
@@ -1858,7 +1883,9 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The wizard settings or an error message.
+            The wizard (first-time setup) settings for Photos under ``data``
+            (``hint``, ``info``, ``interactive_box``, ``prompt``, ``tip``,
+            ``wizard``).
         """
         api_name = 'SYNO.Foto.Setting.Wizard'
         info = self.photos_list[api_name]
@@ -1879,7 +1906,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            ``success`` true when the wizard (first-time setup) settings for
+            Photos are saved.
         """
         api_name = 'SYNO.Foto.Setting.Wizard'
         info = self.photos_list[api_name]
@@ -1895,7 +1923,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The mobile compatibility settings or an error message.
+            The mobile version compatibility info under ``data``
+            (``mobile_compatibility``).
         """
         api_name = 'SYNO.Foto.Setting.MobileCompatibility'
         info = self.photos_list[api_name]
@@ -1950,7 +1979,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            The save result for the description of a photo item.
         """
         api_name = 'SYNO.Foto.Browse.Item'
         info = self.photos_list[api_name]
@@ -1976,7 +2005,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            The save result for the or unset the favorite flag on a photo item.
         """
         api_name = 'SYNO.Foto.Browse.Item'
         info = self.photos_list[api_name]
@@ -2002,7 +2031,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response.
+            The save result for the star rating of a photo item (0-5).
         """
         api_name = 'SYNO.Foto.Browse.Item'
         info = self.photos_list[api_name]
@@ -2025,7 +2054,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The search suggestions or an error message.
+            The search suggestions for a keyword.
         """
         api_name = 'SYNO.Foto.Search.Search'
         info = self.photos_list[api_name]
@@ -2164,7 +2193,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with ``action``, ``id``, and ``unit_id`` on success.
+            The upload result for the file to Synology Photos Personal Space.
         """
         return self._upload(
             api_name="SYNO.Foto.Upload.Item",
@@ -2204,7 +2233,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with ``action``, ``id``, and ``unit_id`` on success.
+            The upload result for the file to Synology Photos Team Space.
         """
         return self._upload(
             api_name="SYNO.FotoTeam.Upload.Item",
@@ -2242,13 +2271,13 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with ``action``, ``id``, and ``unit_id`` on success.
+            The result of the internal upload helper.
         """
         import os
 
         filename = os.path.basename(file_path)
 
-        # Build payload — note JSON-wrapped string values
+        # Build payload - note JSON-wrapped string values
         payload: dict[str, str] = {
             "api": api_name,
             "version": "1",
@@ -2351,15 +2380,24 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The count of units or an error message.
+            The number of photo/video units in a folder.
+
+        Notes
+        -----
+        ``SYNO.Foto.Browse.Unit`` ``count`` is not usable for this: on DSM 7 it
+        returns 0 in folders that do hold items. The working endpoint is
+        ``SYNO.Foto.Browse.Item`` ``count`` with a ``folder_id``. That endpoint
+        rejects 0 with error 642: pass the root folder ID, the ``parent`` field
+        of the folders returned by ``list_folders(folder_id=0)`` (3115 on the
+        NAS tested).
         """
-        api_name = "SYNO.Foto.Browse.Unit"
+        api_name = "SYNO.Foto.Browse.Item"
         info = self.photos_list[api_name]
         api_path = info["path"]
         req_param = {
             "version": info["maxVersion"],
             "method": "count",
-            "id_item": folder_id,
+            "folder_id": folder_id,
         }
         return self._foto_get(api_name, api_path, req_param)
 
@@ -2384,7 +2422,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The unit data or an error message.
+            The single photo/video unit by ID.
         """
         if additional is None:
             additional = []
@@ -2417,7 +2455,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Thumbnail generation status or an error message.
+            The thumbnail generation status queue under ``data`` (``list``).
         """
         api_name = "SYNO.Foto.Browse.Unit"
         info = self.photos_list[api_name]
@@ -2454,7 +2492,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The diff data or an error message.
+            The incremental changes since a given diff version under ``data``
+            (``diff_version``, ``version_time``, ``item``, ``album``).
         """
         api_name = "SYNO.Foto.Browse.Diff"
         info = self.photos_list[api_name]
@@ -2478,7 +2517,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The current diff version or an error message.
+            The current diff version under ``data`` (``diff_version``,
+            ``version_time``).
         """
         api_name = "SYNO.Foto.Browse.Diff"
         info = self.photos_list[api_name]
@@ -2507,7 +2547,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with the result of the merge operation.
+            The merge result for the one or more persons into a target person.
         """
         api_name = "SYNO.Foto.Browse.Person"
         info = self.photos_list[api_name]
@@ -2538,7 +2578,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with the newly created person info.
+            The separate result for the faces from a person into a new person.
         """
         api_name = "SYNO.Foto.Browse.Person"
         info = self.photos_list[api_name]
@@ -2572,7 +2612,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with ``list`` of face objects.
+            The faces assigned to a person.
         """
         api_name = "SYNO.Foto.Browse.Person"
         info = self.photos_list[api_name]
@@ -2601,7 +2641,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with the tag data.
+            The single general tag by ID.
         """
         api_name = "SYNO.Foto.Browse.GeneralTag"
         info = self.photos_list[api_name]
@@ -2625,7 +2665,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with the created tag data.
+            The create result for the new general tag.
         """
         api_name = "SYNO.Foto.Browse.GeneralTag"
         info = self.photos_list[api_name]
@@ -2658,8 +2698,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with favorite items. May return error 103 on
-            DSM versions where ``SYNO.Foto.Favorite`` is unavailable.
+            The favorite items in Personal Space.
         """
         api_name = "SYNO.Foto.Favorite"
         info = self.photos_list[api_name]
@@ -2687,7 +2726,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with passphrase info.
+            The passphrase info for a shared item.
         """
         api_name = "SYNO.Foto.Sharing.Passphrase"
         info = self.photos_list[api_name]
@@ -2714,7 +2753,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with permission check result.
+            The check result for the permissions for a passphrase-protected
+            share.
         """
         api_name = "SYNO.Foto.Sharing.Passphrase"
         info = self.photos_list[api_name]
@@ -2749,7 +2789,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response confirming the passphrase update.
+            The save result for the or update a passphrase on a shared item.
         """
         api_name = "SYNO.Foto.Sharing.Passphrase"
         info = self.photos_list[api_name]
@@ -2772,7 +2812,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with the list of background tasks.
+            The user background tasks (indexing, thumbnail gen) under ``data``
+            (``list``).
         """
         api_name = "SYNO.Foto.BackgroundTask.Info"
         info = self.photos_list[api_name]
@@ -2798,7 +2839,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with task status details.
+            The status for specific background tasks.
         """
         api_name = "SYNO.Foto.BackgroundTask.Info"
         info = self.photos_list[api_name]
@@ -2825,7 +2866,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with error details for each task.
+            The error details for failed background tasks.
         """
         api_name = "SYNO.Foto.BackgroundTask.Info"
         info = self.photos_list[api_name]
@@ -2852,7 +2893,7 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response confirming task abortion.
+            The abort result for the running background tasks.
         """
         api_name = "SYNO.Foto.BackgroundTask.Info"
         info = self.photos_list[api_name]
@@ -2873,7 +2914,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response confirming the cleanup.
+            ``success`` true when the completed/failed background tasks from
+            the list is removed.
         """
         api_name = "SYNO.Foto.BackgroundTask.Info"
         info = self.photos_list[api_name]
@@ -2889,7 +2931,8 @@ class Photos(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response with migration progress info.
+            The Photo Station → Synology Photos migration status under ``data``
+            (``current``, ``status``, ``title_key``, ``total``).
         """
         api_name = "SYNO.Foto.Migration"
         info = self.photos_list[api_name]
@@ -2907,7 +2950,7 @@ class Photos(base_api.BaseApi):
         Stream a transcoded version of a video (HLS/adaptive).
 
         Uses ``SYNO.Foto.Streaming``. Requires the NAS to have
-        finished transcoding the video — if the requested quality
+        finished transcoding the video - if the requested quality
         is not yet available, this will return ``None``.
 
         For a reliable way to get the raw file regardless of
@@ -2954,7 +2997,7 @@ class Photos(base_api.BaseApi):
 
         ct = response.headers.get("content-type", "")
         if "json" in ct:
-            # Quality not available — the body is a JSON error
+            # Quality not available - the body is a JSON error
             return None
 
         if len(response.content) > 100:
@@ -2975,7 +3018,7 @@ class Photos(base_api.BaseApi):
         Download a video from Synology Photos.
 
         Uses ``SYNO.Foto.Download`` to retrieve the raw video file.
-        This is the reliable way to get video content — the
+        This is the reliable way to get video content - the
         ``Streaming`` API requires server-side transcoding and
         may not be available for all videos.
 
@@ -3016,3 +3059,1819 @@ class Photos(base_api.BaseApi):
             return response.content
 
         return None
+
+    def create_folder(self,
+                      name: str,
+                      target_id: int = 0,
+                      ) -> dict[str, object] | str:
+        """
+        Create a folder in the personal space.
+
+        Parameters
+        ----------
+        name : str
+            Folder name, without a leading slash.
+        target_id : int, optional
+            ID of the parent folder, as returned by ``list_folders()``.
+            Default is 0 (root of the personal space).
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the folder in the personal space.
+
+        Notes
+        -----
+        On DSM 7 ``target_id=0`` answers 120 ("Preserve for other purpose"):
+        pass the root folder ID, that is the ``parent`` field of the folders
+        returned by ``list_folders(folder_id=0)`` (3115 on the NAS tested).
+        """
+        api_name = "SYNO.Foto.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "create",
+            "name": json.dumps(name),
+            "target_id": target_id,
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def rename_folder(self,
+                      folder_id: int,
+                      name: str,
+                      ) -> dict[str, object] | str:
+        """
+        Rename a folder in the personal space.
+
+        Parameters
+        ----------
+        folder_id : int
+            The folder ID.
+        name : str
+            The new name, without a leading path.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The rename result for the folder in the personal space.
+        """
+        api_name = "SYNO.Foto.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "rename",
+            "id": folder_id,
+            "name": json.dumps(name),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def delete_folder(self,
+                      folder_ids: int | list[int],
+                      ) -> dict[str, object] | str:
+        """
+        Delete one or more folders in the personal space.
+
+        Deleting a folder removes its files, so prefer an empty folder when
+        testing.
+
+        Parameters
+        ----------
+        folder_ids : int or list of int
+            A single folder ID or a list of IDs.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the one or more folders in the personal
+            space.
+        """
+        ids = folder_ids if isinstance(folder_ids, list) else [folder_ids]
+        api_name = "SYNO.Foto.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "delete",
+            "id": json.dumps([int(x) for x in ids]),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def move_folder(self,
+                    folder_id: int,
+                    target_folder_id: int,
+                    action: str = "skip",
+                    ) -> dict[str, object] | str:
+        """
+        Move a folder under another folder in the personal space.
+
+        Parameters
+        ----------
+        folder_id : int
+            The folder ID to move.
+        target_folder_id : int
+            The destination folder ID.
+        action : str, optional
+            What to do when the destination already holds the same name.
+            Default is ``"skip"``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the folder under another folder in the personal
+            space.
+
+        Notes
+        -----
+        ``id`` is a scalar here, not a JSON array: sending a list is rejected
+        with error 120 (type).
+        """
+        api_name = "SYNO.Foto.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "move",
+            "id": folder_id,
+            "target_id": target_folder_id,
+            "action": json.dumps(action),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def copy_items(self,
+                   item_ids: int | list[int],
+                   target_folder_id: int,
+                   action: str = "skip",
+                   ) -> dict[str, object] | str:
+        """
+        Copy one or more items into another folder.
+
+        Parameters
+        ----------
+        item_ids : int or list of int
+            A single item ID or a list of IDs.
+        target_folder_id : int
+            The destination folder ID.
+        action : str, optional
+            What to do on a name clash. Default is ``"skip"``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The copy result for the one or more items into another folder.
+        """
+        ids = item_ids if isinstance(item_ids, list) else [item_ids]
+        api_name = "SYNO.Foto.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "copy",
+            "id": json.dumps([int(x) for x in ids]),
+            "target_folder_id": target_folder_id,
+            "action": json.dumps(action),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def move_items(self,
+                   item_ids: int | list[int],
+                   target_folder_id: int,
+                   action: str = "skip",
+                   ) -> dict[str, object] | str:
+        """
+        Move one or more items into another folder.
+
+        Parameters
+        ----------
+        item_ids : int or list of int
+            A single item ID or a list of IDs.
+        target_folder_id : int
+            The destination folder ID.
+        action : str, optional
+            What to do on a name clash. Default is ``"skip"``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the one or more items into another folder.
+        """
+        ids = item_ids if isinstance(item_ids, list) else [item_ids]
+        api_name = "SYNO.Foto.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "move",
+            "id": json.dumps([int(x) for x in ids]),
+            "target_folder_id": target_folder_id,
+            "action": json.dumps(action),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def rename_item(self,
+                    item_id: int,
+                    name: str,
+                    ) -> dict[str, object] | str:
+        """
+        Rename a single item.
+
+        Parameters
+        ----------
+        item_id : int
+            The item ID.
+        name : str
+            The new file name. Pass it WITHOUT the extension: the API appends
+            the original one, so ``name="holiday"`` on ``IMG_1.jpg`` yields
+            ``holiday.jpg``, while ``name="holiday.jpg"`` yields
+            ``holiday.jpg.jpg``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The rename result for the single item.
+        """
+        api_name = "SYNO.Foto.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "rename",
+            "id": item_id,
+            "name": json.dumps(name),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def delete_items(self,
+                     item_ids: int | list[int],
+                     ) -> dict[str, object] | str:
+        """
+        Delete one or more items from the personal space.
+
+        Parameters
+        ----------
+        item_ids : int or list of int
+            A single item ID or a list of IDs.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the one or more items from the personal
+            space.
+        """
+        ids = item_ids if isinstance(item_ids, list) else [item_ids]
+        api_name = "SYNO.Foto.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "delete",
+            "id": json.dumps([int(x) for x in ids]),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def get_item_exif(self,
+                      item_id: int,
+                      ) -> dict[str, object] | str:
+        """
+        Read the EXIF block of a single item.
+
+        Parameters
+        ----------
+        item_id : int
+            The item ID.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The EXIF block of a single item.
+        """
+        api_name = "SYNO.Foto.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "get_exif",
+            "id": json.dumps([item_id]),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def create_team_folder(self,
+                           name: str,
+                           target_id: int = 1,
+                           ) -> dict[str, object] | str:
+        """
+        Create a folder in the shared space.
+
+        Parameters
+        ----------
+        name : str
+            Folder name, without a leading slash.
+        target_id : int, optional
+            ID of the parent folder in the shared space. Default is 1 (root).
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the folder in the shared space.
+        """
+        api_name = "SYNO.FotoTeam.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "create",
+            "name": json.dumps(name),
+            "target_id": target_id,
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def rename_team_folder(self,
+                           folder_id: int,
+                           name: str,
+                           ) -> dict[str, object] | str:
+        """
+        Rename a folder in the shared space.
+
+        Parameters
+        ----------
+        folder_id : int
+            The folder ID.
+        name : str
+            The new name, without a leading path.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The rename result for the folder in the shared space.
+        """
+        api_name = "SYNO.FotoTeam.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "rename",
+            "id": folder_id,
+            "name": json.dumps(name),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def delete_team_folder(self,
+                           folder_ids: int | list[int],
+                           ) -> dict[str, object] | str:
+        """
+        Delete one or more folders in the shared space.
+
+        Deleting a folder removes the files it contains, so prefer an empty
+        folder when testing.
+
+        Parameters
+        ----------
+        folder_ids : int or list of int
+            A single folder ID or a list of IDs.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the one or more folders in the shared space.
+        """
+        ids = folder_ids if isinstance(folder_ids, list) else [folder_ids]
+        api_name = "SYNO.FotoTeam.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "delete",
+            "id": json.dumps([int(x) for x in ids]),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def move_team_folder(self,
+                         folder_id: int,
+                         target_folder_id: int,
+                         action: str = "skip",
+                         ) -> dict[str, object] | str:
+        """
+        Move a folder under another folder in the shared space.
+
+        Parameters
+        ----------
+        folder_id : int
+            The folder ID to move.
+        target_folder_id : int
+            The destination folder ID.
+        action : str, optional
+            What to do when the destination already holds the same name.
+            Default is ``"skip"``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the folder under another folder in the shared
+            space.
+
+        Notes
+        -----
+        As in the personal space, ``id`` is a scalar here: a JSON array is
+        rejected with error 120 (type).
+        """
+        api_name = "SYNO.FotoTeam.Browse.Folder"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "move",
+            "id": folder_id,
+            "target_id": target_folder_id,
+            "action": json.dumps(action),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def count_team_units(self,
+                         folder_id: int = 1,
+                         ) -> dict[str, object] | str:
+        """
+        Count photo and video items in a shared space folder.
+
+        Parameters
+        ----------
+        folder_id : int, optional
+            The folder ID in the shared space. Default is 1 (root).
+
+        Returns
+        -------
+        dict[str, object] or str
+            The number of photo and video items in a shared space folder.
+
+        Notes
+        -----
+        Like ``count_units`` in the personal space, this uses
+        ``SYNO.FotoTeam.Browse.Item`` ``count`` and not
+        ``SYNO.FotoTeam.Browse.Unit``, whose count returns zero.
+        """
+        api_name = "SYNO.FotoTeam.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "count",
+            "folder_id": folder_id,
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def copy_team_items(self,
+                        item_ids: int | list[int],
+                        target_folder_id: int,
+                        action: str = "skip",
+                        ) -> dict[str, object] | str:
+        """
+        Copy one or more items into another shared space folder.
+
+        Parameters
+        ----------
+        item_ids : int or list of int
+            A single item ID or a list of IDs.
+        target_folder_id : int
+            The destination folder ID in the shared space.
+        action : str, optional
+            What to do on a name clash. Default is ``"skip"``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The copy result for the one or more items into another shared space
+            folder.
+        """
+        ids = item_ids if isinstance(item_ids, list) else [item_ids]
+        api_name = "SYNO.FotoTeam.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "copy",
+            "id": json.dumps([int(x) for x in ids]),
+            "target_folder_id": target_folder_id,
+            "action": json.dumps(action),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def move_team_items(self,
+                        item_ids: int | list[int],
+                        target_folder_id: int,
+                        action: str = "skip",
+                        ) -> dict[str, object] | str:
+        """
+        Move one or more items into another shared space folder.
+
+        Parameters
+        ----------
+        item_ids : int or list of int
+            A single item ID or a list of IDs.
+        target_folder_id : int
+            The destination folder ID in the shared space.
+        action : str, optional
+            What to do on a name clash. Default is ``"skip"``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the one or more items into another shared space
+            folder.
+        """
+        ids = item_ids if isinstance(item_ids, list) else [item_ids]
+        api_name = "SYNO.FotoTeam.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "move",
+            "id": json.dumps([int(x) for x in ids]),
+            "target_folder_id": target_folder_id,
+            "action": json.dumps(action),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def rename_team_item(self,
+                         item_id: int,
+                         name: str,
+                         ) -> dict[str, object] | str:
+        """
+        Rename a single item in the shared space.
+
+        Parameters
+        ----------
+        item_id : int
+            The item ID.
+        name : str
+            The new file name, without the extension: the API appends the
+            original one, as in the personal space.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The rename result for the single item in the shared space.
+        """
+        api_name = "SYNO.FotoTeam.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "rename",
+            "id": item_id,
+            "name": json.dumps(name),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def delete_team_items(self,
+                          item_ids: int | list[int],
+                          ) -> dict[str, object] | str:
+        """
+        Delete one or more items from the shared space.
+
+        Parameters
+        ----------
+        item_ids : int or list of int
+            A single item ID or a list of IDs.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the one or more items from the shared space.
+        """
+        ids = item_ids if isinstance(item_ids, list) else [item_ids]
+        api_name = "SYNO.FotoTeam.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "delete",
+            "id": json.dumps([int(x) for x in ids]),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+    def get_team_item_exif(self,
+                           item_id: int,
+                           ) -> dict[str, object] | str:
+        """
+        Read the EXIF block of a single shared space item.
+
+        Parameters
+        ----------
+        item_id : int
+            The item ID.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The EXIF block of a single shared space item.
+        """
+        api_name = "SYNO.FotoTeam.Browse.Item"
+        info = self.photos_list[api_name]
+        req_param = {
+            "version": info["maxVersion"],
+            "method": "get_exif",
+            "id": json.dumps([item_id]),
+        }
+        return self.request_data(api_name, info["path"], req_param)
+
+
+class PhotosExtras(base_api.BaseApi):
+    """
+    Photos: the uncovered namespaces.
+
+    That is photo requests, public sharing, notifications, thumbnail
+    regeneration, background activity, download, search with filters,
+    streaming, thumbnails and converted uploads.
+
+    Uses the full API list (``gen_list``).
+    """
+
+    def _photos_call(self,
+                     api_name: str,
+                     method: str,
+                     api_version: int,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Call a Photos namespace on a given version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.FotoTeam.Search.Search``.
+        method : str
+            Method name.
+        api_version : int
+            API version.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of a Photos namespace on a given version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def foto_backgroundtask_file_copy(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Copy a file of the background task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The copy result for the file of the background task.
+        """
+        return self._photos_call('SYNO.Foto.BackgroundTask.File', 'copy', 1,
+                                 **params)
+
+    def foto_backgroundtask_file_delete(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Delete a file of the background task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the file of the background task.
+        """
+        return self._photos_call('SYNO.Foto.BackgroundTask.File', 'delete', 1,
+                                 **params)
+
+    def foto_backgroundtask_file_move(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Move a file of the background task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the file of the background task.
+        """
+        return self._photos_call('SYNO.Foto.BackgroundTask.File', 'move', 1,
+                                 **params)
+
+    def foto_development_admin_refetch_geocoding(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Refetch the geocoding data.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the geocoding data is refetched.
+        """
+        return self._photos_call('SYNO.Foto.Development.Admin', 'refetch_geocoding', 1,
+                                 **params)
+
+    def foto_development_admin_regenerate_concept_album(self,
+                                                        **params: object,
+                                                        ) -> dict[str, object] | str:
+        """
+        Regenerate the concept album.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the concept album is regenerated.
+        """
+        return self._photos_call('SYNO.Foto.Development.Admin', 'regenerate_concept_album', 1,
+                                 **params)
+
+    def foto_development_admin_update_concept_threshold(self,
+                                                        **params: object,
+                                                        ) -> dict[str, object] | str:
+        """
+        Update the concept threshold.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the concept threshold.
+        """
+        return self._photos_call('SYNO.Foto.Development.Admin', 'update_concept_threshold', 1,
+                                 **params)
+
+    def foto_notification_subscribe(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Subscribe to the notifications.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The subscribe result for the to the notifications.
+        """
+        return self._photos_call('SYNO.Foto.Notification', 'subscribe', 1,
+                                 **params)
+
+    def foto_notification_unsubscribe(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Unsubscribe from the notifications.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unsubscribe result for the from the notifications.
+        """
+        return self._photos_call('SYNO.Foto.Notification', 'unsubscribe', 1,
+                                 **params)
+
+    def foto_photorequest_create(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Create a photo request.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the photo request.
+        """
+        return self._photos_call('SYNO.Foto.PhotoRequest', 'create', 1,
+                                 **params)
+
+    def foto_photorequest_delete(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Delete a photo request.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the photo request.
+        """
+        return self._photos_call('SYNO.Foto.PhotoRequest', 'delete', 1,
+                                 **params)
+
+    def foto_photorequest_get(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get a photo request.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The photo request.
+        """
+        return self._photos_call('SYNO.Foto.PhotoRequest', 'get', 1,
+                                 **params)
+
+    def foto_photorequest_list(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        List the photo requests.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The photo requests.
+        """
+        return self._photos_call('SYNO.Foto.PhotoRequest', 'list', 1,
+                                 **params)
+
+    def foto_photorequest_update(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Update a photo request.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the photo request.
+        """
+        return self._photos_call('SYNO.Foto.PhotoRequest', 'update', 1,
+                                 **params)
+
+    def foto_publicsharing_get(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get the public sharing.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The public sharing.
+        """
+        return self._photos_call('SYNO.Foto.PublicSharing', 'get', 1,
+                                 **params)
+
+    def foto_publicsharing_get_album_cover(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Get the album cover of the public sharing.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The album cover of the public sharing.
+        """
+        return self._photos_call('SYNO.Foto.PublicSharing', 'get_album_cover', 1,
+                                 **params)
+
+    def foto_publicsharing_get_ui_string(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Get the UI strings of the public sharing.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The UI strings of the public sharing.
+        """
+        return self._photos_call('SYNO.Foto.PublicSharing', 'get_ui_string', 1,
+                                 **params)
+
+    def foto_regeneratepreview_list_regenerating(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        List the previews being regenerated.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The previews being regenerated under ``data`` (``list``).
+        """
+        return self._photos_call('SYNO.Foto.RegeneratePreview', 'list_regenerating', 1,
+                                 **params)
+
+    def foto_regeneratepreview_regenerate_preview_by_nas(self,
+                                                         **params: object,
+                                                         ) -> dict[str, object] | str:
+        """
+        Regenerate the previews on the NAS.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The regenerate result for the previews on the NAS.
+        """
+        return self._photos_call('SYNO.Foto.RegeneratePreview', 'regenerate_preview_by_nas', 1,
+                                 **params)
+
+    def foto_regeneratepreview_restore_from_regenerating(self,
+                                                         **params: object,
+                                                         ) -> dict[str, object] | str:
+        """
+        Restore the previews being regenerated.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The restore result for the previews being regenerated.
+        """
+        return self._photos_call('SYNO.Foto.RegeneratePreview', 'restore_from_regenerating', 1,
+                                 **params)
+
+    def foto_regeneratepreview_set_regenerating(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Set the previews as regenerating.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the previews as regenerating.
+        """
+        return self._photos_call('SYNO.Foto.RegeneratePreview', 'set_regenerating', 1,
+                                 **params)
+
+    def foto_udc_send_event(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Send a UDC event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the UDC event.
+        """
+        return self._photos_call('SYNO.Foto.Udc', 'send_event', 1,
+                                 **params)
+
+    def foto_upload_convertedfile_upload(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Upload a converted file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the converted file.
+        """
+        return self._photos_call('SYNO.Foto.Upload.ConvertedFile', 'upload', 5,
+                                 **params)
+
+    def foto_upload_convertedfile_list_convert_needed(self,
+                                                      **params: object,
+                                                      ) -> dict[str, object] | str:
+        """
+        List the files that need a conversion.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The files that need a conversion.
+        """
+        return self._photos_call('SYNO.Foto.Upload.ConvertedFile', 'list_convert_needed', 5,
+                                 **params)
+
+    def foto_upload_convertedfile_set_broken(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Mark a converted file as broken.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The mark result for the converted file as broken.
+        """
+        return self._photos_call('SYNO.Foto.Upload.ConvertedFile', 'set_broken', 5,
+                                 **params)
+
+    def foto_upload_face_upload(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Upload the face data.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the face data.
+        """
+        return self._photos_call('SYNO.Foto.Upload.Face', 'upload', 1,
+                                 **params)
+
+    def foto_upload_photorequestitem_upload(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Upload a photo request item.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the photo request item.
+        """
+        return self._photos_call('SYNO.Foto.Upload.PhotoRequestItem', 'upload', 3,
+                                 **params)
+
+    def foto_team_backgroundtask_file_copy(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Copy a file of the shared background task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The copy result for the file of the shared background task.
+        """
+        return self._photos_call('SYNO.FotoTeam.BackgroundTask.File', 'copy', 1,
+                                 **params)
+
+    def foto_team_backgroundtask_file_delete(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Delete a file of the shared background task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the file of the shared background task.
+        """
+        return self._photos_call('SYNO.FotoTeam.BackgroundTask.File', 'delete', 1,
+                                 **params)
+
+    def foto_team_backgroundtask_file_move(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Move a file of the shared background task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the file of the shared background task.
+        """
+        return self._photos_call('SYNO.FotoTeam.BackgroundTask.File', 'move', 1,
+                                 **params)
+
+    def foto_team_browse_diff_get(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get the difference of the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The difference of the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Browse.Diff', 'get', 7,
+                                 **params)
+
+    def foto_team_browse_diff_get_version(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Get the version of the shared space difference.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The version of the shared space difference.
+        """
+        return self._photos_call('SYNO.FotoTeam.Browse.Diff', 'get_version', 7,
+                                 **params)
+
+    def foto_team_browse_diff_list_item(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        List the items of the shared space difference.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The items of the shared space difference.
+        """
+        return self._photos_call('SYNO.FotoTeam.Browse.Diff', 'list_item', 7,
+                                 **params)
+
+    def foto_team_browse_diff_list(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        List the differences of the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The differences of the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Browse.Diff', 'list', 7,
+                                 **params)
+
+    def foto_team_download_download(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Download items from the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the items from the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Download', 'download', 2,
+                                 **params)
+
+    def foto_team_download_calculate_cache_size(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Calculate the size of the download cache.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The calculate result for the size of the download cache.
+        """
+        return self._photos_call('SYNO.FotoTeam.Download', 'calculate_cache_size', 2,
+                                 **params)
+
+    def foto_team_download_clear_cache(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Clear the download cache.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The clear result for the download cache.
+        """
+        return self._photos_call('SYNO.FotoTeam.Download', 'clear_cache', 2,
+                                 **params)
+
+    def foto_team_download_convert(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Convert the items for the download.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The convert result for the items for the download.
+        """
+        return self._photos_call('SYNO.FotoTeam.Download', 'convert', 2,
+                                 **params)
+
+    def foto_team_download_get_cache_status(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Get the status of the download cache.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the download cache.
+        """
+        return self._photos_call('SYNO.FotoTeam.Download', 'get_cache_status', 2,
+                                 **params)
+
+    def foto_team_regeneratepreview_list_regenerating(self,
+                                                      **params: object,
+                                                      ) -> dict[str, object] | str:
+        """
+        List the shared previews being regenerated.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The shared previews being regenerated.
+        """
+        return self._photos_call('SYNO.FotoTeam.RegeneratePreview', 'list_regenerating', 1,
+                                 **params)
+
+    def foto_team_regeneratepreview_regenerate_preview_by_nas(self,
+                                                              **params: object,
+                                                              ) -> dict[str, object] | str:
+        """
+        Regenerate the shared previews on the NAS.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The regenerate result for the shared previews on the NAS.
+        """
+        return self._photos_call('SYNO.FotoTeam.RegeneratePreview', 'regenerate_preview_by_nas', 1,
+                                 **params)
+
+    def foto_team_regeneratepreview_restore_from_regenerating(self,
+                                                              **params: object,
+                                                              ) -> dict[str, object] | str:
+        """
+        Restore the shared previews being regenerated.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The restore result for the shared previews being regenerated.
+        """
+        return self._photos_call('SYNO.FotoTeam.RegeneratePreview', 'restore_from_regenerating', 1,
+                                 **params)
+
+    def foto_team_regeneratepreview_set_regenerating(self,
+                                                     **params: object,
+                                                     ) -> dict[str, object] | str:
+        """
+        Set the shared previews as regenerating.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the shared previews as regenerating.
+        """
+        return self._photos_call('SYNO.FotoTeam.RegeneratePreview', 'set_regenerating', 1,
+                                 **params)
+
+    def foto_team_search_filter_list(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        List the search filters of the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The search filters of the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Filter', 'list', 4,
+                                 **params)
+
+    def foto_team_search_filter_list_in_similar(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        List the search filters of a similar search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The search filters of a similar search.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Filter', 'list_in_similar', 4,
+                                 **params)
+
+    def foto_team_search_search_count_item(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Count the items found by a search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The number of items found by a search.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Search', 'count_item', 7,
+                                 **params)
+
+    def foto_team_search_search_get_geocoding(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Get the geocoding of a search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The geocoding of a search.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Search', 'get_geocoding', 7,
+                                 **params)
+
+    def foto_team_search_search_get_search_timeline(self,
+                                                    **params: object,
+                                                    ) -> dict[str, object] | str:
+        """
+        Get the timeline of a search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The timeline of a search.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Search', 'get_search_timeline', 7,
+                                 **params)
+
+    def foto_team_search_search_list_basic_timeline_info(self,
+                                                         **params: object,
+                                                         ) -> dict[str, object] | str:
+        """
+        List the basic timeline of a search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The basic timeline of a search.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Search', 'list_basic_timeline_info', 7,
+                                 **params)
+
+    def foto_team_search_search_list_item(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        List the items found by a search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The items found by a search.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Search', 'list_item', 7,
+                                 **params)
+
+    def foto_team_search_search_suggest(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Get the suggestions of a search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The suggestions of a search.
+        """
+        return self._photos_call('SYNO.FotoTeam.Search.Search', 'suggest', 7,
+                                 **params)
+
+    def foto_team_sharing_folderbatchpermission_update_all_by_member(self,
+                                                                     **params: object,
+                                                                     ) -> dict[str, object] | str:
+        """
+        Update the folder permissions for every member.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the folder permissions for every member.
+        """
+        return self._photos_call('SYNO.FotoTeam.Sharing.FolderBatchPermission', 'update_all_by_member', 1,
+                                 **params)
+
+    def foto_team_sharing_folderbatchpermission_update_by_member(self,
+                                                                 **params: object,
+                                                                 ) -> dict[str, object] | str:
+        """
+        Update the folder permissions by member.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the folder permissions by member.
+        """
+        return self._photos_call('SYNO.FotoTeam.Sharing.FolderBatchPermission', 'update_by_member', 1,
+                                 **params)
+
+    def foto_team_sharing_folderpermission_get_config(self,
+                                                      **params: object,
+                                                      ) -> dict[str, object] | str:
+        """
+        Get the folder permission configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The folder permission configuration.
+        """
+        return self._photos_call('SYNO.FotoTeam.Sharing.FolderPermission', 'get_config', 1,
+                                 **params)
+
+    def foto_team_sharing_folderpermission_get_folder_link(self,
+                                                           **params: object,
+                                                           ) -> dict[str, object] | str:
+        """
+        Get the link of a shared folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The link of a shared folder.
+        """
+        return self._photos_call('SYNO.FotoTeam.Sharing.FolderPermission', 'get_folder_link', 1,
+                                 **params)
+
+    def foto_team_sharing_folderpermission_set_config(self,
+                                                      **params: object,
+                                                      ) -> dict[str, object] | str:
+        """
+        Set the folder permission configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the folder permission configuration.
+        """
+        return self._photos_call('SYNO.FotoTeam.Sharing.FolderPermission', 'set_config', 1,
+                                 **params)
+
+    def foto_team_sharing_folderpermission_update(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Update the folder permissions.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the folder permissions.
+        """
+        return self._photos_call('SYNO.FotoTeam.Sharing.FolderPermission', 'update', 1,
+                                 **params)
+
+    def foto_team_streaming_streaming(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Stream an item from the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stream result for the item from the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Streaming', 'streaming', 2,
+                                 **params)
+
+    def foto_team_thumbnail_get(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Get a thumbnail from the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The thumbnail from the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Thumbnail', 'get', 2,
+                                 **params)
+
+    def foto_team_upload_convertedfile_upload(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Upload a converted file to the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the converted file to the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Upload.ConvertedFile', 'upload', 5,
+                                 **params)
+
+    def foto_team_upload_convertedfile_list_convert_needed(self,
+                                                           **params: object,
+                                                           ) -> dict[str, object] | str:
+        """
+        List the shared files that need a conversion.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The shared files that need a conversion.
+        """
+        return self._photos_call('SYNO.FotoTeam.Upload.ConvertedFile', 'list_convert_needed', 5,
+                                 **params)
+
+    def foto_team_upload_convertedfile_set_broken(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Mark a shared converted file as broken.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The mark result for the shared converted file as broken.
+        """
+        return self._photos_call('SYNO.FotoTeam.Upload.ConvertedFile', 'set_broken', 5,
+                                 **params)
+
+    def foto_team_upload_face_upload(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Upload the face data to the shared space.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the face data to the shared space.
+        """
+        return self._photos_call('SYNO.FotoTeam.Upload.Face', 'upload', 1,
+                                 **params)
