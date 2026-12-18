@@ -41,8 +41,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing Surveillance Station information, or a string
-            with error details if the request fails.
+            A dictionary containing Surveillance Station information.
         """
         api_name = 'SYNO.SurveillanceStation.Info'
         info = self.gen_list[api_name]
@@ -141,7 +140,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The saved camera details under ``data`` (``cameras``, ``id``,
+            ``name``).
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -194,7 +194,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing camera list information, or a string with error details.
+            Dictionary containing camera list information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -256,7 +256,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing camera information, or a string with error details.
+            Dictionary containing camera information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -286,7 +286,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing camera group information, or a string with error details.
+            Dictionary containing camera group information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -353,7 +353,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the enable operation as a dictionary, or a string with error details.
+            ``success`` true when the cameras are enabled.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -383,7 +383,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the disable operation as a dictionary, or a string with error details.
+            ``success`` true when the cameras are disabled.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -410,7 +410,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing the camera's capability information, or a string with error details if the request fails.
+            A dictionary containing the camera's capability information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -433,7 +433,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing the occupied size information, or a string with error details if the request fails.
+            A dictionary containing the occupied size information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -456,7 +456,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary with the validation result, or a string with error details.
+            A dictionary with the validation result.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -478,7 +478,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing the live view path information, or a string with error details.
+            Dictionary containing the live view path information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera'
         info = self.gen_list[api_name]
@@ -500,7 +500,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing audio event enumeration, or a string with error details.
+            Dictionary containing audio event enumeration.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -523,7 +523,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing alarm event enumeration, or a string with error details.
+            Dictionary containing alarm event enumeration.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -563,7 +563,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation as a dictionary, or a string with error details.
+            The save result for the motion detection parameters.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -589,7 +589,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing motion event enumeration, or a string with error details.
+            Dictionary containing motion event enumeration.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -624,7 +624,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation as a dictionary, or a string with error details.
+            The save result for the advanced motion detection parameters.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -660,7 +660,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation as a dictionary, or a string with error details.
+            The save result for the digital input parameters.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -694,7 +694,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing alarm status polling result, or a string with error details.
+            Dictionary containing alarm status polling result.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -731,7 +731,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation as a dictionary, or a string with error details.
+            The save result for the tamper detection parameters.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Event'
         info = self.gen_list[api_name]
@@ -757,7 +757,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing camera group enumeration, or a string with error details.
+            Dictionary containing camera group enumeration.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Group'
         info = self.gen_list[api_name]
@@ -780,7 +780,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation as a dictionary, or a string with error details.
+            The saved camera group.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Group'
         info = self.gen_list[api_name]
@@ -802,7 +802,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation as a dictionary, or a string with error details.
+            The delete result for the camera groups.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Group'
         info = self.gen_list[api_name]
@@ -837,7 +837,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the group information enumeration as a dictionary, or a string with error details.
+            The group information for the camera import.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Import'
         info = self.gen_list[api_name]
@@ -870,7 +870,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing camera enumeration details, or a string with error details if the request fails.
+            A dictionary containing camera enumeration details.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Import'
         info = self.gen_list[api_name]
@@ -898,7 +898,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing archive enumeration details, or a string with error details if the request fails.
+            A dictionary containing archive enumeration details.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Import'
         info = self.gen_list[api_name]
@@ -947,7 +947,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing the available size information, or a string with error details.
+            A dictionary containing the available size information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
         info = self.gen_list[api_name]
@@ -972,7 +972,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing license quota information, or a string with error details if the request fails.
+            A dictionary containing license quota information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
         info = self.gen_list[api_name]
@@ -1019,7 +1019,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            A dictionary containing the result of the format operation, or a string with error details.
+            A dictionary containing the result of the format operation.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
         info = self.gen_list[api_name]
@@ -1092,7 +1092,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the quick create operation as a dictionary, or a string with error details.
+            The new camera details.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Wizard'
         info = self.gen_list[api_name]
@@ -1129,7 +1129,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the move operation as a dictionary, or a string with error details.
+            The send result for the lens move command.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1163,7 +1163,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the zoom operation as a dictionary, or a string with error details.
+            The send result for the zoom command.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1197,7 +1197,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing the list of PTZ presets, or a string with error details.
+            Dictionary containing the list of PTZ presets.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1240,7 +1240,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the move operation as a dictionary, or a string with error details.
+            The move result for the lens to the preset position.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1274,7 +1274,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing the list of PTZ patrols, or a string with error details.
+            Dictionary containing the list of PTZ patrols.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1305,7 +1305,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the patrol execution as a dictionary, or a string with error details.
+            The start result for the patrol.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1339,7 +1339,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the focus operation as a dictionary, or a string with error details.
+            The send result for the focus command.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1373,7 +1373,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the iris control operation as a dictionary, or a string with error details.
+            The send result for the iris command.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1400,7 +1400,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the auto-focus operation as a dictionary, or a string with error details.
+            The run result for auto-focus.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1419,19 +1419,19 @@ class SurveillanceStation(base_api.BaseApi):
                                            # TODO not working
                                            posY: int = None) -> dict[str, object] | str:
         """
-         Move the camera lens to an absolute position.
+        Move the camera lens to an absolute position.
 
-         Parameters
-         ----------
-         posX : int, optional
-             The X coordinate for the absolute position.
-         posY : int, optional
-             The Y coordinate for the absolute position. (Currently not working).
+        Parameters
+        ----------
+        posX : int, optional
+            The X coordinate for the absolute position.
+        posY : int, optional
+            The Y coordinate for the absolute position. (Currently not working).
 
-         Returns
-         -------
-         dict[str, object] or str
-             Result of the move operation as a dictionary, or a string with error details.
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the lens to the position.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1459,7 +1459,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the move operation as a dictionary, or a string with error details.
+            The move result for the camera to its home position.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1490,7 +1490,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the auto-pan operation as a dictionary, or a string with error details.
+            The start result for auto pan.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1521,7 +1521,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the object tracking operation as a dictionary, or a string with error details.
+            The start or stop result for object tracking.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ'
         info = self.gen_list[api_name]
@@ -1552,7 +1552,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the external recording operation as a dictionary, or a string with error details.
+            ``success`` true when external recording starts or stops.
         """
         api_name = 'SYNO.SurveillanceStation.ExternalRecording'
         info = self.gen_list[api_name]
@@ -1597,7 +1597,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Dictionary containing the filtered event list, or a string with error details.
+            Dictionary containing the filtered event list.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -1627,7 +1627,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation as a dictionary, or a string with error details.
+            The delete result for the recordings.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -1685,7 +1685,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation as a dictionary, or a string with error details.
+            The delete result for the matching events.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -1707,7 +1707,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation as a dictionary, or a string with error details.
+            The delete result for all recordings.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -1865,7 +1865,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the stop operation as a dictionary, or a string with error details.
+            The stop result for the recording events.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -1956,7 +1956,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the lock operation as a dictionary, or a string with error details.
+            The lock result for the selected events.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -1987,7 +1987,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unlock operation as a dictionary, or a string with error details.
+            The unlock result for the selected events.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2033,7 +2033,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unlock operation as a dictionary, or a string with error details.
+            The unlock result for the matching events.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2063,7 +2063,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the lock operation as a dictionary, or a string with error details.
+            The lock result for the selected recordings.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2099,7 +2099,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The downloaded recording as a binary response, or a string with error details.
+            The downloaded recording as a binary response.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2136,7 +2136,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the check as a dictionary, or a string with error details.
+            Whether the recording is playable.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2177,7 +2177,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Streaming information or error details.
+            Streaming information.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2222,7 +2222,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task information for the export or error details.
+            Task information for the export.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2249,7 +2249,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Progress information or error details.
+            Progress information.
         """
         api_name = 'SYNO.SurveillanceStation.Recording'
         info = self.gen_list[api_name]
@@ -2269,34 +2269,34 @@ class SurveillanceStation(base_api.BaseApi):
                                        # TODO not working
                                        fileName: str = None) -> dict[str, object] | str:
         """
-         Download the exported recording file from a completed range export task.
+        Download the exported recording file from a completed range export task.
 
-         Parameters
-         ----------
-         dlid : int, optional
-             The download task ID.
-         fileName : str, optional
-             Name of the file to download. (Currently not working).
+        Parameters
+        ----------
+        dlid : int, optional
+            The download task ID.
+        fileName : str, optional
+            Name of the file to download. (Currently not working).
 
-         Returns
-         -------
-         dict[str, object] or str
-             Downloaded file data or error details.
+        Returns
+        -------
+        dict[str, object] or str
+            Downloaded file data.
 
-         Notes
-         -----
-         GetRangeExportProgress must be called within 1 minute after the corresponding RangeExport task is completed,
-         otherwise the exported recordings will be cleared.
+        Notes
+        -----
+        GetRangeExportProgress must be called within 1 minute after the corresponding RangeExport task is completed,
+        otherwise the exported recordings will be cleared.
 
-         Response: Returns MP4 or zip file data. The response type can be found in the fileExt field of the GetRangeExportProgress
-         response when progress is 100.
+        Response: Returns MP4 or zip file data. The response type can be found in the fileExt field of the GetRangeExportProgress
+        response when progress is 100.
 
-         API Error Codes:
-         400 : Execution failed.
-         401 : Parameter invalid.
-         405 : CMS server connection failed.
-         414 : Some events do not exist.
-         439 : Too many items selected.
+        API Error Codes:
+        400 : Execution failed.
+        401 : Parameter invalid.
+        405 : CMS server connection failed.
+        414 : Some events do not exist.
+        439 : Too many items selected.
         """
 
         api_name = 'SYNO.SurveillanceStation.Recording'
@@ -2328,7 +2328,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Exported event information or error details.
+            Exported event information.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Export'
         info = self.gen_list[api_name]
@@ -2361,7 +2361,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the name check or error details.
+            The name check result under ``data`` (``conflict``,
+            ``permission_denied``).
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Export'
         info = self.gen_list[api_name]
@@ -2388,7 +2389,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Camera information list or error details.
+            Camera information list.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Export'
         info = self.gen_list[api_name]
@@ -2424,7 +2425,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Availability information or error details.
+            Availability information.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Export'
         info = self.gen_list[api_name]
@@ -2476,7 +2477,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The saved event export task.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Export'
         info = self.gen_list[api_name]
@@ -2509,7 +2510,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Export information or error details.
+            Export information.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Export'
         info = self.gen_list[api_name]
@@ -2530,7 +2531,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Mount information or error details.
+            Mount information.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Mount'
         info = self.gen_list[api_name]
@@ -2561,7 +2562,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the redirect operation or error details.
+            The answer from the target DiskStation.
 
         Examples
         --------
@@ -2596,7 +2597,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the privilege modification or error details.
+            The save result for the share privileges.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2642,7 +2643,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the apply operation or error details.
+            The apply result for the CMS option settings.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2670,7 +2671,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            CMS information or error details.
+            CMS information.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2704,7 +2705,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Log recording data or error details.
+            Log recording data.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2725,7 +2726,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Samba service status or error details.
+            Samba service status.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2743,7 +2744,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Status of Samba and recording or error details.
+            Status of Samba and recording.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2766,7 +2767,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Encoded image data or error details.
+            Encoded image data.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2794,7 +2795,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            CMS status or error details.
+            CMS status.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2816,7 +2817,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the enable operation or error details.
+            The enable result for the Samba service.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2833,7 +2834,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the notification or error details.
+            The disconnect result for the slave DiskStation.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2856,7 +2857,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the lock operation or error details.
+            The lock result for the recording server.
         """
         api_name = 'SYNO.SurveillanceStation.CMS'
         info = self.gen_list[api_name]
@@ -2892,7 +2893,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the enable operation or error details.
+            The join result for the DiskStation as recording server.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -2928,7 +2929,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unpair operation or error details.
+            The unpair result for the recording servers.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -2949,7 +2950,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Free memory size information or error details.
+            Free memory size information.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -2984,7 +2985,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the operation or error details.
+            The slave DiskStation answer.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -3011,7 +3012,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Target DiskStation information or error details.
+            Target DiskStation information.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -3044,7 +3045,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the logout operation or error details.
+            The logout result for the slave DiskStation.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -3096,7 +3097,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the pairing operation or error details.
+            The pairing result.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -3160,7 +3161,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the login operation or error details.
+            The login result from the slave DiskStation.
 
         Notes
         -----
@@ -3236,7 +3237,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the slave DiskStation configuration.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.GetDsStatus'
         info = self.gen_list[api_name]
@@ -3275,7 +3276,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of slave DiskStations or error details.
+            List of slave DiskStations.
         """
         api_name = 'SYNO.SurveillanceStation.CMS.SlavedsList'
         info = self.gen_list[api_name]
@@ -3341,7 +3342,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Count of logs or error details.
+            Count of logs.
         """
         api_name = 'SYNO.SurveillanceStation.Log'
         info = self.gen_list[api_name]
@@ -3399,7 +3400,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the clear operation or error details.
+            The clear result for the matching logs.
         """
         api_name = 'SYNO.SurveillanceStation.Log'
         info = self.gen_list[api_name]
@@ -3471,7 +3472,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of information logs or error details.
+            List of information logs.
         """
         api_name = 'SYNO.SurveillanceStation.Log'
         info = self.gen_list[api_name]
@@ -3495,7 +3496,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Advanced log settings or error details.
+            Advanced log settings.
         """
         api_name = 'SYNO.SurveillanceStation.Log'
         info = self.gen_list[api_name]
@@ -3506,7 +3507,7 @@ class SurveillanceStation(base_api.BaseApi):
 
     def set_advanced_setting_logs(self,
                                   data: Any = None) -> dict[str, object] | str:
-        """
+        r"""
         Set advanced log settings in Surveillance Station.
 
         Parameters
@@ -3514,12 +3515,12 @@ class SurveillanceStation(base_api.BaseApi):
         data : Any, optional
             List of log type settings to apply.
             Example:
-                data=\\[\\{"SSLogType":321912835,"enable":1\\},\\{"SSLogType":321912836,"enable":0\\}\\]
+                data=\[\{"SSLogType":321912835,"enable":1\},\{"SSLogType":321912836,"enable":0\}\]
 
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the advanced log settings.
         """
         api_name = 'SYNO.SurveillanceStation.Log'
         info = self.gen_list[api_name]
@@ -3558,7 +3559,7 @@ class SurveillanceStation(base_api.BaseApi):
                             camList: Any = None,
                             # TODO not working
                             camServerId: int = None) -> dict[str, object] | str:
-        """
+        r"""
         Check the license quota for cameras in Surveillance Station.
 
         Parameters
@@ -3566,14 +3567,14 @@ class SurveillanceStation(base_api.BaseApi):
         camList : Any, optional
             List of camera information dictionaries.
             Example:
-                camList = \\[\\{"ip": "10.13.22.141", "model": "DCS-3110", "vendor": "DLink", "port": 80\\}\\]
+                camList = \[\{"ip": "10.13.22.141", "model": "DCS-3110", "vendor": "DLink", "port": 80\}\]
         camServerId : int, optional
             Camera server ID.
 
         Returns
         -------
         dict[str, object] or str
-            License quota information or error details.
+            License quota information.
         """
         api_name = 'SYNO.SurveillanceStation.License'
         info = self.gen_list[api_name]
@@ -3610,7 +3611,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Video stream data or error details.
+            Video stream data.
         """
         api_name = 'SYNO.SurveillanceStation.Stream'
         info = self.gen_list[api_name]
@@ -3719,7 +3720,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            ``success`` true when the action rule is saved.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3745,7 +3746,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Downloaded action rule history or error details.
+            Downloaded action rule history.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3763,7 +3764,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the send operation or error details.
+            The player answer.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3786,7 +3787,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the rule histories.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3810,7 +3811,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of action rules or error details.
+            List of action rules.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3833,7 +3834,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the disable operation or error details.
+            The disable result for the action rules.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3856,7 +3857,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the enable operation or error details.
+            The enable result for the action rules.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3881,7 +3882,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of action rule histories or error details.
+            List of action rule histories.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3904,7 +3905,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            ``success`` true when the action rules are deleted.
         """
         api_name = 'SYNO.SurveillanceStation.ActionRule'
         info = self.gen_list[api_name]
@@ -3936,7 +3937,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of eMaps or error details.
+            List of eMaps.
         """
         api_name = 'SYNO.SurveillanceStation.Emap'
         info = self.gen_list[api_name]
@@ -3967,7 +3968,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The eMap settings or error details.
+            The eMap settings.
         """
         api_name = 'SYNO.SurveillanceStation.Emap'
         info = self.gen_list[api_name]
@@ -3995,7 +3996,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The eMap image data or error details.
+            The eMap image data.
         """
         api_name = 'SYNO.SurveillanceStation.Emap.Image'
         info = self.gen_list[api_name]
@@ -4017,7 +4018,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The authorized token or error details.
+            The authorized token.
         """
         api_name = 'SYNO.SurveillanceStation.Notification'
         info = self.gen_list[api_name]
@@ -4047,7 +4048,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the custom message event.
         """
         api_name = 'SYNO.SurveillanceStation.Notification'
         info = self.gen_list[api_name]
@@ -4076,13 +4077,14 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The message event data or error details.
+            The message event data.
         """
         api_name = 'SYNO.SurveillanceStation.Notification'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'],
-                     'method': 'SetCustomizedMessage'}
+        version = min(6, int(info['maxVersion']))
+        req_param = {'version': version,
+                     'method': 'GetCustomizedMessage'}
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -4105,7 +4107,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the notification sender name.
         """
         api_name = 'SYNO.SurveillanceStation.Notification'
         info = self.gen_list[api_name]
@@ -4127,7 +4129,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The sender name or error details.
+            The sender name.
         """
         api_name = 'SYNO.SurveillanceStation.Notification'
         info = self.gen_list[api_name]
@@ -4153,7 +4155,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the advanced notification settings.
         """
         api_name = 'SYNO.SurveillanceStation.Notification'
         info = self.gen_list[api_name]
@@ -4175,7 +4177,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The advanced notification settings or error details.
+            The advanced notification settings.
         """
         api_name = 'SYNO.SurveillanceStation.Notification'
         info = self.gen_list[api_name]
@@ -4240,7 +4242,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the test message operation or error details.
+            The send result for the test SMS.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.SMS'
         info = self.gen_list[api_name]
@@ -4262,7 +4264,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The SMS notification settings or error details.
+            The SMS notification settings.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.SMS'
         info = self.gen_list[api_name]
@@ -4326,7 +4328,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the SMS service settings.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.SMS'
         info = self.gen_list[api_name]
@@ -4375,9 +4377,9 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the test SMS operation or error details.
+            The send result for the test SMS.
         """
-        api_name = 'SYNO.SurveillanceStation.Notification.SMS'
+        api_name = 'SYNO.SurveillanceStation.Notification.PushService'
         info = self.gen_list[api_name]
         api_path = info['path']
         req_param = {'version': info['maxVersion'],
@@ -4425,7 +4427,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the test mail operation or error details.
+            The send result for the test mail.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.PushService'
         info = self.gen_list[api_name]
@@ -4474,7 +4476,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of paired mobile devices or error details.
+            List of paired mobile devices.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.PushService'
         info = self.gen_list[api_name]
@@ -4502,7 +4504,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unpair operation or error details.
+            The unpair result for the mobile device.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.PushService'
         info = self.gen_list[api_name]
@@ -4530,7 +4532,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The controller access schedule or error details.
+            The controller access schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4562,7 +4564,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The camera alarm schedule or error details.
+            The camera alarm schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4591,7 +4593,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The system dependent schedule or error details.
+            The system dependent schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4632,7 +4634,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the batch schedule operation or error details.
+            The save result for the batch schedules.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4661,7 +4663,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The door schedule or error details.
+            The door schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4690,7 +4692,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The camera schedule or error details.
+            The camera schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4722,7 +4724,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the system dependent schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4757,7 +4759,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the access control schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4792,7 +4794,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the camera schedule.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Schedule'
         info = self.gen_list[api_name]
@@ -4814,7 +4816,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The notification email settings or error details.
+            The notification email settings.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Email'
         info = self.gen_list[api_name]
@@ -4837,7 +4839,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the advanced tab filter.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.Email'
         info = self.gen_list[api_name]
@@ -4879,7 +4881,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the create operation or error details.
+            The new SMS service provider.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.SMS.ServiceProvider'
         info = self.gen_list[api_name]
@@ -4900,7 +4902,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of SMS providers or error details.
+            List of SMS providers.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.SMS.ServiceProvider'
         info = self.gen_list[api_name]
@@ -4923,7 +4925,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the SMS service provider.
         """
         api_name = 'SYNO.SurveillanceStation.Notification.SMS.ServiceProvider'
         info = self.gen_list[api_name]
@@ -4944,7 +4946,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Add-on update information or error details.
+            Add-on update information.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -4970,7 +4972,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the enable operation or error details.
+            The enable result for the add-on.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -4998,7 +5000,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Update information or error details.
+            Update information.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -5027,7 +5029,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Add-on information or error details.
+            Add-on information.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -5048,7 +5050,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of all add-ons or error details.
+            List of all add-ons.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -5074,7 +5076,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the update operation or error details.
+            The update result for the add-on package.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -5137,7 +5139,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the disable operation or error details.
+            The disable result for the add-on.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -5168,7 +5170,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the add-on auto-update setting.
         """
         api_name = 'SYNO.SurveillanceStation.AddOns'
         info = self.gen_list[api_name]
@@ -5196,7 +5198,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the camera recording server.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5224,7 +5226,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Analytics data or error details.
+            Analytics data.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5255,7 +5257,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the selected events.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5283,12 +5285,12 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the camera events.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'EventCount'}
+        req_param = {'version': info['maxVersion'], 'method': 'Clear'}
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -5395,7 +5397,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Filtered analytic history data or error details.
+            Filtered analytic history data.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5426,7 +5428,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unlock operation or error details.
+            The unlock result for the selected events.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5454,7 +5456,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the trigger operation or error details.
+            The send result for the analytic trigger.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5482,7 +5484,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the flush operation or error details.
+            The flush result for the event header.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5514,7 +5516,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the lock operation or error details.
+            The lock result for the selected events.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5545,7 +5547,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Analytic event count data or error details.
+            Analytic event count data.
         """
         api_name = 'SYNO.SurveillanceStation.Alert'
         info = self.gen_list[api_name]
@@ -5574,37 +5576,37 @@ class SurveillanceStation(base_api.BaseApi):
                                # TODO to check
                                region: str = None) -> dict[str, object] | str:
         """
-         Save analytic settings for a specific camera.
+        Save analytic settings for a specific camera.
 
-         Parameters
-         ----------
-         camId : int, optional
-             Camera ID to apply settings to.
-         type : int, optional
-             Type of analytic.
-         showFrame : bool, optional
-             Whether to display the frame.
-         showLine : bool, optional
-             Whether to display lines.
-         showVirtualFence : bool, optional
-             Whether to display virtual fences.
-         beep : bool, optional
-             Whether to enable beep on event.
-         sens : int, optional
-             Sensitivity setting.
-         dwellTime : int, optional
-             Dwell time setting.
-         direction : int, optional
-             Direction setting.
-         objSize : int, optional
-             Object size setting.
-         region : str, optional
-             Region definition (to check).
+        Parameters
+        ----------
+        camId : int, optional
+            Camera ID to apply settings to.
+        type : int, optional
+            Type of analytic.
+        showFrame : bool, optional
+            Whether to display the frame.
+        showLine : bool, optional
+            Whether to display lines.
+        showVirtualFence : bool, optional
+            Whether to display virtual fences.
+        beep : bool, optional
+            Whether to enable beep on event.
+        sens : int, optional
+            Sensitivity setting.
+        dwellTime : int, optional
+            Dwell time setting.
+        direction : int, optional
+            Direction setting.
+        objSize : int, optional
+            Object size setting.
+        region : str, optional
+            Region definition (to check).
 
-         Returns
-         -------
-         dict[str, object] or str
-             Result of the save operation or error details.
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the analytic settings.
         """
         api_name = 'SYNO.SurveillanceStation.Alert.Setting'
         info = self.gen_list[api_name]
@@ -5632,7 +5634,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Existence status or error details.
+            Existence status.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5675,7 +5677,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the modification or error details.
+            The save result for the snapshot changes.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5718,7 +5720,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Count data or error details.
+            Count data.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5759,7 +5761,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Lock status or error details.
+            Lock status.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5797,7 +5799,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unlock operation or error details.
+            The unlock result for the matching snapshots.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5855,7 +5857,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of snapshot information or error details.
+            List of snapshot information.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5886,7 +5888,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unlock operation or error details.
+            The unlock result for the snapshots.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5920,7 +5922,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the snapshot operation or error details.
+            The take result for the snapshot.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5942,7 +5944,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Snapshot setting information or error details.
+            Snapshot setting information.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -5974,7 +5976,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the matching snapshots.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -6008,7 +6010,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Snapshot image data or error details.
+            Snapshot image data.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -6035,7 +6037,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the lock operation or error details.
+            The lock result for the snapshot images.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -6064,7 +6066,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Download result or error details.
+            Download result.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -6106,7 +6108,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The snapshot settings under ``data['setting']``.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -6149,7 +6151,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The new snapshot details under ``data`` (``snapshotId``,
+            ``createTime``, ``blShareAvail``).
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -6176,7 +6179,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Status information or error details.
+            Status information.
         """
         api_name = 'SYNO.SurveillanceStation.SnapShot'
         info = self.gen_list[api_name]
@@ -6205,7 +6208,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the enable operation or error details.
+            The enable result for the VisualStation devices.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation'
         info = self.gen_list[api_name]
@@ -6248,7 +6251,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the update operation or error details.
+            The save result for the VisualStation network configuration.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation'
         info = self.gen_list[api_name]
@@ -6276,7 +6279,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the lock operation or error details.
+            The lock result for the VisualStation devices.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation'
         info = self.gen_list[api_name]
@@ -6298,7 +6301,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Owner information or error details.
+            Owner information.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation'
         info = self.gen_list[api_name]
@@ -6321,7 +6324,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unlock operation or error details.
+            The unlock result for the VisualStation devices.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation'
         info = self.gen_list[api_name]
@@ -6349,7 +6352,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the disable operation or error details.
+            The disable result for the VisualStation devices.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation'
         info = self.gen_list[api_name]
@@ -6377,7 +6380,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the VisualStation devices.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation'
         info = self.gen_list[api_name]
@@ -6405,7 +6408,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Layout information or error details.
+            Layout information.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation.Layout'
         info = self.gen_list[api_name]
@@ -6457,7 +6460,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the VisualStation layout.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation.Layout'
         info = self.gen_list[api_name]
@@ -6488,7 +6491,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the VisualStation layout.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation.Layout'
         info = self.gen_list[api_name]
@@ -6510,7 +6513,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the clear operation or error details.
+            The clear result for the search results.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation.Search'
         info = self.gen_list[api_name]
@@ -6533,7 +6536,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            IP information or error details.
+            IP information.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation.Search'
         info = self.gen_list[api_name]
@@ -6555,7 +6558,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the stop operation or error details.
+            The stop result for the previous search.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation.Search'
         info = self.gen_list[api_name]
@@ -6578,7 +6581,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of VisualStation devices or error details.
+            List of VisualStation devices.
         """
         api_name = 'SYNO.SurveillanceStation.VisualStation.Layout'
         info = self.gen_list[api_name]
@@ -6599,7 +6602,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Number of controllers or error details.
+            Number of controllers.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6620,7 +6623,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Cardholder count or error details.
+            Cardholder count.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6642,7 +6645,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Logger configuration information or error details.
+            Logger configuration information.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6668,7 +6671,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Photo data or error details.
+            Photo data.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6732,7 +6735,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Log count or error details.
+            Log count.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6772,7 +6775,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Cardholder information or error details.
+            Cardholder information.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6803,7 +6806,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Last access credential information or error details.
+            Last access credential information.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6834,7 +6837,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the operation or error details.
+            The enable or disable result for the controllers.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6888,7 +6891,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the acknowledge operation or error details.
+            The acknowledge result for the alarm logs.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -6916,7 +6919,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the controller logger configuration.
 
         Notes
         -----
@@ -6946,22 +6949,22 @@ class SurveillanceStation(base_api.BaseApi):
 
     def save_controller_settings(self,
                                  arrayJson: str = None) -> dict[str, object] | str:
-        """
+        r"""
         Save controller settings for Surveillance Station.
 
         Parameters
         ----------
         arrayJson : str, optional
             JSON string representing controller settings. Example:
-            \\[\\{"enable": true, "id": 97, "name": "ctrler1", "host": "10.13.12.173", "port": 80,
+            \[\{"enable": true, "id": 97, "name": "ctrler1", "host": "10.13.12.173", "port": 80,
               "model": "A1001", "username": "root", "password": "Q__Q-__-", "time_server":
-              "SurveillanceStation", "time_zone": "Fiji", "door": \\[\\{"id": 231, "name": "FrontDoor",
-              "enable_cam": true, "cam_ds_id": 0, "cam_id": 13\\}\\]\\}\\]
+              "SurveillanceStation", "time_zone": "Fiji", "door": \[\{"id": 231, "name": "FrontDoor",
+              "enable_cam": true, "cam_ds_id": 0, "cam_id": 13\}\]\}\]
 
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the controller settings.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7029,7 +7032,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Downloaded log data or error details.
+            Downloaded log data.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7069,7 +7072,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Door names or error details.
+            Door names.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7109,7 +7112,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the test or error details.
+            The connection and authentication test result.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7152,7 +7155,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Controller list information or error details.
+            Controller list information.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7179,7 +7182,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the cardholder settings.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7206,7 +7209,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Door information or error details.
+            Door information.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7260,7 +7263,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the clear operation or error details.
+            The clear result for the matching logs.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7281,7 +7284,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of user privileges or error details.
+            List of user privileges.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7312,7 +7315,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the operation or error details.
+            The run result for the door lock or unlock command.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7339,7 +7342,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the user door privileges.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7408,7 +7411,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of logs or error details.
+            List of logs.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7434,7 +7437,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the selected controllers.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7461,7 +7464,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Retrieved data or error details.
+            Retrieved data.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7487,7 +7490,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the block operation or error details.
+            The block result for the cardholders.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7509,7 +7512,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Controller count or error details.
+            Controller count.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler'
         info = self.gen_list[api_name]
@@ -7526,7 +7529,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the search operation or error details.
+            The start result for the controller search.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler.Search'
         info = self.gen_list[api_name]
@@ -7551,7 +7554,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Search information or error details.
+            Search information.
         """
         api_name = 'SYNO.SurveillanceStation.AxisAcsCtrler.Search'
         info = self.gen_list[api_name]
@@ -7579,7 +7582,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of digital outputs or error details.
+            List of digital outputs.
         """
         api_name = 'SYNO.SurveillanceStation.DigitalOutput'
         info = self.gen_list[api_name]
@@ -7619,7 +7622,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the digital output parameters.
         """
         api_name = 'SYNO.SurveillanceStation.DigitalOutput'
         info = self.gen_list[api_name]
@@ -7665,7 +7668,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Status information or error details.
+            Status information.
         """
         api_name = 'SYNO.SurveillanceStation.DigitalOutput'
         info = self.gen_list[api_name]
@@ -7703,7 +7706,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the LED control operation or error details.
+            The switch result for the white LED.
 
         See Also
         --------
@@ -7749,7 +7752,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the trigger operation or error details.
+            The trigger result for the external event.
         """
         api_name = 'SYNO.SurveillanceStation.ExternalEvent'
         info = self.gen_list[api_name]
@@ -7786,7 +7789,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of I/O modules or error details.
+            List of I/O modules.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -7832,7 +7835,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of I/O ports or error details.
+            List of I/O ports.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -7854,7 +7857,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of supported vendor models or error details.
+            List of supported vendor models.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -7917,7 +7920,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the save operation or error details.
+            The save result for the I/O module settings.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -7945,7 +7948,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the enable operation or error details.
+            The enable result for the I/O modules.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -7973,7 +7976,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the disable operation or error details.
+            The disable result for the I/O modules.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8001,7 +8004,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the I/O modules.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8044,7 +8047,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the connection test or error details.
+            The connection test result to the I/O module.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8075,7 +8078,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Capability information or error details.
+            Capability information.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8106,7 +8109,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the configuration or error details.
+            The save result for the I/O port settings.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8140,7 +8143,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Polling result or error details.
+            Polling result.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8180,7 +8183,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Polling result or error details.
+            Polling result.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8202,7 +8205,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Number of devices or error details.
+            Number of devices.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8239,7 +8242,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Count by category or error details.
+            Count by category.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule'
         info = self.gen_list[api_name]
@@ -8261,7 +8264,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the search operation or error details.
+            The start result for the I/O module search.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule.Search'
         info = self.gen_list[api_name]
@@ -8283,7 +8286,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Search information or error details.
+            Search information.
         """
         api_name = 'SYNO.SurveillanceStation.IOModule.Search'
         info = self.gen_list[api_name]
@@ -8311,7 +8314,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Camera status information or error details.
+            Camera status information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Status'
         info = self.gen_list[api_name]
@@ -8339,7 +8342,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of camera presets or error details.
+            List of camera presets.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Preset'
         info = self.gen_list[api_name]
@@ -8367,7 +8370,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Preset capability information or error details.
+            Preset capability information.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Preset'
         info = self.gen_list[api_name]
@@ -8404,7 +8407,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the record operation or error details.
+            The save result for the camera position as a preset.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Preset'
         info = self.gen_list[api_name]
@@ -8435,7 +8438,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the presets.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Preset'
         info = self.gen_list[api_name]
@@ -8472,7 +8475,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the move operation or error details.
+            The move result for the camera to the preset.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Preset'
         info = self.gen_list[api_name]
@@ -8503,7 +8506,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the set operation or error details.
+            The save result for the camera position as home.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Preset'
         info = self.gen_list[api_name]
@@ -8530,7 +8533,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of patrols or error details.
+            List of patrols.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Patrol'
         info = self.gen_list[api_name]
@@ -8557,7 +8560,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of patrol names or error details.
+            List of patrol names.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Patrol'
         info = self.gen_list[api_name]
@@ -8628,7 +8631,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the add/modify operation or error details.
+            The saved patrol.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Patrol'
         info = self.gen_list[api_name]
@@ -8659,7 +8662,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the patrol.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Patrol'
         info = self.gen_list[api_name]
@@ -8689,7 +8692,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the run operation or error details.
+            The run result for the patrol.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Patrol'
         info = self.gen_list[api_name]
@@ -8716,7 +8719,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the stop operation or error details.
+            The stop result for the patrol.
         """
         api_name = 'SYNO.SurveillanceStation.PTZ.Patrol'
         info = self.gen_list[api_name]
@@ -8737,7 +8740,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the search operation or error details.
+            The search process id under ``data['pid']``.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Search'
         info = self.gen_list[api_name]
@@ -8762,7 +8765,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Search information or error details.
+            Search information.
         """
         api_name = 'SYNO.SurveillanceStation.Camera.Search'
         info = self.gen_list[api_name]
@@ -8789,7 +8792,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the toggle operation or error details.
+            The toggle result for Home Mode.
         """
         api_name = 'SYNO.SurveillanceStation.HomeMode'
         info = self.gen_list[api_name]
@@ -8816,7 +8819,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Home Mode settings or error details.
+            Home Mode settings.
         """
         api_name = 'SYNO.SurveillanceStation.HomeMode'
         info = self.gen_list[api_name]
@@ -8862,7 +8865,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of transactions or error details.
+            List of transactions.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Device'
         info = self.gen_list[api_name]
@@ -8917,7 +8920,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of transactions or error details.
+            List of transactions.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -8943,35 +8946,35 @@ class SurveillanceStation(base_api.BaseApi):
                              start: int = None,
                              limit: int = None) -> dict[str, object] | str:
         """
-         Lock specified history records.
+        Lock specified history records.
 
-         Parameters
-         ----------
-         filterIds : str, optional
-             Comma-separated list of record IDs to lock.
-         dsId : int, optional
-             Device station ID.
-         filterStatus : int, optional
-             Filter by status code.
-         filterLock : bool, optional
-             Filter by lock status.
-         filterTimeFrom : Any, optional
-             Start time for filtering.
-         filterTimeTo : Any, optional
-             End time for filtering.
-         filterTimeRangeIntersect : bool, optional
-             Whether to intersect time ranges.
-         filterKeyword : str, optional
-             Keyword for filtering.
-         start : int, optional
-             Start index for pagination.
-         limit : int, optional
-             Maximum number of results to return.
+        Parameters
+        ----------
+        filterIds : str, optional
+            Comma-separated list of record IDs to lock.
+        dsId : int, optional
+            Device station ID.
+        filterStatus : int, optional
+            Filter by status code.
+        filterLock : bool, optional
+            Filter by lock status.
+        filterTimeFrom : Any, optional
+            Start time for filtering.
+        filterTimeTo : Any, optional
+            End time for filtering.
+        filterTimeRangeIntersect : bool, optional
+            Whether to intersect time ranges.
+        filterKeyword : str, optional
+            Keyword for filtering.
+        start : int, optional
+            Start index for pagination.
+        limit : int, optional
+            Maximum number of results to return.
 
-         Returns
-         -------
-         dict[str, object] or str
-             Result of the lock operation or error details.
+        Returns
+        -------
+        dict[str, object] or str
+            The lock result for the history records.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -9025,7 +9028,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the unlock operation or error details.
+            The unlock result for the history records.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -9079,7 +9082,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the delete operation or error details.
+            The delete result for the history records.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -9113,7 +9116,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the start operation or error details.
+            The start result for the session.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -9144,7 +9147,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the complete operation or error details.
+            The complete result for the session.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -9175,7 +9178,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the cancel operation or error details.
+            The cancel result for the session.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -9209,7 +9212,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Result of the append operation or error details.
+            The add result for the data to the session.
         """
         api_name = 'SYNO.SurveillanceStation.Transactions.Transaction'
         info = self.gen_list[api_name]
@@ -9303,7 +9306,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The saved Active Vault task.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9352,7 +9355,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The source server information after the login.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9382,7 +9385,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The delete result for the archive vault task.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9403,7 +9406,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The archive vault tasks under ``data['task']`` with their
+            ``total``.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9431,7 +9435,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The enable result for the archive vault task.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9458,7 +9462,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The disable result for the archive vault task.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9489,7 +9493,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The disable result for the selected archive vault tasks.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9517,7 +9521,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The batch edit progress.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9546,7 +9550,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            Detailed batch edit progress.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9574,7 +9578,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The clear result for the batch edit progress data.
         """
         api_name = 'SYNO.SurveillanceStation.Archiving.Pull'
         info = self.gen_list[api_name]
@@ -9596,7 +9600,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The YouTube Live settings under ``data`` (``cam_id``, ``connect``,
+            ``live_on``, ``rtmp_path``, ``stream_profile``).
         """
         api_name = 'SYNO.SurveillanceStation.YoutubeLive'
         info = self.gen_list[api_name]
@@ -9630,7 +9635,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            ``success`` true when the YouTube Live broadcast information is
+            saved.
         """
         api_name = 'SYNO.SurveillanceStation.YoutubeLive'
         info = self.gen_list[api_name]
@@ -9651,7 +9657,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            ``success`` true when the YouTube Live broadcast is closed.
         """
         api_name = 'SYNO.SurveillanceStation.YoutubeLive'
         info = self.gen_list[api_name]
@@ -9668,7 +9674,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The Deep Video Analytics tasks under ``data['task']`` with their
+            ``total``.
         """
         api_name = 'SYNO.SurveillanceStation.IVA'
         info = self.gen_list[api_name]
@@ -9784,7 +9791,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The saved Deep Video Analytics task.
         """
         api_name = 'SYNO.SurveillanceStation.IVA'
         info = self.gen_list[api_name]
@@ -9811,7 +9818,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The delete result for the Deep Video Analytics task.
         """
         api_name = 'SYNO.SurveillanceStation.IVA'
         info = self.gen_list[api_name]
@@ -9838,7 +9845,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The enable result for the Deep Video Analytics tasks.
         """
         api_name = 'SYNO.SurveillanceStation.IVA'
         info = self.gen_list[api_name]
@@ -9866,7 +9873,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The disable result for the Deep Video Analytics tasks.
         """
         api_name = 'SYNO.SurveillanceStation.IVA'
         info = self.gen_list[api_name]
@@ -9894,7 +9901,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The reset result for the people counting counter.
         """
         api_name = 'SYNO.SurveillanceStation.IVA'
         info = self.gen_list[api_name]
@@ -9932,7 +9939,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The people counts under ``data['report']``, each with ``id``,
+            ``time``, ``count0`` and ``count1``.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.Report'
         info = self.gen_list[api_name]
@@ -9975,7 +9983,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The daily people counts under ``data['report']``, each with ``id``,
+            ``time``, ``count0`` and ``count1``.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.Report'
         info = self.gen_list[api_name]
@@ -10006,7 +10015,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The people counting events under ``data['events']`` with their
+            ``total``.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.Recording'
         info = self.gen_list[api_name]
@@ -10037,7 +10047,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The delete result for the detection recording files.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.Recording'
         info = self.gen_list[api_name]
@@ -10071,7 +10081,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The analytic result for the task and frame.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.Recording'
         info = self.gen_list[api_name]
@@ -10103,7 +10113,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The lock result for the detection recording files.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.Recording'
         info = self.gen_list[api_name]
@@ -10134,7 +10144,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The unlock result for the detection recording files.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.Recording'
         info = self.gen_list[api_name]
@@ -10156,7 +10166,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The people counting groups under ``data['groups']`` with their
+            ``total``.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10214,7 +10225,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The new people counting task.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10272,7 +10283,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The save result for the people counting task settings.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10300,7 +10311,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The delete result for the people counting task group.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10328,7 +10339,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The enable result for the people counting tasks in the groups.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10356,7 +10367,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The disable result for the people counting tasks in the groups.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10384,7 +10395,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The people count for the task group.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10412,7 +10423,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The reset result for the people count for the IVA task group.
         """
         api_name = 'SYNO.SurveillanceStation.IVA.TaskGroup'
         info = self.gen_list[api_name]
@@ -10447,7 +10458,8 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The face detection tasks under ``data['task']`` with their
+            ``total``.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10568,12 +10580,12 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The saved face detection task.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'ListTask'}
+        req_param = {'version': info['maxVersion'], 'method': 'SaveTask'}
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:
@@ -10599,7 +10611,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The delete result for the face detection tasks.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10627,7 +10639,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The start result for face task detection and recording.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10655,7 +10667,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The stop result for face task detection and recording.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10683,7 +10695,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The face detection tasks with watch privilege.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10718,7 +10730,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The new face group.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10747,7 +10759,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The delete result for the face groups.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10784,7 +10796,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The edit result for the face group.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10815,7 +10827,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The face groups.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10843,7 +10855,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The number of face groups.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10874,7 +10886,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The faces found in the image.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10930,7 +10942,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The new registered face.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -10959,7 +10971,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The delete result for the registered faces.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -11018,7 +11030,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The edit result for the registered face.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -11053,7 +11065,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The registered faces.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -11082,7 +11094,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The number of registered faces.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -11114,7 +11126,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response from the request.
+            The registered faces matching the search.
         """
         api_name = 'SYNO.SurveillanceStation.Face'
         info = self.gen_list[api_name]
@@ -11155,7 +11167,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response containing the list of face recognition results.
+            The face recognition results.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11186,7 +11198,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response indicating the result of the delete operation.
+            The delete result for the face recognition results.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11217,7 +11229,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response indicating the result of the lock operation.
+            The lock result for the face recognition results.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11248,7 +11260,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response indicating the result of the unlock operation.
+            The unlock result for the face recognition results.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11276,7 +11288,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response containing the recording file information.
+            The recording file information for the captured face.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11316,7 +11328,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response containing analytic results.
+            The face recognition analytic results.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11348,7 +11360,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response indicating the result of the correction.
+            The correct result for the face recognition result.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11376,7 +11388,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response indicating the result of the operation.
+            The mark result for the face recognition results as strangers.
         """
         api_name = 'SYNO.SurveillanceStation.Face.Result'
         info = self.gen_list[api_name]
@@ -11460,7 +11472,7 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response indicating the result of the delete operation.
+            ``success`` true when the bookmarks are deleted.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Bookmark'
         info = self.gen_list[api_name]
@@ -11500,12 +11512,14 @@ class SurveillanceStation(base_api.BaseApi):
         Returns
         -------
         dict of str to object or str
-            API response containing bookmark details.
+            The bookmark entries under ``data['data']`` with their total count
+            in ``total``.
         """
         api_name = 'SYNO.SurveillanceStation.Recording.Bookmark'
         info = self.gen_list[api_name]
         api_path = info['path']
-        req_param = {'version': info['maxVersion'], 'method': 'DeleteBookmark'}
+        version = min(2, int(info['maxVersion']))
+        req_param = {'version': version, 'method': 'ListBookmark'}
 
         for key, val in locals().items():
             if key not in ['self', 'api_name', 'info', 'api_path', 'req_param']:

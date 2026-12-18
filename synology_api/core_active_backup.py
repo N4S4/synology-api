@@ -1489,7 +1489,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The raw namespace answer from DSM.
         """
         info = self.gen_list[api_name]
         last_error: Exception | None = None
@@ -1521,7 +1521,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The children of the inventory node.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_child',
@@ -1541,7 +1541,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The inventory nodes.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_node',
@@ -1561,7 +1561,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Details of the given inventory nodes.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_node_infos',
@@ -1581,7 +1581,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The node path in the inventory tree.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_node_path',
@@ -1601,7 +1601,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The guest machines under the node.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_guest_node',
@@ -1621,7 +1621,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Information about the protected server.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_server_info',
@@ -1641,7 +1641,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The cached data of the protected server.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_server_cache',
@@ -1661,7 +1661,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The refresh result for the server cache.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'update_cache',
@@ -1681,7 +1681,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The network interfaces seen on the host.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_host_interface',
@@ -1701,7 +1701,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The host identity check result.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'check_identity',
@@ -1721,7 +1721,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The iSCSI connection check result.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'check_iscsi',
@@ -1741,7 +1741,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The shared volumes of the cluster.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'list_cluster_shared_volume',
@@ -1761,7 +1761,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new host details.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'create',
@@ -1781,7 +1781,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the host.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'update',
@@ -1821,7 +1821,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The connection test result to the host.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'test_connection',
@@ -1841,7 +1841,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The check job details.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'create_check_job',
@@ -1861,7 +1861,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The cancel result for the check job.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'cancel_check_job',
@@ -1881,7 +1881,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The check job status.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'get_check_status',
@@ -1901,7 +1901,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The merge result for the automatic backup rule.
         """
         api_name = 'SYNO.ActiveBackup.Inventory'
         return self._ns_call(api_name, 'merge_auto_backup_rule',
@@ -1921,7 +1921,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The latest version available for the restorable items.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'list_latest_version',
@@ -1941,7 +1941,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The settings a VM restore can use.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'list_spec',
@@ -1961,7 +1961,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The default name proposed for the restored VM.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'default_restore_name',
@@ -1981,7 +1981,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The VM restore settings check result.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'check_spec',
@@ -2023,7 +2023,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the VM restore.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'restore',
@@ -2043,7 +2043,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The migrate result for the restored VM.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'migrate',
@@ -2063,7 +2063,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The created VM disk image.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'create_image',
@@ -2083,7 +2083,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remove result for the VM disk image.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'remove_image',
@@ -2103,7 +2103,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The disk image status.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'status_image',
@@ -2123,7 +2123,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The VMM metadata of the backup.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'get_vmm_meta',
@@ -2183,7 +2183,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``data`` is true when the TCMU driver is available.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'check_support_tcmu',
@@ -2203,7 +2203,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The clone result for the encrypted VM image.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'clone_enc_cmp_image',
@@ -2223,7 +2223,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The restore backup verification result.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'abe_verify',
@@ -2304,7 +2304,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the mounted VM path is writable.
         """
         api_name = 'SYNO.ActiveBackup.RestoreVM'
         return self._ns_call(api_name, 'state_writable_fuse_path',
@@ -2324,7 +2324,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The versions available for the agentless entry.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'list_entry',
@@ -2344,7 +2344,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The versions available in the cloud tier.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_list_entry',
@@ -2364,7 +2364,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the AEM version download.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'download',
@@ -2384,7 +2384,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the cloud portal download.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_portal_download',
@@ -2404,7 +2404,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The operating system information for the cloud version.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_get_os_info',
@@ -2424,7 +2424,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The database verification result for the cloud copy.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'cloud_db_verification',
@@ -2444,7 +2444,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The metadata of the downloadable version.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'download_meta',
@@ -2464,7 +2464,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The pre-hook result.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'pre_hook',
@@ -2484,7 +2484,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The post-hook result.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'post_hook',
@@ -2504,7 +2504,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The lock result for the AEM version.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'lock',
@@ -2524,7 +2524,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The rollback result for the AEM version copies.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'rollback_copy_versions',
@@ -2544,7 +2544,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Details of the AEM version.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_detail',
@@ -2564,7 +2564,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new AEM version.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'create',
@@ -2584,7 +2584,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the external storage is usable.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'validate_external_storage',
@@ -2604,7 +2604,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The database backup information of the version.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_db_backup_info',
@@ -2624,7 +2624,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The volume information of the version.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_volume_info',
@@ -2644,7 +2644,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The application database step result.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'get_apdb_result',
@@ -2664,7 +2664,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The restore result for the AEM version entry.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Version'
         return self._ns_call(api_name, 'restore_entry',
@@ -2689,7 +2689,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The connection test result for the physical server.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'test_connection',
@@ -2729,7 +2729,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The folders of the agentless device.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'list_device_folder',
@@ -2749,7 +2749,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remote folder contents over SMB.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'smb_list_remote_folder',
@@ -2769,7 +2769,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The rsync module connection test result.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'test_rsync_module_connection',
@@ -2789,7 +2789,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The SSH key test result.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'test_ssh_key',
@@ -2809,7 +2809,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The SSH key upload result.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'upload_ssh_key',
@@ -2829,7 +2829,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remove result for the temporary SSH key file.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'remove_ssh_key_tmp_file',
@@ -2849,7 +2849,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new agentless device.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'create_device',
@@ -2869,7 +2869,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the agentless device.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'set_device',
@@ -2889,7 +2889,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The agentless task settings.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'get_task_setting',
@@ -2909,7 +2909,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The data path on the storage.
         """
         api_name = 'SYNO.ActiveBackup.Agentless'
         return self._ns_call(api_name, 'get_datapath_on_storage',
@@ -2934,7 +2934,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The AEM site key check result.
         """
         api_name = 'SYNO.ActiveBackup.AEM'
         return self._ns_call(api_name, 'check_key',
@@ -2954,7 +2954,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The AEM leader address check result.
         """
         api_name = 'SYNO.ActiveBackup.AEM'
         return self._ns_call(api_name, 'check_leader_address',
@@ -2974,7 +2974,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The join result for the NAS on the AEM site.
         """
         api_name = 'SYNO.ActiveBackup.AEM'
         return self._ns_call(api_name, 'join',
@@ -2994,7 +2994,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the NAS has joined an AEM site.
         """
         api_name = 'SYNO.ActiveBackup.AEM'
         return self._ns_call(api_name, 'get_join_state',
@@ -3075,7 +3075,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the AEM site connection settings.
         """
         api_name = 'SYNO.ActiveBackup.AEM'
         return self._ns_call(api_name, 'edit_connection',
@@ -3095,7 +3095,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The rebuild result for the device workload.
         """
         api_name = 'SYNO.ActiveBackup.AEM'
         return self._ns_call(api_name, 'rebuild_workload',
@@ -3115,7 +3115,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The rebuild result for the backup version.
         """
         api_name = 'SYNO.ActiveBackup.AEM'
         return self._ns_call(api_name, 'rebuild_version',
@@ -3177,7 +3177,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The AEM backup result.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Activity'
         return self._ns_call(api_name, 'backup_result',
@@ -3197,7 +3197,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The AEM restore result.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Activity'
         return self._ns_call(api_name, 'restore_result',
@@ -3217,7 +3217,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The write result for the VMM log entry.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Activity'
         return self._ns_call(api_name, 'write_vmm_log',
@@ -3237,7 +3237,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the AEM agent installer.
         """
         api_name = 'SYNO.ActiveBackup.AEM.AgentInstaller'
         return self._ns_call(api_name, 'update',
@@ -3257,7 +3257,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The NFS export state check result.
         """
         api_name = 'SYNO.ActiveBackup.AEM.NFS'
         return self._ns_call(api_name, 'check_state',
@@ -3277,7 +3277,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The apply result for the NFS export settings.
         """
         api_name = 'SYNO.ActiveBackup.AEM.NFS'
         return self._ns_call(api_name, 'apply_state',
@@ -3297,7 +3297,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the AEM script.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Script'
         return self._ns_call(api_name, 'update',
@@ -3317,7 +3317,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the AEM script.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Script'
         return self._ns_call(api_name, 'delete',
@@ -3337,7 +3337,8 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The ``pre_script_name`` and ``post_script_name`` for the cluster
+            join.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Script'
         return self._ns_call(api_name, 'prepare_file_for_join',
@@ -3357,7 +3358,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The AEM tasks with their devices.
         """
         api_name = 'SYNO.ActiveBackup.AEM.Task'
         return self._ns_call(api_name, 'list_with_device',
@@ -3397,7 +3398,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new AEM task template.
         """
         api_name = 'SYNO.ActiveBackup.AEM.TaskTemplate'
         return self._ns_call(api_name, 'create',
@@ -3457,7 +3458,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the AEM task template order.
         """
         api_name = 'SYNO.ActiveBackup.AEM.TaskTemplate'
         return self._ns_call(api_name, 'set_order',
@@ -3506,7 +3507,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The activate or deactivate result for the package.
         """
         api_name = 'SYNO.ActiveBackup.Activation'
         return self._ns_call(api_name, 'set',
@@ -3526,7 +3527,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The download link for the Agent for end devices.
         """
         api_name = 'SYNO.ActiveBackup.Agent'
         return self._ns_call(api_name, 'get_client_dl_link',
@@ -3546,7 +3547,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The download link for the Agent Creator.
         """
         api_name = 'SYNO.ActiveBackup.Agent'
         return self._ns_call(api_name, 'get_creator_dl_link',
@@ -3566,7 +3567,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The device nodes the agent manages.
         """
         api_name = 'SYNO.ActiveBackup.Agent.Device'
         return self._ns_call(api_name, 'list_nodes',
@@ -3606,7 +3607,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The upgrade result for the agent on the device.
         """
         api_name = 'SYNO.ActiveBackup.Agent.Device'
         return self._ns_call(api_name, 'upgrade',
@@ -3626,7 +3627,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The duplicate result for the agent device workload.
         """
         api_name = 'SYNO.ActiveBackup.Agent.Device'
         return self._ns_call(api_name, 'duplicate_workload',
@@ -3646,7 +3647,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the agent update policy.
         """
         api_name = 'SYNO.ActiveBackup.Agent.Device'
         return self._ns_call(api_name, 'set_update_policy',
@@ -3666,7 +3667,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delegation details.
         """
         api_name = 'SYNO.ActiveBackup.Delegation'
         return self._ns_call(api_name, 'create_or_update',
@@ -3707,7 +3708,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The revoke result for the delegation.
         """
         api_name = 'SYNO.ActiveBackup.Delegation'
         return self._ns_call(api_name, 'delete',
@@ -3749,7 +3750,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remove result for the device.
         """
         api_name = 'SYNO.ActiveBackup.Device'
         return self._ns_call(api_name, 'remove',
@@ -3769,7 +3770,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The versions of the device that can be restored.
         """
         api_name = 'SYNO.ActiveBackup.Device'
         return self._ns_call(api_name, 'list_restorable_version',
@@ -3789,7 +3790,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The tasks of the device.
         """
         api_name = 'SYNO.ActiveBackup.Device'
         return self._ns_call(api_name, 'list_tasks',
@@ -3809,7 +3810,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the device credentials.
         """
         api_name = 'SYNO.ActiveBackup.Device'
         return self._ns_call(api_name, 'set_credential',
@@ -3829,7 +3830,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The flush result for the general information to disk.
         """
         api_name = 'SYNO.ActiveBackup.General'
         return self._ns_call(api_name, 'fsync',
@@ -4036,7 +4037,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The upload result for the log certificate.
         """
         api_name = 'SYNO.ActiveBackup.Log'
         return self._ns_call(api_name, 'upload_cert',
@@ -4076,7 +4077,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The log archive download details.
         """
         api_name = 'SYNO.ActiveBackup.Log'
         return self._ns_call(api_name, 'download',
@@ -4096,7 +4097,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The log download progress.
         """
         api_name = 'SYNO.ActiveBackup.Log'
         return self._ns_call(api_name, 'check_progress',
@@ -4116,7 +4117,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The cancel result for the log download.
         """
         api_name = 'SYNO.ActiveBackup.Log'
         return self._ns_call(api_name, 'cancel_download',
@@ -4178,7 +4179,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The transferred size for each device.
         """
         api_name = 'SYNO.ActiveBackup.Overview'
         return self._ns_call(api_name, 'list_device_transfer_size',
@@ -4198,7 +4199,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The transferred size for each backup type.
         """
         api_name = 'SYNO.ActiveBackup.Overview'
         return self._ns_call(api_name, 'list_type_transfer_size',
@@ -4218,7 +4219,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The count of task results by status.
         """
         api_name = 'SYNO.ActiveBackup.Overview'
         return self._ns_call(api_name, 'list_result_status_summary',
@@ -4238,7 +4239,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The backup plan.
         """
         api_name = 'SYNO.ActiveBackup.Plan'
         return self._ns_call(api_name, 'get',
@@ -4278,7 +4279,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new backup plan.
         """
         api_name = 'SYNO.ActiveBackup.Plan'
         return self._ns_call(api_name, 'create',
@@ -4298,7 +4299,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the backup plan.
         """
         api_name = 'SYNO.ActiveBackup.Plan'
         return self._ns_call(api_name, 'update',
@@ -4318,7 +4319,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the backup plan.
         """
         api_name = 'SYNO.ActiveBackup.Plan'
         return self._ns_call(api_name, 'delete',
@@ -4338,7 +4339,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new report.
         """
         api_name = 'SYNO.ActiveBackup.Report'
         return self._ns_call(api_name, 'create',
@@ -4379,7 +4380,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the report.
         """
         api_name = 'SYNO.ActiveBackup.Report'
         return self._ns_call(api_name, 'delete',
@@ -4441,7 +4442,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The generated report.
         """
         api_name = 'SYNO.ActiveBackup.ReportGet'
         return self._ns_call(api_name, 'get',
@@ -4482,7 +4483,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The restore status.
         """
         api_name = 'SYNO.ActiveBackup.Restore'
         return self._ns_call(api_name, 'status',
@@ -4522,7 +4523,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The clear result for the finished restores.
         """
         api_name = 'SYNO.ActiveBackup.Restore'
         return self._ns_call(api_name, 'clear',
@@ -4542,7 +4543,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The pause result for the restore.
         """
         api_name = 'SYNO.ActiveBackup.Restore'
         return self._ns_call(api_name, 'pause',
@@ -4562,7 +4563,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The resume result for the restore.
         """
         api_name = 'SYNO.ActiveBackup.Restore'
         return self._ns_call(api_name, 'resume',
@@ -4603,7 +4604,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the package setting.
         """
         api_name = 'SYNO.ActiveBackup.Setting'
         return self._ns_call(api_name, 'set',
@@ -4706,7 +4707,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The files of the shared folders.
         """
         api_name = 'SYNO.ActiveBackup.Share'
         return self._ns_call(api_name, 'list_file',
@@ -4789,7 +4790,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new folder in the shared folder.
         """
         api_name = 'SYNO.ActiveBackup.Share'
         return self._ns_call(api_name, 'create_fs_dir',
@@ -4809,7 +4810,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The relink result for the backup shared folder.
         """
         api_name = 'SYNO.ActiveBackup.Share'
         return self._ns_call(api_name, 'relink',
@@ -4829,7 +4830,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remove result for the shared folder.
         """
         api_name = 'SYNO.ActiveBackup.Share'
         return self._ns_call(api_name, 'remove',
@@ -4849,7 +4850,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The backup storage check result.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'verify',
@@ -4869,7 +4870,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The unmount result for the backup storage.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'unmount',
@@ -4889,7 +4890,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the backup storage is mounted.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'check_mount',
@@ -4909,7 +4910,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The private key upload result.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'upload_private_key',
@@ -4929,7 +4930,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The private key download result.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'download_private_key',
@@ -4949,7 +4950,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The automount settings.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'automount_get',
@@ -4969,7 +4970,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The mount locations with ``location`` and ``status``.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'automount_list_location',
@@ -4989,7 +4990,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The DSM shared folders offered as storage.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'list_dsm_share',
@@ -5009,7 +5010,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The mount result for the backup storage.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'mount_dsm_enc_share',
@@ -5029,7 +5030,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the DSM share is mounted.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'check_dsm_share_mount',
@@ -5049,7 +5050,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The unmount result for the backup storage.
         """
         api_name = 'SYNO.ActiveBackup.Storage'
         return self._ns_call(api_name, 'umount_dsm_enc_share',
@@ -5133,7 +5134,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The VM task checks.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'list_vm_check',
@@ -5173,7 +5174,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new VM backup task.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'create_vm',
@@ -5193,7 +5194,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new agent backup task.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'create_agent',
@@ -5213,7 +5214,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new agentless backup task.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'create_agentless',
@@ -5233,7 +5234,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the backup task.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'set',
@@ -5253,7 +5254,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the backup task.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'backup',
@@ -5273,7 +5274,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remove result for the backup task.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'remove',
@@ -5293,7 +5294,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The cancel result for the backup task.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'cancel',
@@ -5333,7 +5334,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The default task name.
         """
         api_name = 'SYNO.ActiveBackup.Task'
         return self._ns_call(api_name, 'get_default_task_name',
@@ -5374,7 +5375,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new task template.
         """
         api_name = 'SYNO.ActiveBackup.TaskTemplate'
         return self._ns_call(api_name, 'create',
@@ -5434,7 +5435,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remove result for the task template.
         """
         api_name = 'SYNO.ActiveBackup.TaskTemplate'
         return self._ns_call(api_name, 'remove',
@@ -5454,7 +5455,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The translated target ids.
         """
         api_name = 'SYNO.ActiveBackup.TaskTemplate'
         return self._ns_call(api_name, 'translate_target_id',
@@ -5516,7 +5517,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The backup versions.
         """
         api_name = 'SYNO.ActiveBackup.Version'
         return self._ns_call(api_name, 'list',
@@ -5536,7 +5537,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The versions of the node.
         """
         api_name = 'SYNO.ActiveBackup.Version'
         return self._ns_call(api_name, 'list_node',
@@ -5556,7 +5557,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the version restore.
         """
         api_name = 'SYNO.ActiveBackup.Version'
         return self._ns_call(api_name, 'restore',
@@ -5576,7 +5577,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The lock result for the backup version.
         """
         api_name = 'SYNO.ActiveBackup.Version'
         return self._ns_call(api_name, 'lock',
@@ -5596,7 +5597,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The version download details.
         """
         api_name = 'SYNO.ActiveBackup.Version'
         return self._ns_call(api_name, 'download',
@@ -5616,7 +5617,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the version.
         """
         api_name = 'SYNO.ActiveBackup.Version'
         return self._ns_call(api_name, 'delete',
@@ -5636,7 +5637,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new workload.
         """
         api_name = 'SYNO.ActiveBackup.Workload'
         return self._ns_call(api_name, 'create',
@@ -5756,7 +5757,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The cancel result for the workload and deleted.
         """
         api_name = 'SYNO.ActiveBackup.Workload'
         return self._ns_call(api_name, 'cancel_then_delete',
@@ -5816,7 +5817,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The plan the workload belongs to.
         """
         api_name = 'SYNO.ActiveBackup.Workload'
         return self._ns_call(api_name, 'get_plan',
@@ -5898,7 +5899,7 @@ class ActiveBackupBusiness(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The wrapper files.
         """
         api_name = 'SYNO.ActiveBackup.Wrapper.File'
         return self._ns_call(api_name, 'list',

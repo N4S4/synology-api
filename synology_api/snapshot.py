@@ -105,7 +105,8 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            API response if successful, error message if not.
+            The snapshots of the share under ``data['snapshots']`` with
+            ``total``.
 
         Examples
         --------
@@ -497,7 +498,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            API response if successful, error message if not.
+            The replication plans under ``data['plans']``.
 
         Examples
         --------
@@ -838,7 +839,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            API response if successful, error message if not.
+            The name of the new snapshot.
 
         Examples
         --------
@@ -892,7 +893,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            API response if successful, error message if not.
+            The delete result for the snapshots.
 
         Notes
         -----
@@ -951,7 +952,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            API response if successful, error message if not.
+            The save result for the snapshot attributes.
 
         Examples
         --------
@@ -1014,7 +1015,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            API response if successful.
+            The start result for the replication sync.
 
         Examples
         --------
@@ -1073,7 +1074,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            API response if successful.
+            The name of the new LUN snapshot.
 
         Notes
         -----
@@ -1119,18 +1120,10 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            If deletion fails, an error code is returned alongside the snapshot uuid:
-            ```json
-            {
-                "data": [
-                    {
-                        "5c9bf4a7-05ea-4cb8-b9e0-e0b0ca1186b0": 18990540
-                    }
-                ],
-                "success": true
-            }
-            ```
-            API response if successful.
+            If deletion fails, an error code is returned alongside the snapshot
+            uuid: ```json { "data": [ { "5c9bf4a7-05ea-4cb8-b9e0-e0b0ca1186b0":
+            18990540 } ], "success": true } ``` The delete result for the LUN
+            snapshots.
 
         Notes
         -----
@@ -1164,7 +1157,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Snap.Usage.Share``.
+            The cancel result for the offline volume operation.
         """
         api_name = "SYNO.Snap.Usage.Share"
         info = self.gen_list[api_name]
@@ -1182,7 +1175,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Snap.Usage.Share``.
+            The clear result for the remote credential verifier.
         """
         api_name = "SYNO.Snap.Usage.Share"
         info = self.gen_list[api_name]
@@ -1200,7 +1193,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Snap.Usage.Share``.
+            The Btrfs deduplication configuration.
         """
         api_name = "SYNO.Snap.Usage.Share"
         info = self.gen_list[api_name]
@@ -1218,7 +1211,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Snap.Usage.Share``.
+            The snapshot space usage report for the share.
         """
         api_name = "SYNO.Snap.Usage.Share"
         info = self.gen_list[api_name]
@@ -1236,7 +1229,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Snap.Usage.Share``.
+            The save result for the Btrfs deduplication configuration.
         """
         api_name = "SYNO.Snap.Usage.Share"
         info = self.gen_list[api_name]
@@ -1254,7 +1247,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Snap.Usage.Share``.
+            The start result for snapshot usage tracking.
         """
         api_name = "SYNO.Snap.Usage.Share"
         info = self.gen_list[api_name]
@@ -1272,7 +1265,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Snap.Usage.Share``.
+            The tracked shares under ``data['share_list']``.
         """
         api_name = "SYNO.Snap.Usage.Share"
         info = self.gen_list[api_name]
@@ -1296,7 +1289,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            DR plan info or error message.
+            DR plan info.
         """
         return self.replication_plan_info()
 
@@ -1309,7 +1302,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            DR plan details or error message.
+            DR plan details.
         """
         return self.replication_plan_get()
 
@@ -1322,7 +1315,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            DR topology or error message.
+            DR topology.
         """
         return self.replication_topology_get()
 
@@ -1335,7 +1328,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            DR topology list or error message.
+            DR topology list.
         """
         return self.replication_topology_list()
 
@@ -1346,7 +1339,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Disaster recovery plan information or error message.
+            Disaster recovery plan information.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'info')
@@ -1358,7 +1351,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Disaster recovery plan details or error message.
+            Disaster recovery plan details.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'get')
@@ -1370,7 +1363,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Disaster recovery topology or error message.
+            Disaster recovery topology.
         """
         api_name = 'SYNO.DR.Topology'
         info = self.gen_list[api_name]
@@ -1386,7 +1379,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Disaster recovery topology list or error message.
+            Disaster recovery topology list.
         """
         api_name = 'SYNO.DR.Topology'
         info = self.gen_list[api_name]
@@ -1394,6 +1387,19 @@ class Snapshot(base_api.BaseApi):
         req_param = {'version': info['maxVersion'], 'method': 'list'}
 
         return self.request_data(api_name, api_path, req_param)
+
+    # ------------------------------------------------------------------
+    # Replication plans: SYNO.DR.Plan, SYNO.DR.Plan.DRSite,
+    # SYNO.DR.Plan.MainSite and SYNO.DR.Plan.Site.
+    # list, sync, info and get of SYNO.DR.Plan already exist above as
+    # list_replication_plans, sync_replication, dr_plan_info and dr_plan_get
+    # and are not repeated here.
+    # ------------------------------------------------------------------
+
+    REPLICATION_PLAN = 'SYNO.DR.Plan'
+    REPLICATION_SITE = 'SYNO.DR.Plan.DRSite'
+    REPLICATION_MAIN_SITE = 'SYNO.DR.Plan.MainSite'
+    REPLICATION_PLAN_SITE = 'SYNO.DR.Plan.Site'
 
     def _replication_call(self,
                           api_name: str,
@@ -1418,7 +1424,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The raw replication namespace answer from DSM.
         """
         info = self.gen_list[api_name]
         last_error: Exception | None = None
@@ -1450,7 +1456,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new replication plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'create',
@@ -1470,7 +1476,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the replication plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'delete',
@@ -1490,7 +1496,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The exported replication plan configuration.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'export',
@@ -1510,7 +1516,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The imported replication plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'import_plan',
@@ -1530,7 +1536,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The edit result for the replication plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'edit',
@@ -1550,7 +1556,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the replication plan state is refreshed.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'refresh',
@@ -1570,7 +1576,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The stop result for the replication plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'stop',
@@ -1590,7 +1596,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The pause result for the replication plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'pause',
@@ -1610,7 +1616,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The swap result for the plan with the remote site.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'switchover',
@@ -1630,7 +1636,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the test failover.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'testfailover',
@@ -1650,7 +1656,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The cleanup result for the test failover.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'cleanup_testfailover',
@@ -1670,7 +1676,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the failover.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'failover',
@@ -1690,7 +1696,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The commit result for the failover.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'commit_failover',
@@ -1710,7 +1716,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The undo result for the failover.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'undo_failover',
@@ -1730,7 +1736,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The reprotect result for the plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'reprotect',
@@ -1750,7 +1756,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The failback result for the service at the original site.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'failback',
@@ -1770,7 +1776,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The answer forwarded to the remote site.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'relay',
@@ -1790,7 +1796,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The connection check result to the remote site.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'check_remote_conn',
@@ -1810,7 +1816,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The polled operation status.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'get_poll_task',
@@ -1830,7 +1836,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when operation polling stops.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'stop_poll_task',
@@ -1850,7 +1856,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The operation profile of the replication plan.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'get_op_profile',
@@ -1870,7 +1876,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can switch over.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_switchover',
@@ -1890,7 +1896,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can run a test failover.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_testfailover',
@@ -1910,7 +1916,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a test failover can be cleaned up.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_cleanup_testfailover',
@@ -1930,7 +1936,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can fail over.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_failover',
@@ -1950,7 +1956,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a failover can be committed.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_commit_failover',
@@ -1970,7 +1976,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a failover can be undone.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_undo_failover',
@@ -1990,7 +1996,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can sync.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_sync',
@@ -2010,7 +2016,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can be edited.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_edit',
@@ -2030,7 +2036,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can be deleted.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_delete',
@@ -2050,7 +2056,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can be exported.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_export',
@@ -2070,7 +2076,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a plan can be imported.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_import',
@@ -2090,7 +2096,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan can be reprotected.
         """
         api_name = 'SYNO.DR.Plan'
         return self._replication_call(api_name, 'can_reprotect',
@@ -2110,7 +2116,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a replication site can be created.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_create',
@@ -2130,7 +2136,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new replication site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'create',
@@ -2150,7 +2156,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The plan imported on the site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'import_plan',
@@ -2170,7 +2176,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The edit result for the replication site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'edit',
@@ -2190,7 +2196,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The sync result for the replication site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'sync',
@@ -2210,7 +2216,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the site can sync.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_sync',
@@ -2230,7 +2236,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the site can be edited.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_edit',
@@ -2250,7 +2256,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the site can be exported.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_export',
@@ -2270,7 +2276,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a plan can be imported on the site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_import',
@@ -2290,7 +2296,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The swap result for the site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'switchover',
@@ -2310,7 +2316,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the site can switch over.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_switchover',
@@ -2330,7 +2336,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The back up result for the site configuration up.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'backup_conf',
@@ -2350,7 +2356,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for a test failover on the site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'testfailover',
@@ -2370,7 +2376,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the site can run a test failover.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_testfailover',
@@ -2390,7 +2396,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The cleanup result for the test failover on the site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'cleanup_testfailover',
@@ -2410,7 +2416,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a test failover on the site can be cleaned up.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_cleanup_testfailover',
@@ -2430,7 +2436,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the site failover.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'failover',
@@ -2450,7 +2456,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the site can fail over.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_failover',
@@ -2470,7 +2476,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The reprotect result for the replication site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'reprotect',
@@ -2490,7 +2496,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the site can be reprotected.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'can_reprotect',
@@ -2510,7 +2516,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The target name for the new site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'create_target_name',
@@ -2530,7 +2536,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The receive result for the snapshot from the remote site.
         """
         api_name = 'SYNO.DR.Plan.DRSite'
         return self._replication_call(api_name, 'receive_snapshot',
@@ -2550,7 +2556,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a main site can be created.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_create',
@@ -2570,7 +2576,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new main site.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'create',
@@ -2590,7 +2596,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The edit result for the main site.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'edit',
@@ -2610,7 +2616,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the main site can be edited.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_edit',
@@ -2630,7 +2636,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The sync result for the main site.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'sync',
@@ -2650,7 +2656,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the main site can sync.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_sync',
@@ -2670,7 +2676,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The stop result for the main site.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'stop',
@@ -2690,7 +2696,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The size of the data not yet synchronized.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'unsync_size',
@@ -2710,7 +2716,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The swap result for the main site.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'switchover',
@@ -2730,7 +2736,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the main site can switch over.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_switchover',
@@ -2750,7 +2756,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the main site can run a test failover.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_testfailover',
@@ -2770,7 +2776,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether a test failover on the main site can be cleaned up.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_cleanup_testfailover',
@@ -2790,7 +2796,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the main site can fail over.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_failover',
@@ -2810,7 +2816,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The reprotect result for the main site.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'reprotect',
@@ -2830,7 +2836,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the main site can be reprotected.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_reprotect',
@@ -2850,7 +2856,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The exported main site configuration.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'export',
@@ -2870,7 +2876,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the main site can be exported.
         """
         api_name = 'SYNO.DR.Plan.MainSite'
         return self._replication_call(api_name, 'can_export',
@@ -2890,7 +2896,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            Whether the plan site can be deleted.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'can_delete',
@@ -2910,7 +2916,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the plan site.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'delete',
@@ -2930,7 +2936,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The stop result for the plan site.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'stop',
@@ -2950,7 +2956,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The pause result for the plan site.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'pause',
@@ -2970,7 +2976,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The edit result for the plan site.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'edit',
@@ -2990,7 +2996,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The send result for the notification.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'notify',
@@ -3010,7 +3016,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the log entry is added.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'add_log',
@@ -3030,8 +3036,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            The API response with the list of plan sites under ``data``, or a
-            string with error details.
+            The list of plan sites under ``data``.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'list',
@@ -3051,7 +3056,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The snapshots of the plan site.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'list_snapshot',
@@ -3073,10 +3078,10 @@ class Snapshot(base_api.BaseApi):
         dict[str, object] or str
             The replica support flags under ``data`` (``is_replica_supported``,
             ``max_dr_replica``, ``adv_replica_support``,
-            ``global_setting_support``), or a string with error details.
+            ``global_setting_support``).
 
-            Examples
-            --------
+        Examples
+        --------
             ```json
             {
                 "data": {
@@ -3117,10 +3122,10 @@ class Snapshot(base_api.BaseApi):
         -------
         dict[str, object] or str
             The site settings under ``data`` (``max_sending_size``,
-            ``window_sched_id``), or a string with error details.
+            ``window_sched_id``).
 
-            Examples
-            --------
+        Examples
+        --------
             ```json
             {
                 "data": {
@@ -3149,7 +3154,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the plan site settings.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'set_setting',
@@ -3169,7 +3174,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the plan site configuration.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'set',
@@ -3189,7 +3194,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The connection check result to the replica site.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'check_replica_conn',
@@ -3209,7 +3214,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The replication features the site supports.
         """
         api_name = 'SYNO.DR.Plan.Site'
         return self._replication_call(api_name, 'check_supported',
@@ -3240,7 +3245,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new share replica.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'create',
@@ -3260,7 +3265,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The shared folder created on the replica side.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'create_share',
@@ -3280,7 +3285,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The share replica details.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'get',
@@ -3300,7 +3305,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The shared folder replica status.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'get_share_status',
@@ -3320,7 +3325,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The lock result for the share replica snapshots.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'lock_snap',
@@ -3340,7 +3345,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The unlock result for the share replica snapshots.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'unlock_snap',
@@ -3360,7 +3365,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The lock result for the share replica snapshots of the path.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'lock_snap_path',
@@ -3380,7 +3385,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The unlock result for the share replica snapshots of the path.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'unlock_snap_path',
@@ -3400,7 +3405,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The prepare result for the share snapshot receive.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'pre_recv',
@@ -3420,7 +3425,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The finish result for the share snapshot receive.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'post_recv',
@@ -3440,7 +3445,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The receive sync status of the share replica.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'get_recv_sync_status',
@@ -3460,7 +3465,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The share replica configuration validation result.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'validate_share_set',
@@ -3480,7 +3485,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The share replica deletion validation result.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'validate_share_delete',
@@ -3500,7 +3505,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The receive result for the snapshot from the remote site.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'receive',
@@ -3520,7 +3525,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the share replica sync is marked as finished.
         """
         api_name = 'SYNO.Replica.Share'
         return self._replication_call(api_name, 'sync_finish',
@@ -3540,7 +3545,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new volume replica.
         """
         api_name = 'SYNO.Replica.Volume'
         return self._replication_call(api_name, 'create_volume',
@@ -3560,7 +3565,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The volume replica status.
         """
         api_name = 'SYNO.Replica.Volume'
         return self._replication_call(api_name, 'get_volume_status',
@@ -3580,7 +3585,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The lock result for the volume replica snapshots.
         """
         api_name = 'SYNO.Replica.Volume'
         return self._replication_call(api_name, 'lock_snap',
@@ -3600,7 +3605,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The unlock result for the volume replica snapshots.
         """
         api_name = 'SYNO.Replica.Volume'
         return self._replication_call(api_name, 'unlock_snap',
@@ -3620,7 +3625,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The prepare result for the volume snapshot receive.
         """
         api_name = 'SYNO.Replica.Volume'
         return self._replication_call(api_name, 'pre_recv',
@@ -3640,7 +3645,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The finish result for the volume snapshot receive.
         """
         api_name = 'SYNO.Replica.Volume'
         return self._replication_call(api_name, 'post_recv',
@@ -3660,7 +3665,7 @@ class Snapshot(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The snapshots of the volume replica.
         """
         api_name = 'SYNO.Replica.Volume'
         return self._replication_call(api_name, 'list_snaps',
@@ -3724,7 +3729,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The raw package namespace answer from DSM.
         """
         info = self.core_list[api_name]
         last_error: Exception | None = None
@@ -3756,7 +3761,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The snapshots of the replica.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'list_snap',
@@ -3776,7 +3781,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The replica details.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'get',
@@ -3796,7 +3801,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the replica configuration.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'set',
@@ -3816,7 +3821,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The new replica.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'create',
@@ -3836,7 +3841,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The receive result for the replica.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'receive',
@@ -3856,7 +3861,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the replica receive token.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'set_token',
@@ -3876,7 +3881,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the replica direction.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'set_direction',
@@ -3896,7 +3901,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The remote snapshot path of the replica.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'get_remote_snap_path',
@@ -3916,7 +3921,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the replica subvolume.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'delete_subvol',
@@ -3936,7 +3941,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the replica receive server starts.
         """
         api_name = 'SYNO.Btrfs.Replica'
         return self._pkg_call(api_name, 'start_recv_server',
@@ -3956,7 +3961,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The receive token.
         """
         api_name = 'SYNO.Btrfs.Replica.Core'
         return self._pkg_call(api_name, 'get_recv_token',
@@ -3976,7 +3981,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The drop result for the receive token.
         """
         api_name = 'SYNO.Btrfs.Replica.Core'
         return self._pkg_call(api_name, 'drop_recv_token',
@@ -3996,7 +4001,7 @@ class BtrfsReplica(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The size of the data to sync.
         """
         api_name = 'SYNO.Btrfs.Replica.Core'
         return self._pkg_call(api_name, 'get_sync_size',
@@ -4034,7 +4039,7 @@ class DRCredential(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The raw package namespace answer from DSM.
         """
         info = self.gen_list[api_name]
         last_error: Exception | None = None
@@ -4066,7 +4071,7 @@ class DRCredential(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the replication credentials.
         """
         api_name = 'SYNO.DR.Credential'
         return self._pkg_call(api_name, 'set',
@@ -4086,7 +4091,7 @@ class DRCredential(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the credentials from the remote site.
         """
         api_name = 'SYNO.DR.Credential'
         return self._pkg_call(api_name, 'reverse_set',
@@ -4106,7 +4111,7 @@ class DRCredential(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The credential test result.
         """
         api_name = 'SYNO.DR.Credential'
         return self._pkg_call(api_name, 'test_set',
@@ -4126,7 +4131,7 @@ class DRCredential(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The credential test result for the given credential id.
         """
         api_name = 'SYNO.DR.Credential'
         return self._pkg_call(api_name, 'test_cred_id',
