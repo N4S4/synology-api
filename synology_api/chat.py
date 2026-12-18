@@ -4365,7 +4365,7 @@ class ChatBot:
 
     def send_incoming(self, text: str, file_url: str |
                       None = None) -> dict[str, Any]:
-        """
+        r"""
         Send a message to a channel via **incoming webhook token**.
 
         Parameters
