@@ -234,7 +234,8 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the Download Station server configuration is
+            saved.
         """
         api_name = 'SYNO.DownloadStation.Info'
         info = self.download_list[api_name]
@@ -279,7 +280,8 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            ``success`` true when the Download Station schedule configuration
+            is saved.
         """
         api_name = 'SYNO.DownloadStation.Schedule'
         info = self.download_list[api_name]
@@ -480,7 +482,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The create result for the download task.
         """
         # Validate only a url or a file path.
         if bool(url) == bool(file_path):
@@ -511,7 +513,7 @@ class DownloadStation(base_api.BaseApi):
         # V2 with POST avoids HTTP 414 (URI Too Large) for long URLs
         # like magnet links with many trackers. The V2 API is reserved by
         # Synology and may return 'Preserve for other purpose' on some DSM
-        # versions — in that case we fall back to V1 GET.
+        # versions - in that case we fall back to V1 GET.
         # See: https://github.com/N4S4/synology-api/issues/431
         if self.download_st_version == '2':
             req_param = {'version': info['maxVersion'], 'method': 'create', 'type': 'url',
@@ -534,7 +536,7 @@ class DownloadStation(base_api.BaseApi):
                         self._v2_available = True
                         return result
             except Exception:
-                pass  # V2 blocked — fall through to V1
+                pass  # V2 blocked - fall through to V1
 
         if self._v2_available:
             v2_api_name = 'SYNO.DownloadStation2.Task'
@@ -564,7 +566,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the download task.
         """
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.Task'
         info = self.download_list[api_name]
@@ -587,7 +589,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response indicating success or failure.
+            ``success`` true when the finished BT download tasks are cleared.
 
         Notes
         -----
@@ -611,7 +613,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response indicating success or failure.
+            ``success`` true when all BT download tasks are deleted.
 
         Warnings
         --------
@@ -634,7 +636,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response indicating success or failure.
+            ``success`` true when all BT download tasks are paused.
         """
         api_name = 'SYNO.DownloadStation2.Task'
         info = self.download_list[api_name]
@@ -652,7 +654,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response indicating success or failure.
+            ``success`` true when all paused BT download tasks are resumed.
         """
         api_name = 'SYNO.DownloadStation2.Task'
         info = self.download_list[api_name]
@@ -675,7 +677,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The pause result for the download task.
         """
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.Task'
         info = self.download_list[api_name]
@@ -700,7 +702,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The resume result for the download task.
         """
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.Task'
         info = self.download_list[api_name]
@@ -727,7 +729,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the download task.
         """
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.Task'
         info = self.download_list[api_name]
@@ -848,7 +850,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The refresh result for the RSS site.
         """
         api_name = 'SYNO.DownloadStation.RSS.Site'
         info = self.download_list[api_name]
@@ -971,7 +973,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The add result for the RSS feed filter.
         """
 
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.RSS.Filter'
@@ -1019,7 +1021,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the RSS feed filter.
         """
 
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.RSS.Filter'
@@ -1052,7 +1054,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The delete result for the RSS feed filter.
         """
 
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.RSS.Filter'
@@ -1190,7 +1192,7 @@ class DownloadStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The clean result for the BT search tasks.
         """
         api_name = 'SYNO.DownloadStation' + self.download_st_version + '.BTSearch'
         info = self.download_list[api_name]
@@ -1224,3 +1226,2227 @@ class DownloadStation(base_api.BaseApi):
         param = {'version': info['maxVersion'], 'method': 'getModule'}
 
         return self.request_data(api_name, api_path, param)
+
+    # ------------------------------------------------------------------
+    # SYNO.DownloadStation2.Settings and the parts of
+    # SYNO.DownloadStation2.Task not covered above (task get/edit and the
+    # condition methods, BT, Complete, List, Polling, NZB, Statistic, eMule).
+    # create/delete/pause/resume/list/source already exist above and are not
+    # repeated.
+    # ------------------------------------------------------------------
+
+    def _ds2_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a Download Station 2 namespace, walking versions down on 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.DownloadStation2.Settings.BT``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer of the Download Station 2 namespace call after walking
+            the versions down.
+        """
+        info = self.download_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def settings_auto_extraction_get(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Get the auto extraction settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The automatic extraction settings under ``data`` (``enable_unzip``,
+            ``enable_unzip_service``, ``create_subfolder``, ``delete_archive``,
+            ``unzip_location``, ``unzip_to_path``, ``unzip_overwrite``).
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.AutoExtraction'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_auto_extraction_set(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Update the auto extraction settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the automatic extraction settings.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.AutoExtraction'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_bt_get(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Get the BitTorrent settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The BitTorrent settings under ``data`` (``dht_port``,
+            ``enable_dht``, ``enable_port_forwarding``, ``enable_preview``,
+            ``enable_seeding_auto_remove``, ``encrypt``, ``max_download_rate``,
+            ``max_upload_rate``, ``max_peer``, ``seeding_interval``,
+            ``seeding_ratio``, ``tcp_port``).
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BT'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_bt_set(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Update the BitTorrent settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the BitTorrent settings are saved.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BT'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_bts_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the BitTorrent search engines.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The BitTorrent search engine plugins under ``data['plugins']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def settings_bts_get(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Get a BitTorrent search engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The settings of the BitTorrent search engine.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_bts_set(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Update the settings of a BitTorrent search engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the BitTorrent search engine.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_bts_verify(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Verify a BitTorrent search engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The verification result for the BitTorrent search engine.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'verify',
+                              post=True, **params)
+
+    def settings_bts_create(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Create a BitTorrent search engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the BitTorrent search engine.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'create',
+                              post=True, **params)
+
+    def settings_bts_delete(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Delete a BitTorrent search engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the BitTorrent search engine.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'delete',
+                              post=True, **params)
+
+    def settings_bts_update_check(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Check for search engine updates.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update check result for the search engines.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'update_check',
+                              post=False, **params)
+
+    def settings_bts_update(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Update a BitTorrent search engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the BitTorrent search engine.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'update',
+                              post=True, **params)
+
+    def settings_bts_toggle_plugins(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Enable or disable the search engine plugins.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The toggle result for the search engine plugins.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'toggle_plugins',
+                              post=True, **params)
+
+    def settings_bts_test_connection(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Test the connection to a search engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The search engine plugins after the connection test under
+            ``data['plugins']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.BTSearch'
+        return self._ds2_call(api_name, 'test_connection',
+                              post=True, **params)
+
+    def settings_emule_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get the eMule settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The eMule settings under ``data['enable_emule']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Emule'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_emule_set(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Update the eMule settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the eMule settings.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Emule'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_emule_location_get(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Get the eMule download location.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The eMule download location under ``data['default_destination']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Emule.Location'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_emule_location_set(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Update the eMule download location.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the eMule download location is saved.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Emule.Location'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_file_hosting_verify(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Verify a file hosting service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The verification result for the file hosting service.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FileHosting'
+        return self._ds2_call(api_name, 'verify',
+                              post=True, **params)
+
+    def settings_file_hosting_get(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get a file hosting service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The settings of the file hosting service.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FileHosting'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_file_hosting_set(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Update a file hosting service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the file hosting service.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FileHosting'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_file_hosting_list(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        List the file hosting services.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The file hosting services, each with ``name``, ``displayname``,
+            ``description``, ``enabled``, ``experimental``, ``auth_needed``,
+            ``removable``, ``type`` and ``version``.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FileHosting'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def settings_file_hosting_update(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Update the file hosting services.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the file hosting services.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FileHosting'
+        return self._ds2_call(api_name, 'update',
+                              post=True, **params)
+
+    def settings_file_hosting_delete(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Delete a file hosting service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the file hosting service.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FileHosting'
+        return self._ds2_call(api_name, 'delete',
+                              post=True, **params)
+
+    def settings_file_hosting_create(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Create a file hosting service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the file hosting service.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FileHosting'
+        return self._ds2_call(api_name, 'create',
+                              post=True, **params)
+
+    def settings_ftp_http_get(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the FTP and HTTP settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The FTP and HTTP settings under ``data`` (``enable_ftp_max_conn``,
+            ``ftp_http_max_download_rate``, ``ftp_max_conn``).
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FtpHttp'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_ftp_http_set(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Update the FTP and HTTP settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the FTP and HTTP settings are saved.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.FtpHttp'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_global_get(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get the global Download Station settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The global Download Station settings under ``data``
+            (``download_volume``, ``enable_emule``, ``enable_unzip_service``,
+            ``volume_count``, ``volume_list``).
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Global'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_global_set(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Update the global Download Station settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the global Download Station settings are
+            saved.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Global'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_global_read_progress(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Get the progress of the global settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The progress flag under ``data['running']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Global'
+        return self._ds2_call(api_name, 'read_progress',
+                              post=False, **params)
+
+    def settings_location_get(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the download location settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download location settings under ``data``
+            (``default_destination``, ``enable_torrent_nzb_watch``,
+            ``enable_delete_torrent_nzb_watch``, ``torrent_nzb_watch_folder``).
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Location'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_location_set(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Update the download location settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the download location settings are saved.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Location'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_nzb_get(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Get the Usenet settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Usenet settings under ``data`` (``conn_per_download``,
+            ``enable_auth``, ``enable_encryption``, ``enable_parchive``,
+            ``enable_remove_parfiles``, ``max_download_rate``, ``port``,
+            ``server``, ``username``).
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Nzb'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_nzb_set(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Update the Usenet settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the Usenet settings are saved.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Nzb'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_rss_get(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Get the RSS settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The RSS settings under ``data['update_interval']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Rss'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_rss_set(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Update the RSS settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the RSS settings.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Rss'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_scheduler_get(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get the scheduler settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The scheduler settings under ``data`` (``download_rate``,
+            ``enable_schedule``, ``max_tasks``, ``max_tasks_limit``, ``order``,
+            ``schedule``, ``upload_rate``).
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Scheduler'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_scheduler_set(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Update the scheduler settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the scheduler settings are saved.
+        """
+        api_name = 'SYNO.DownloadStation2.Settings.Scheduler'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def task_get(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Get a download task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The details of the download task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def task_edit(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Update a download task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the download task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task'
+        return self._ds2_call(api_name, 'edit',
+                              post=True, **params)
+
+    def task_resume_condition(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Set the condition that resumes a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the resume condition of the task is set.
+        """
+        api_name = 'SYNO.DownloadStation2.Task'
+        return self._ds2_call(api_name, 'resume_condition',
+                              post=True, **params)
+
+    def task_pause_condition(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Set the condition that pauses a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the pause condition of the task is set.
+        """
+        api_name = 'SYNO.DownloadStation2.Task'
+        return self._ds2_call(api_name, 'pause_condition',
+                              post=True, **params)
+
+    def task_delete_condition(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Set the condition that deletes a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the delete condition of the task is set.
+        """
+        api_name = 'SYNO.DownloadStation2.Task'
+        return self._ds2_call(api_name, 'delete_condition',
+                              post=True, **params)
+
+    def task_bt_get(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Get the BitTorrent settings of a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The BitTorrent settings of the task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def task_bt_set(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Update the BitTorrent settings of a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the BitTorrent settings of the task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def task_bt_file_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the files of a torrent task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The files of the torrent task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT.File'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def task_bt_file_set(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Choose the files of a torrent task to download.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The file selection result for the torrent task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT.File'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def task_bt_file_copy(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Copy the files of a torrent task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The copy result for the torrent task files.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT.File'
+        return self._ds2_call(api_name, 'copy',
+                              post=True, **params)
+
+    def task_bt_peer_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the peers of a torrent task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The peers of the torrent task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT.Peer'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def task_bt_tracker_list(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the trackers of a torrent task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The trackers of the torrent task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT.Tracker'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def task_bt_tracker_add(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Add a tracker to a torrent task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The add result for the tracker of the torrent task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT.Tracker'
+        return self._ds2_call(api_name, 'add',
+                              post=True, **params)
+
+    def task_bt_tracker_delete(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Remove a tracker from a torrent task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the tracker of the torrent task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.BT.Tracker'
+        return self._ds2_call(api_name, 'delete',
+                              post=True, **params)
+
+    def task_complete_start(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Start the completion of a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for completing the task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.Complete'
+        return self._ds2_call(api_name, 'start',
+                              post=True, **params)
+
+    def task_complete_status(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the completion status of a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The completion status of the task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.Complete'
+        return self._ds2_call(api_name, 'status',
+                              post=False, **params)
+
+    def task_complete_stop(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Stop the completion of a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for completing the task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.Complete'
+        return self._ds2_call(api_name, 'stop',
+                              post=True, **params)
+
+    def task_list_get(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Get a task list.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The task list.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.List'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def task_list_download(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Download a task list.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the task list.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.List'
+        return self._ds2_call(api_name, 'download',
+                              post=True, **params)
+
+    def task_list_delete(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Delete a task list.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the task list.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.List'
+        return self._ds2_call(api_name, 'delete',
+                              post=True, **params)
+
+    def task_list_polling_download(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Start a polling download of the task list.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the polling download of the task list.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.List.Polling'
+        return self._ds2_call(api_name, 'download',
+                              post=True, **params)
+
+    def task_list_polling_download_status(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Get the status of a polling download.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the polling download of the task list.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.List.Polling'
+        return self._ds2_call(api_name, 'download_status',
+                              post=False, **params)
+
+    def task_list_polling_download_stop(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Stop a polling download.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the polling download of the task list.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.List.Polling'
+        return self._ds2_call(api_name, 'download_stop',
+                              post=True, **params)
+
+    def task_nzb_file_list(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        List the files of a Usenet task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The files of the Usenet task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.NZB.File'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def task_nzb_log_get(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Get the log of a Usenet task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The log of the Usenet task.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.NZB.Log'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def task_statistic_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get the task statistics.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The task statistics under ``data`` (``download_rate``,
+            ``upload_rate``).
+        """
+        api_name = 'SYNO.DownloadStation2.Task.Statistic'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def task_emule_list_upload(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        List the eMule upload tasks.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The eMule upload tasks.
+        """
+        api_name = 'SYNO.DownloadStation2.Task.eMule'
+        return self._ds2_call(api_name, 'list_upload',
+                              post=False, **params)
+
+    # ------------------------------------------------------------------
+    # Rest of SYNO.DownloadStation2: BitTorrent search, captcha, package
+    # modules, RSS, thumbnails and eMule.
+    # ------------------------------------------------------------------
+
+    def ds2_btsearch_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the BitTorrent search results.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The BitTorrent search results.
+        """
+        api_name = 'SYNO.DownloadStation2.BTSearch'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_btsearch_list_category(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        List the BitTorrent search categories.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The BitTorrent search categories.
+        """
+        api_name = 'SYNO.DownloadStation2.BTSearch'
+        return self._ds2_call(api_name, 'list_category',
+                              post=False, **params)
+
+    def ds2_btsearch_list_plugin_status(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        List the status of the BitTorrent search plugins.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the BitTorrent search plugins.
+        """
+        api_name = 'SYNO.DownloadStation2.BTSearch'
+        return self._ds2_call(api_name, 'list_plugin_status',
+                              post=False, **params)
+
+    def ds2_btsearch_start(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Start a BitTorrent search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the BitTorrent search.
+        """
+        api_name = 'SYNO.DownloadStation2.BTSearch'
+        return self._ds2_call(api_name, 'start',
+                              post=True, **params)
+
+    def ds2_btsearch_stop(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Stop a BitTorrent search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the BitTorrent search.
+        """
+        api_name = 'SYNO.DownloadStation2.BTSearch'
+        return self._ds2_call(api_name, 'stop',
+                              post=True, **params)
+
+    def ds2_captcha_list(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        List the CAPTCHA providers.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The CAPTCHA task ids under ``data['task_ids']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Captcha'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_captcha_download(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Download a CAPTCHA image.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The CAPTCHA image download result.
+        """
+        api_name = 'SYNO.DownloadStation2.Captcha'
+        return self._ds2_call(api_name, 'download',
+                              post=False, **params)
+
+    def ds2_captcha_set(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Set the CAPTCHA response.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The set result for the CAPTCHA response.
+        """
+        api_name = 'SYNO.DownloadStation2.Captcha'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def ds2_package_info_get(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the Download Station package information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Download Station package information under ``data`` (``major``,
+            ``minor``, ``build_number``, ``is_manager``).
+        """
+        api_name = 'SYNO.DownloadStation2.Package.Info'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def ds2_package_module_list(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        List the Download Station package modules.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Download Station package modules under ``data['listItems']``.
+        """
+        api_name = 'SYNO.DownloadStation2.Package.Module'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_package_module_get(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get a Download Station package module.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Download Station package module.
+        """
+        api_name = 'SYNO.DownloadStation2.Package.Module'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def ds2_package_service_get(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Get the Download Station package services.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Download Station package services under ``data``
+            (``enable_bt_preview``, ``enable_emule``, ``enable_unzip``,
+            ``is_unzip_service_enable``).
+        """
+        api_name = 'SYNO.DownloadStation2.Package.Service'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def ds2_rss_feed_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the RSS feeds.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The RSS feeds under ``data`` (``items``, ``total``,
+            ``is_updating``).
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Feed'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_rss_feed_add(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Add an RSS feed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The add result for the RSS feed.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Feed'
+        return self._ds2_call(api_name, 'add',
+                              post=True, **params)
+
+    def ds2_rss_feed_update(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Update an RSS feed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the RSS feed.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Feed'
+        return self._ds2_call(api_name, 'update',
+                              post=True, **params)
+
+    def ds2_rss_feed_updateall(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Update all the RSS feeds.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when all RSS feeds are updated.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Feed'
+        return self._ds2_call(api_name, 'updateall',
+                              post=True, **params)
+
+    def ds2_rss_feed_set(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Update an RSS feed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the RSS feed.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Feed'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def ds2_rss_feed_delete(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Delete an RSS feed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the RSS feed.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Feed'
+        return self._ds2_call(api_name, 'delete',
+                              post=True, **params)
+
+    def ds2_rss_filter_list(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        List the RSS filters.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The RSS filters.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Filter'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_rss_filter_add(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Add an RSS filter.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The add result for the RSS filter.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Filter'
+        return self._ds2_call(api_name, 'add',
+                              post=True, **params)
+
+    def ds2_rss_filter_set(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Update an RSS filter.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the RSS filter.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Filter'
+        return self._ds2_call(api_name, 'set',
+                              post=True, **params)
+
+    def ds2_rss_filter_test(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Test an RSS filter.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The test result for the RSS filter.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Filter'
+        return self._ds2_call(api_name, 'test',
+                              post=True, **params)
+
+    def ds2_rss_filter_delete(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Delete an RSS filter.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the RSS filter.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Filter'
+        return self._ds2_call(api_name, 'delete',
+                              post=True, **params)
+
+    def ds2_rss_item_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the items of an RSS feed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The items of the RSS feed.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Item'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_rss_item_clear(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Clear the items of an RSS feed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The clear result for the items of the RSS feed.
+        """
+        api_name = 'SYNO.DownloadStation2.RSS.Item'
+        return self._ds2_call(api_name, 'clear',
+                              post=True, **params)
+
+    def ds2_thumbnail_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the thumbnail of a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The thumbnail of the task.
+        """
+        api_name = 'SYNO.DownloadStation2.Thumbnail'
+        return self._ds2_call(api_name, 'get',
+                              post=False, **params)
+
+    def ds2_thumbnail_download(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Download the thumbnail of a task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the thumbnail of the task.
+        """
+        api_name = 'SYNO.DownloadStation2.Thumbnail'
+        return self._ds2_call(api_name, 'download',
+                              post=False, **params)
+
+    def ds2_emule_search_list(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        List the eMule search results.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The eMule search results.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Search'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_emule_search_start(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Start an eMule search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the eMule search.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Search'
+        return self._ds2_call(api_name, 'start',
+                              post=True, **params)
+
+    def ds2_emule_search_stop(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Stop an eMule search.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the eMule search.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Search'
+        return self._ds2_call(api_name, 'stop',
+                              post=True, **params)
+
+    def ds2_emule_search_download(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Download an eMule search result.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the eMule search result.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Search'
+        return self._ds2_call(api_name, 'download',
+                              post=True, **params)
+
+    def ds2_emule_server_list(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        List the eMule servers.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The eMule servers.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Server'
+        return self._ds2_call(api_name, 'list',
+                              post=False, **params)
+
+    def ds2_emule_server_add(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Add an eMule server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The add result for the eMule server.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Server'
+        return self._ds2_call(api_name, 'add',
+                              post=True, **params)
+
+    def ds2_emule_server_delete(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Delete an eMule server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the eMule server.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Server'
+        return self._ds2_call(api_name, 'delete',
+                              post=True, **params)
+
+    def ds2_emule_server_connect(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Connect to an eMule server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The connect result for the eMule server.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Server'
+        return self._ds2_call(api_name, 'connect',
+                              post=True, **params)
+
+    def ds2_emule_server_disconnect(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Disconnect from the eMule server.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disconnect result for the eMule server.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Server'
+        return self._ds2_call(api_name, 'disconnect',
+                              post=True, **params)
+
+    def ds2_emule_server_connect_kad(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Connect to the Kademlia network.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The connect result for the Kademlia network.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Server'
+        return self._ds2_call(api_name, 'connect_kad',
+                              post=True, **params)
+
+    def ds2_emule_server_get_status(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Get the eMule server status.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The eMule server status.
+        """
+        api_name = 'SYNO.DownloadStation2.eMule.Server'
+        return self._ds2_call(api_name, 'get_status',
+                              post=False, **params)
+
+
+class DownloadStationExtras(base_api.BaseApi):
+    """
+    Download Station: BitTorrent search and RSS feeds.
+
+    Uses the full API list (``gen_list``) and the version confirmed by the
+    probe on the NAS.
+    """
+
+    def _ds_call(self,
+                 api_name: str,
+                 method: str,
+                 api_version: int,
+                 post: bool = False,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Call a Download Station namespace on a confirmed version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.DownloadStation.BTSearch``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by probe.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer of the Download Station namespace call on the confirmed
+            API version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(
+            api_name, info['path'], req_param,
+            method='post' if post else None)
+
+    def ds_btsearch_list(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        List the BitTorrent search results.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The BitTorrent search results under ``data`` (``items``,
+            ``offset``, ``total``).
+        """
+        return self._ds_call('SYNO.DownloadStation.BTSearch', 'list', 1,
+                             **params)
+
+    def ds_rss_feed_list(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        List the RSS feeds.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The RSS feeds.
+        """
+        return self._ds_call('SYNO.DownloadStation.RSS.Feed', 'list', 1,
+                             **params)
