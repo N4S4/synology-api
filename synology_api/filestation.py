@@ -196,7 +196,11 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            FileStation information or error message.
+            The FileStation information under ``data``
+            (``allow_normal_disable_html``, ``enable_list_usergrp``,
+            ``enable_send_email_attachment``, ``enable_view_google``,
+            ``enable_view_microsoft``, ``hostname``, ``is_manager``, ``items``,
+            ``support_file_request``, ``support_sharing``).
         """
         api_name = 'SYNO.FileStation.Info'
         info = self.file_station_list[api_name]
@@ -234,7 +238,8 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of shared folders or error message.
+            The shared folders under ``data`` (``offset``, ``shares``,
+            ``total``).
         """
         api_name = 'SYNO.FileStation.List'
         info = self.file_station_list[api_name]
@@ -293,7 +298,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            List of files or error message.
+            The files in a folder.
         """
         api_name = 'SYNO.FileStation.List'
         info = self.file_station_list[api_name]
@@ -339,7 +344,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            File information or error message.
+            The information about a file or files.
         """
         api_name = 'SYNO.FileStation.List'
         info = self.file_station_list[api_name]
@@ -422,7 +427,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Search task ID or error message.
+            The start result for the search task.
         """
         api_name = 'SYNO.FileStation.Search'
         info = self.file_station_list[api_name]
@@ -503,7 +508,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Search results or error message.
+            The results of a search task.
         """
         api_name = 'SYNO.FileStation.Search'
         info = self.file_station_list[api_name]
@@ -546,7 +551,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The stop result for the search task.
         """
         api_name = 'SYNO.FileStation.Search'
         info = self.file_station_list[api_name]
@@ -634,7 +639,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of mount points or error message.
+            The mount points.
         """
         api_name = 'SYNO.FileStation.VirtualFolder'
         info = self.file_station_list[api_name]
@@ -683,7 +688,8 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of favorites or error message.
+            The favorite files and folders under ``data`` (``favorites``,
+            ``offset``, ``total``).
         """
         api_name = 'SYNO.FileStation.Favorite'
         info = self.file_station_list[api_name]
@@ -725,7 +731,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The add result for the file or folder to favorites.
         """
         api_name = 'SYNO.FileStation.Favorite'
         info = self.file_station_list[api_name]
@@ -754,7 +760,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The delete result for the favorite.
         """
         api_name = 'SYNO.FileStation.Favorite'
         info = self.file_station_list[api_name]
@@ -775,7 +781,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            ``success`` true when the broken favorites are cleared.
         """
         api_name = 'SYNO.FileStation.Favorite'
         info = self.file_station_list[api_name]
@@ -798,7 +804,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The edit result for the name of a favorite.
         """
         api_name = 'SYNO.FileStation.Favorite'
         info = self.file_station_list[api_name]
@@ -831,7 +837,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The replace result for the favorites with new paths and names.
         """
         api_name = 'SYNO.FileStation.Favorite'
         info = self.file_station_list[api_name]
@@ -868,7 +874,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task ID or error message.
+            The start result for the directory size calculation task.
         """
         api_name = 'SYNO.FileStation.DirSize'
         info = self.file_station_list[api_name]
@@ -945,7 +951,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task status or error message.
+            The status of a directory size calculation task.
         """
         api_name = 'SYNO.FileStation.DirSize'
         info = self.file_station_list[api_name]
@@ -970,7 +976,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         str or dict[str, object]
-            Task ID or error message.
+            The start result for the MD5 calculation task.
         """
         api_name = 'SYNO.FileStation.MD5'
         info = self.file_station_list[api_name]
@@ -1007,7 +1013,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         str or dict[str, object]
-            Task status or error message.
+            The status of an MD5 calculation task.
         """
         api_name = 'SYNO.FileStation.MD5'
         info = self.file_station_list[api_name]
@@ -1077,7 +1083,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Permission check result or error message.
+            The check result for the permissions for a file or folder.
         """
         api_name = 'SYNO.FileStation.CheckPermission'
         info = self.file_station_list[api_name]
@@ -1126,7 +1132,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         str or tuple[int, dict[str, object]]
-            Upload result or error message.
+            The upload result for the file to the server.
         """
         api_name = 'SYNO.FileStation.Upload'
         info = self.file_station_list[api_name]
@@ -1175,7 +1181,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Shared link information or error message.
+            The information about a shared link.
         """
         api_name = 'SYNO.FileStation.Sharing'
         info = self.file_station_list[api_name]
@@ -1215,7 +1221,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of shared links or error message.
+            The shared links under ``data`` (``links``, ``offset``, ``total``).
         """
         api_name = 'SYNO.FileStation.Sharing'
         info = self.file_station_list[api_name]
@@ -1255,7 +1261,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Shared link details or error message.
+            The create result for the shared link.
         """
         api_name = 'SYNO.FileStation.Sharing'
         info = self.file_station_list[api_name]
@@ -1291,7 +1297,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The delete result for the shared link.
         """
         api_name = 'SYNO.FileStation.Sharing'
         info = self.file_station_list[api_name]
@@ -1312,7 +1318,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            ``success`` true when the invalid shared links are cleared.
         """
         api_name = 'SYNO.FileStation.Sharing'
         info = self.file_station_list[api_name]
@@ -1347,7 +1353,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The edit result for the shared link.
         """
         api_name = 'SYNO.FileStation.Sharing'
         info = self.file_station_list[api_name]
@@ -1396,7 +1402,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         str or dict[str, object]
-            Creation result or error message.
+            The create result for the new folder.
         """
         api_name = 'SYNO.FileStation.CreateFolder'
         info = self.file_station_list[api_name]
@@ -1463,7 +1469,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The rename result for the file or a folder.
 
         Examples
         --------
@@ -1533,7 +1539,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         str or dict[str, object]
-            Task ID or error message.
+            The start result for the copy or move task.
 
         Examples
         --------
@@ -1606,7 +1612,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task status or error message.
+            The status of a copy or move task.
         """
         api_name = 'SYNO.FileStation.CopyMove'
         info = self.file_station_list[api_name]
@@ -1632,7 +1638,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The stop result for the copy or move task.
         """
         api_name = 'SYNO.FileStation.CopyMove'
         info = self.file_station_list[api_name]
@@ -1671,7 +1677,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task ID or error message.
+            The start result for the delete task.
         """
         api_name = 'SYNO.FileStation.Delete'
         info = self.file_station_list[api_name]
@@ -1720,7 +1726,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task status or error message.
+            The status of a delete task.
         """
         api_name = 'SYNO.FileStation.Delete'
         info = self.file_station_list[api_name]
@@ -1746,7 +1752,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The stop result for the delete task.
         """
         api_name = 'SYNO.FileStation.Delete'
         info = self.file_station_list[api_name]
@@ -1783,7 +1789,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The delete result for the file or folder (blocking function).
         """
         api_name = 'SYNO.FileStation.Delete'
         info = self.file_station_list[api_name]
@@ -1845,7 +1851,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task ID or error message.
+            The start result for the extract task.
         """
         api_name = 'SYNO.FileStation.Extract'
         info = self.file_station_list[api_name]
@@ -1890,7 +1896,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task status or error message.
+            The status of an extract task.
         """
         api_name = 'SYNO.FileStation.Extract'
         info = self.file_station_list[api_name]
@@ -1916,7 +1922,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The stop result for the extract task.
         """
         api_name = 'SYNO.FileStation.Extract'
         info = self.file_station_list[api_name]
@@ -1967,7 +1973,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of files in the archive or error message.
+            The list of files in an archive.
         """
         api_name = 'SYNO.FileStation.Extract'
         info = self.file_station_list[api_name]
@@ -2013,7 +2019,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task ID or error message.
+            The start result for the file compression task.
         """
         api_name = 'SYNO.FileStation.Compress'
         info = self.file_station_list[api_name]
@@ -2071,7 +2077,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Task status or error message.
+            The status of a file compression task.
         """
         api_name = 'SYNO.FileStation.Compress'
         info = self.file_station_list[api_name]
@@ -2097,7 +2103,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Response from the API or error message.
+            The stop result for the file compression task.
         """
         api_name = 'SYNO.FileStation.Compress'
         info = self.file_station_list[api_name]
@@ -2137,7 +2143,8 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            List of background tasks or error message.
+            The list of all background tasks under ``data`` (``offset``,
+            ``tasks``, ``total``).
         """
         api_name = 'SYNO.FileStation.BackgroundTask'
         info = self.file_station_list[api_name]
@@ -2184,7 +2191,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         Optional[str]
-            None if successful, error message otherwise.
+            The download result for the file from the server.
         """
         api_name = 'SYNO.FileStation.Download'
         info = self.file_station_list[api_name]
@@ -2293,7 +2300,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            Snapshot list or error message.
+            The list of snapshots for a file or folder (read-only).
         """
         api_name = 'SYNO.FileStation.Snapshot'
         info = self.file_station_list[api_name]
@@ -2315,7 +2322,7 @@ class FileStation(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            WORM info or error message.
+            The WORM (write once read many) information for a path (read-only).
         """
         api_name = 'SYNO.FileStation.Worm'
         info = self.file_station_list[api_name]
@@ -2326,4 +2333,1389 @@ class FileStation(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
 
-# TODO SYNO.FileStation.Thumb to be done
+# SYNO.FileStation.Thumb: covered by fs_thumb_get. The answer is an image
+# (stream), not JSON: request_data is not enough, it takes a GET with the
+# parameters in the query string.
+
+    # ------------------------------------------------------------------
+    # SYNO.FileStation.VFS: connections to remote storage through VFS,
+    # profiles, protocols and user credentials.
+    # ------------------------------------------------------------------
+
+
+    def _vfs_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a FileStation VFS namespace, walking versions down on 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.FileStation.VFS.Profile``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The call result for the FileStation VFS namespace, walking versions
+            down on 103.
+        """
+        info = self.file_station_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def vfs_connection_list(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        List the VFS connections.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The VFS connections under ``data`` (``connections``, ``offset``,
+            ``total``).
+        """
+        api_name = 'SYNO.FileStation.VFS.Connection'
+        return self._vfs_call(api_name, 'list',
+                              post=False, **params)
+
+    def vfs_connection_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get a VFS connection.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The VFS connection.
+        """
+        api_name = 'SYNO.FileStation.VFS.Connection'
+        return self._vfs_call(api_name, 'get',
+                              post=False, **params)
+
+    def vfs_connection_create(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Create a VFS connection.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the VFS connection.
+        """
+        api_name = 'SYNO.FileStation.VFS.Connection'
+        return self._vfs_call(api_name, 'create',
+                              post=True, **params)
+
+    def vfs_connection_set(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Edit a VFS connection.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The edit result for the VFS connection.
+        """
+        api_name = 'SYNO.FileStation.VFS.Connection'
+        return self._vfs_call(api_name, 'set',
+                              post=True, **params)
+
+    def vfs_connection_delete(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Delete a VFS connection.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the VFS connection.
+        """
+        api_name = 'SYNO.FileStation.VFS.Connection'
+        return self._vfs_call(api_name, 'delete',
+                              post=True, **params)
+
+    def vfs_file_get(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Get a file on a VFS connection.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The file on a VFS connection.
+        """
+        api_name = 'SYNO.FileStation.VFS.File'
+        return self._vfs_call(api_name, 'get',
+                              post=False, **params)
+
+    def vfs_file_set(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Write a file on a VFS connection.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The write result for the file on a VFS connection.
+        """
+        api_name = 'SYNO.FileStation.VFS.File'
+        return self._vfs_call(api_name, 'set',
+                              post=True, **params)
+
+    def vfs_gdrive_download(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Download a file from Google Drive through VFS.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the file from Google Drive through VFS.
+        """
+        api_name = 'SYNO.FileStation.VFS.GDrive'
+        return self._vfs_call(api_name, 'download',
+                              post=True, **params)
+
+    def vfs_profile_list(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        List the VFS profiles.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The VFS profiles under ``data`` (``offset``, ``profiles``,
+            ``total``).
+        """
+        api_name = 'SYNO.FileStation.VFS.Profile'
+        return self._vfs_call(api_name, 'list',
+                              post=False, **params)
+
+    def vfs_profile_get(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Get a VFS profile.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The VFS profile.
+        """
+        api_name = 'SYNO.FileStation.VFS.Profile'
+        return self._vfs_call(api_name, 'get',
+                              post=False, **params)
+
+    def vfs_profile_create(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Create a VFS profile.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the VFS profile.
+        """
+        api_name = 'SYNO.FileStation.VFS.Profile'
+        return self._vfs_call(api_name, 'create',
+                              post=True, **params)
+
+    def vfs_profile_set(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Edit a VFS profile.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The edit result for the VFS profile.
+        """
+        api_name = 'SYNO.FileStation.VFS.Profile'
+        return self._vfs_call(api_name, 'set',
+                              post=True, **params)
+
+    def vfs_profile_delete(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Delete a VFS profile.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the VFS profile.
+        """
+        api_name = 'SYNO.FileStation.VFS.Profile'
+        return self._vfs_call(api_name, 'delete',
+                              post=True, **params)
+
+    def vfs_protocol_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the VFS protocols.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The VFS protocols under ``data`` (``protocols``).
+        """
+        api_name = 'SYNO.FileStation.VFS.Protocol'
+        return self._vfs_call(api_name, 'list',
+                              post=False, **params)
+
+    def vfs_user_get(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Get the VFS user settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The VFS user settings.
+        """
+        api_name = 'SYNO.FileStation.VFS.User'
+        return self._vfs_call(api_name, 'get',
+                              post=False, **params)
+
+    def vfs_user_set(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Set the VFS user settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the VFS user settings.
+        """
+        api_name = 'SYNO.FileStation.VFS.User'
+        return self._vfs_call(api_name, 'set',
+                              post=True, **params)
+
+
+class FileStationMount(base_api.BaseApi):
+    """
+    File Station: ISO and remote folder mounts, item properties.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.FileStation.Mount.List``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The call result for the package namespace, walking the versions
+            down on error 103.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def fs_mount_iso(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Mount an ISO file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The mount result for the ISO file.
+        """
+        api_name = 'SYNO.FileStation.Mount'
+        return self._pkg_call(api_name, 'mount_iso',
+                              post=True, **params)
+
+    def fs_mount_remote(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Mount a remote folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The mount result for the remote folder.
+        """
+        api_name = 'SYNO.FileStation.Mount'
+        return self._pkg_call(api_name, 'mount_remote',
+                              post=True, **params)
+
+    def fs_unmount(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Unmount a mount point.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unmount result for the mount point.
+        """
+        api_name = 'SYNO.FileStation.Mount'
+        return self._pkg_call(api_name, 'unmount',
+                              post=True, **params)
+
+    def fs_mount_list_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        List the ISO and remote mounts.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The ISO and remote mounts under ``data`` (``isoList``,
+            ``mountConfig``, ``remoteList``).
+        """
+        api_name = 'SYNO.FileStation.Mount.List'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def fs_mount_list_unmount(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Unmount a mount from the list.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unmount result for the mount from the list.
+        """
+        api_name = 'SYNO.FileStation.Mount.List'
+        return self._pkg_call(api_name, 'unmount',
+                              post=True, **params)
+
+    def fs_mount_list_reconnect(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Reconnect a remote mount.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The reconnect result for the remote mount.
+        """
+        api_name = 'SYNO.FileStation.Mount.List'
+        return self._pkg_call(api_name, 'reconnect',
+                              post=True, **params)
+
+    def fs_mount_list_remount(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Remount an existing mount.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remount result for the existing mount.
+        """
+        api_name = 'SYNO.FileStation.Mount.List'
+        return self._pkg_call(api_name, 'remount',
+                              post=True, **params)
+
+    def fs_property_set(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Start a property calculation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the property calculation.
+        """
+        api_name = 'SYNO.FileStation.Property'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def fs_property_status(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get the status of a property calculation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of a property calculation under ``data`` (``finished``).
+        """
+        api_name = 'SYNO.FileStation.Property'
+        return self._pkg_call(api_name, 'status',
+                              post=False, **params)
+
+    def fs_property_stop(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Stop a property calculation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the property calculation.
+        """
+        api_name = 'SYNO.FileStation.Property'
+        return self._pkg_call(api_name, 'stop',
+                              post=True, **params)
+
+    def fs_property_acl_owner_get(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get the ACL owner of an item.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The ACL owner of an item.
+        """
+        api_name = 'SYNO.FileStation.Property.ACLOwner'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def fs_property_compress_size_get(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Get the compressed size of an item.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The compressed size of an item.
+        """
+        api_name = 'SYNO.FileStation.Property.CompressSize'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def fs_property_mtime_get(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the modification time of an item.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The modification time of an item.
+        """
+        api_name = 'SYNO.FileStation.Property.Mtime'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+
+class FileStationExtras(base_api.BaseApi):
+    """
+    File Station: download, upload, history, shares, thumbnails and WORM.
+
+    Covers the calls left uncovered, that is download, form and photo upload,
+    search history, shares, thumbnails, snapshots, WORM, settings and session
+    utilities.
+
+    Uses the full API list (``gen_list``).
+    """
+
+    def _fs_call(self,
+                 api_name: str,
+                 method: str,
+                 post: bool = False,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Call a File Station namespace, walking versions down on 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.FileStation.Worm.Lock``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The call result for the File Station namespace, walking versions
+            down on 103.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def fs_background_task_clear_finished(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Clear the finished background tasks.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the finished background tasks are cleared.
+        """
+        api_name = 'SYNO.FileStation.BackgroundTask'
+        return self._fs_call(api_name, 'clear_finished',
+                             post=True, **params)
+
+    def fs_check_exist(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Check whether files or folders exist.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether files or folders exist.
+        """
+        api_name = 'SYNO.FileStation.CheckExist'
+        return self._fs_call(api_name, 'check',
+                             post=True, **params)
+
+    def fs_download(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Download a file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the file.
+        """
+        api_name = 'SYNO.FileStation.Download'
+        return self._fs_call(api_name, 'download',
+                             post=False, **params)
+
+    def fs_gdrive_open(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Open a file on Google Drive.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The open result for the file on Google Drive.
+        """
+        api_name = 'SYNO.FileStation.External.GoogleDrive'
+        return self._fs_call(api_name, 'open',
+                             post=True, **params)
+
+    def fs_favorite_replace_all(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Replace all the favorites.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The replace result for the favorites.
+        """
+        api_name = 'SYNO.FileStation.Favorite'
+        return self._fs_call(api_name, 'replace_all',
+                             post=True, **params)
+
+    def fs_form_upload_start(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Start a form upload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the form upload.
+        """
+        api_name = 'SYNO.FileStation.FormUpload'
+        return self._fs_call(api_name, 'start',
+                             post=True, **params)
+
+    def fs_form_upload_status(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the status of a form upload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of a form upload.
+        """
+        api_name = 'SYNO.FileStation.FormUpload'
+        return self._fs_call(api_name, 'status',
+                             post=False, **params)
+
+    def fs_form_upload_cancel(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Cancel a form upload.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The cancel result for the form upload.
+        """
+        api_name = 'SYNO.FileStation.FormUpload'
+        return self._fs_call(api_name, 'cancel',
+                             post=True, **params)
+
+    def fs_md5_stop(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Stop the MD5 calculation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the MD5 calculation.
+        """
+        api_name = 'SYNO.FileStation.MD5'
+        return self._fs_call(api_name, 'stop',
+                             post=True, **params)
+
+    def fs_notify_all(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Send a notification to all the users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the notification to all the users are sent.
+        """
+        api_name = 'SYNO.FileStation.Notify'
+        return self._fs_call(api_name, 'all',
+                             post=True, **params)
+
+    def fs_notify_one(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Send a notification to one user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the notification to one user.
+        """
+        api_name = 'SYNO.FileStation.Notify'
+        return self._fs_call(api_name, 'one',
+                             post=True, **params)
+
+    def fs_photo_upload(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Upload photos.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the photos.
+        """
+        api_name = 'SYNO.FileStation.PhotoUpload'
+        return self._fs_call(api_name, 'upload',
+                             post=True, **params)
+
+    def fs_search_clean(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Clear the search results.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The clear result for the search results.
+        """
+        api_name = 'SYNO.FileStation.Search'
+        return self._fs_call(api_name, 'clean',
+                             post=True, **params)
+
+    def fs_search_history_get(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the search history.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The search history under ``data`` (``history``, ``total``).
+        """
+        api_name = 'SYNO.FileStation.Search.History'
+        return self._fs_call(api_name, 'get',
+                             post=False, **params)
+
+    def fs_search_history_set(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Set the search history.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the search history.
+        """
+        api_name = 'SYNO.FileStation.Search.History'
+        return self._fs_call(api_name, 'set',
+                             post=True, **params)
+
+    def fs_search_history_delete(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Delete the search history.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the search history is deleted.
+        """
+        api_name = 'SYNO.FileStation.Search.History'
+        return self._fs_call(api_name, 'delete',
+                             post=True, **params)
+
+    def fs_settings_get(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Get the File Station settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The File Station settings under ``data``
+            (``allow_normal_disable_html``, ``bandwidth_enable``,
+            ``enable_list_usergrp``, ``enable_send_email_attachment``,
+            ``enable_sharing_custom_setting``, ``enable_view_google``,
+            ``enable_view_microsoft``, ``file_request_allow``,
+            ``file_request_group_privilege``, ``file_request_privilege``).
+        """
+        api_name = 'SYNO.FileStation.Settings'
+        return self._fs_call(api_name, 'get',
+                             post=False, **params)
+
+    def fs_settings_set(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Set the File Station settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the File Station settings.
+        """
+        api_name = 'SYNO.FileStation.Settings'
+        return self._fs_call(api_name, 'set',
+                             post=True, **params)
+
+    def fs_sharing_list_share_me(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        List the links shared with the current user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The links shared with the current user under ``data`` (``links``,
+            ``offset``, ``total``).
+        """
+        api_name = 'SYNO.FileStation.Sharing'
+        return self._fs_call(api_name, 'list_share_me',
+                             post=False, **params)
+
+    def fs_sharing_download(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Download a shared file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the shared file.
+        """
+        api_name = 'SYNO.FileStation.Sharing.Download'
+        return self._fs_call(api_name, 'download',
+                             post=False, **params)
+
+    def fs_snapshot_history(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get the snapshot history of a path.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The snapshot history of a path.
+        """
+        api_name = 'SYNO.FileStation.Snapshot'
+        return self._fs_call(api_name, 'history',
+                             post=False, **params)
+
+    def fs_snapshot_desc(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Get the snapshot description of a path.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The snapshot description of a path.
+        """
+        api_name = 'SYNO.FileStation.Snapshot'
+        return self._fs_call(api_name, 'desc',
+                             post=False, **params)
+
+    def fs_thumb_get(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Get the thumbnail of a file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The thumbnail of a file.
+        """
+        api_name = 'SYNO.FileStation.Thumb'
+        return self._fs_call(api_name, 'get',
+                             post=False, **params)
+
+    def fs_timeout_avoid(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Extend the session to avoid the timeout.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the session to avoid the timeout is extended.
+        """
+        api_name = 'SYNO.FileStation.Timeout'
+        return self._fs_call(api_name, 'avoid',
+                             post=True, **params)
+
+    def fs_uistring_getjs(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the UI strings as JavaScript.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The UI strings as JavaScript.
+        """
+        api_name = 'SYNO.FileStation.UIString'
+        return self._fs_call(api_name, 'getjs',
+                             post=False, **params)
+
+    def fs_user_grp_list_all(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the owners available for the items.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The owners available for the items under ``data`` (``owners``,
+            ``total``).
+        """
+        api_name = 'SYNO.FileStation.UserGrp'
+        return self._fs_call(api_name, 'list_all',
+                             post=False, **params)
+
+    def fs_user_grp_list_group(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        List the groups.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The groups under ``data`` (``groups``, ``total``).
+        """
+        api_name = 'SYNO.FileStation.UserGrp'
+        return self._fs_call(api_name, 'list_group',
+                             post=False, **params)
+
+    def fs_user_grp_list_user(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        List the users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The users under ``data`` (``total``, ``users``).
+        """
+        api_name = 'SYNO.FileStation.UserGrp'
+        return self._fs_call(api_name, 'list_user',
+                             post=False, **params)
+
+    def fs_worm_get_share_info(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get the WORM information of a shared folder.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The WORM information of a shared folder.
+        """
+        api_name = 'SYNO.FileStation.Worm'
+        return self._fs_call(api_name, 'get_share_info',
+                             post=False, **params)
+
+    def fs_worm_lock_start(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Start a WORM lock.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the WORM lock.
+        """
+        api_name = 'SYNO.FileStation.Worm.Lock'
+        return self._fs_call(api_name, 'start',
+                             post=True, **params)
+
+    def fs_worm_lock_status(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get the status of a WORM lock.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of a WORM lock.
+        """
+        api_name = 'SYNO.FileStation.Worm.Lock'
+        return self._fs_call(api_name, 'status',
+                             post=False, **params)
+
+    def fs_worm_lock_stop(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Stop a WORM lock.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the WORM lock.
+        """
+        api_name = 'SYNO.FileStation.Worm.Lock'
+        return self._fs_call(api_name, 'stop',
+                             post=True, **params)
