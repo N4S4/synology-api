@@ -1001,12 +1001,19 @@ class CoreNotification(base_api.BaseApi):
 
 class PersonalNotification(base_api.BaseApi):
     """
-    Personal notifications: configuration, devices,
-    events, filters, GDPR and push keys.
+    Personal notifications: settings, devices, events and push keys.
 
-    The namespace does not contain ``Core``: without ``application`` the API list
-    would stay empty and every method would raise KeyError. The constructor
-    sets the correct filter.
+    The namespace does not contain ``Core``: without ``application`` the API
+    list would stay empty and every method would raise KeyError. The
+    constructor sets the correct filter.
+
+    Parameters
+    ----------
+    *args
+        Positional arguments forwarded to ``BaseApi``.
+    **kwargs
+        Keyword arguments forwarded to ``BaseApi``. ``application`` defaults
+        to ``Personal.Notification``.
     """
 
     def __init__(self,
