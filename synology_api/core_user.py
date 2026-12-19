@@ -690,7 +690,7 @@ class User(base_api.BaseApi):
         Returns
         -------
         dict[str, object]
-            A dictionary containing a `SynoConfirmPWToken`, or an error message.
+            The confirmation result for the password of the current session.
 
         Examples
         --------
@@ -758,7 +758,7 @@ class PersonMailAccount(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.PersonMailAccount.Contacts``.
+            The contacts of the person mail account.
         """
         api_name = "SYNO.PersonMailAccount.Contacts"
         info = self.core_list[api_name]
@@ -776,7 +776,7 @@ class PersonMailAccount(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.PersonMailAccount.Mail``.
+            The clean result for the remote credential verifier.
         """
         api_name = "SYNO.PersonMailAccount.Mail"
         info = self.core_list[api_name]
@@ -794,7 +794,7 @@ class PersonMailAccount(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.PersonMailAccount.Mail``.
+            The send result for the email from the person mail account.
         """
         api_name = "SYNO.PersonMailAccount.Mail"
         info = self.core_list[api_name]
@@ -812,7 +812,7 @@ class PersonMailAccount(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.PersonMailAccount.Mail``.
+            The status of the person mail queue.
         """
         api_name = "SYNO.PersonMailAccount.Mail"
         info = self.core_list[api_name]
@@ -830,7 +830,7 @@ class PersonMailAccount(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.PersonMailAccount.Mail``.
+            The stop result for the person mail queue.
         """
         api_name = "SYNO.PersonMailAccount.Mail"
         info = self.core_list[api_name]
@@ -848,7 +848,7 @@ class PersonMailAccount(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.PersonMailAccount.Mail.Oauth``.
+            The configure result for Gmail as the person mail account.
         """
         api_name = "SYNO.PersonMailAccount.Mail.Oauth"
         info = self.core_list[api_name]
@@ -866,7 +866,7 @@ class PersonMailAccount(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.PersonMailAccount.Mail.Oauth``.
+            The configure result for Outlook as the person mail account.
         """
         api_name = "SYNO.PersonMailAccount.Mail.Oauth"
         info = self.core_list[api_name]
@@ -876,3 +876,859 @@ class PersonMailAccount(base_api.BaseApi):
             "version": 1,
         }
         return self.request_data(api_name, api_path, req_param)
+
+
+class PersonalProfile(base_api.BaseApi):
+    """
+    Personal profile: profile data and photos.
+
+    The namespace does not contain ``Core``: without ``application`` the API list
+    would stay empty and every method would raise KeyError.
+
+    Parameters
+    ----------
+    *args : object
+        Positional arguments forwarded to ``BaseApi``.
+    **kwargs : object
+        Keyword arguments forwarded to ``BaseApi``. ``application`` is forced
+        to ``Personal.Profile`` unless the caller sets it.
+    """
+
+    def __init__(self,
+                 *args,
+                 **kwargs,
+                 ) -> None:
+        """
+        Initialize the client with the right API list context.
+
+        Parameters
+        ----------
+        *args : object
+            Positional arguments forwarded to ``BaseApi``.
+        **kwargs : object
+            Keyword arguments forwarded to ``BaseApi``. ``application`` is
+            forced to ``Personal.Profile`` unless the caller sets it.
+        """
+        kwargs.setdefault('application', 'Personal.Profile')
+        super().__init__(*args, **kwargs)
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Personal.Profile.Photo``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer of the package namespace call after walking the versions
+            down.
+        """
+        info = self.core_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def profile_list(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        List the personal profiles.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal profiles.
+        """
+        api_name = 'SYNO.Personal.Profile'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def profile_get(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Get the personal profile.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal profile under ``data`` (``email``, ``emails``, ``id``,
+            ``isGuest``, ``nickName``, ``photo``, ``photoHash``,
+            ``preferredColor``, ``preferredLanguage``, ``timezone``).
+        """
+        api_name = 'SYNO.Personal.Profile'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def profile_set(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Set the personal profile.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the personal profile.
+        """
+        api_name = 'SYNO.Personal.Profile'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def profile_search(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Search the personal profiles.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The search results for personal profiles under ``data``
+            (``Resources``, ``schemas``, ``totalResults``).
+        """
+        api_name = 'SYNO.Personal.Profile'
+        return self._pkg_call(api_name, 'search',
+                              post=False, **params)
+
+    def photo_get(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Get the profile photo.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The profile photo.
+        """
+        api_name = 'SYNO.Personal.Profile.Photo'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def photo_get_encoded(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the profile photo encoded.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The profile photo encoded.
+        """
+        api_name = 'SYNO.Personal.Profile.Photo'
+        return self._pkg_call(api_name, 'get_encoded',
+                              post=False, **params)
+
+    def photo_upload(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Upload the profile photo.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the profile photo.
+        """
+        api_name = 'SYNO.Personal.Profile.Photo'
+        return self._pkg_call(api_name, 'upload',
+                              post=True, **params)
+
+    def photo_delete(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Delete the profile photo.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the profile photo is deleted.
+        """
+        api_name = 'SYNO.Personal.Profile.Photo'
+        return self._pkg_call(api_name, 'delete',
+                              post=True, **params)
+
+
+class PersonalMailAccount(base_api.BaseApi):
+    """
+    Personal mail account of the user: configuration, sending and contacts.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Personal.MailAccount.Mail``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer of the package namespace call after walking the versions
+            down.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def personal_mail_account_get(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get the personal mail account settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal mail account settings under ``data`` (``data``).
+        """
+        api_name = 'SYNO.Personal.MailAccount'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def personal_mail_account_set(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Set the personal mail account settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the personal mail account settings.
+        """
+        api_name = 'SYNO.Personal.MailAccount'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def personal_mail_account_update(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Update the personal mail account settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the personal mail account settings.
+        """
+        api_name = 'SYNO.Personal.MailAccount'
+        return self._pkg_call(api_name, 'update',
+                              post=True, **params)
+
+    def personal_mail_account_delete(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Delete the personal mail account.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the personal mail account.
+        """
+        api_name = 'SYNO.Personal.MailAccount'
+        return self._pkg_call(api_name, 'delete',
+                              post=True, **params)
+
+    def personal_mail_account_test(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Test the personal mail account connection.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The test result for the personal mail account connection.
+        """
+        api_name = 'SYNO.Personal.MailAccount'
+        return self._pkg_call(api_name, 'test',
+                              post=True, **params)
+
+    def personal_mail_contacts_list(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        List the contacts of the personal mail account.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The contacts of the personal mail account.
+        """
+        api_name = 'SYNO.Personal.MailAccount.Contacts'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def personal_mail_send(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Send a mail from the personal mail account.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the mail from the personal mail account.
+        """
+        api_name = 'SYNO.Personal.MailAccount.Mail'
+        return self._pkg_call(api_name, 'send',
+                              post=True, **params)
+
+    def personal_mail_status(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the status of the personal mail queue.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the personal mail queue.
+        """
+        api_name = 'SYNO.Personal.MailAccount.Mail'
+        return self._pkg_call(api_name, 'status',
+                              post=False, **params)
+
+    def personal_mail_stop(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Stop the personal mail queue.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the personal mail queue.
+        """
+        api_name = 'SYNO.Personal.MailAccount.Mail'
+        return self._pkg_call(api_name, 'stop',
+                              post=True, **params)
+
+    def personal_mail_clean(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Clean the personal mail queue.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the personal mail queue is cleaned.
+        """
+        api_name = 'SYNO.Personal.MailAccount.Mail'
+        return self._pkg_call(api_name, 'clean',
+                              post=True, **params)
+
+
+class PersonalApplication(base_api.BaseApi):
+    """
+    Personal applications of the user: list, order and log.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Personal.Application.Info``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer of the package namespace call after walking the versions
+            down.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def personal_application_info_get(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Get the personal application information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal application information under ``data``
+            (``applications``, ``total``).
+        """
+        api_name = 'SYNO.Personal.Application.Info'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def personal_application_info_setorder(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Set the order of the personal applications.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the order of the personal applications.
+        """
+        api_name = 'SYNO.Personal.Application.Info'
+        return self._pkg_call(api_name, 'setorder',
+                              post=True, **params)
+
+    def personal_application_info_get_autotest_log(self,
+                                                   **params: object,
+                                                   ) -> dict[str, object] | str:
+        """
+        Get the self-test log of the personal applications.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The self-test log of the personal applications under ``data``
+            (``log``).
+        """
+        api_name = 'SYNO.Personal.Application.Info'
+        return self._pkg_call(api_name, 'get_autotest_log',
+                              post=False, **params)
+
+    def personal_application_info_local_get(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Get the local personal application information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The local personal application information under ``data``
+            (``applications``, ``total``).
+        """
+        api_name = 'SYNO.Personal.Application.Info.Local'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+
+class CoreUserExtras(base_api.BaseApi):
+    """
+    Users: bulk import and export, state and file preparation.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Core.User``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer of the package namespace call after walking the versions
+            down.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def core_user_parse_user_list(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Parse a user list for import.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The parse result for the user list for import.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'parse_user_list',
+                              post=False, **params)
+
+    def core_user_import(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Import the users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The import result for the users.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'import',
+                              post=True, **params)
+
+    def core_user_import_status(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Get the status of the user import.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the user import.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'import_status',
+                              post=True, **params)
+
+    def core_user_import_stop(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Stop the user import.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the user import.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'import_stop',
+                              post=True, **params)
+
+    def core_user_export_prepare(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Prepare the user export.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The prepare result for the user export.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'export_prepare',
+                              post=True, **params)
+
+    def core_user_export_prepare_status(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Get the status of the export preparation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the export preparation.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'export_prepare_status',
+                              post=True, **params)
+
+    def core_user_export_prepare_stop(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Stop the export preparation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the export preparation is stopped.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'export_prepare_stop',
+                              post=True, **params)
+
+    def core_user_export(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Export the users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the users.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'export',
+                              post=True, **params)
+
+    def core_user_invite(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Invite the users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The invite result for the users.
+        """
+        api_name = 'SYNO.Core.User'
+        return self._pkg_call(api_name, 'invite',
+                              post=False, **params)
