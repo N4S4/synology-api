@@ -270,3 +270,423 @@ class Contacts(base_api.BaseApi):
         req_param.update(kwargs)
 
         return self.request_data(api_name, api_path, req_param)
+
+
+class ContactsAdmin(base_api.BaseApi):
+    """
+    Contacts: administration and sharing settings.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Contacts.AdminSetting``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the first namespace version that accepts the call.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def contacts_admin_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get the Contacts administration state.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The bound domain, the migration flag and the migration counters under ``data['migration']``.
+        """
+        api_name = 'SYNO.Contacts.AdminSetting'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def contacts_admin_set(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Set the Contacts administration settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the Contacts administration settings.
+        """
+        api_name = 'SYNO.Contacts.AdminSetting'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def contacts_admin_set_sharing(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Set the address book sharing settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the address book sharing settings.
+        """
+        api_name = 'SYNO.Contacts.AdminSetting'
+        return self._pkg_call(api_name, 'set_sharing',
+                              post=True, **params)
+
+    def contacts_admin_migrate(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Migrate the existing contacts.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the migration request is accepted.
+        """
+        api_name = 'SYNO.Contacts.AdminSetting'
+        return self._pkg_call(api_name, 'migrate',
+                              post=True, **params)
+
+
+class ContactsAddressbook(base_api.BaseApi):
+    """
+    Contacts: shared address book, import and export, members and permissions.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Contacts.Addressbook``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the first namespace version that accepts the call.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def contacts_addressbook_copy_member(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Copy a member into another address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The copy result for the address book member.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'copy_member',
+                              post=True, **params)
+
+    def contacts_addressbook_create(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Create an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'create',
+                              post=True, **params)
+
+    def contacts_addressbook_delete(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Delete an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'delete',
+                              post=True, **params)
+
+    def contacts_addressbook_export(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Export an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'export',
+                              post=True, **params)
+
+    def contacts_addressbook_get(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Get an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The requested address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def contacts_addressbook_import(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Import an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The import result for the address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'import',
+                              post=True, **params)
+
+    def contacts_addressbook_import_preview(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Preview an address book import.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The import preview for the address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'import_preview',
+                              post=True, **params)
+
+    def contacts_addressbook_list_principal(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        List the principals of an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The address book principals.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'list_principal',
+                              post=False, **params)
+
+    def contacts_addressbook_move_member(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Move a member to another address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The move result for the address book member.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'move_member',
+                              post=True, **params)
+
+    def contacts_addressbook_set(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Update an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def contacts_addressbook_set_addressbook_display(self,
+                                                     **params: object,
+                                                     ) -> dict[str, object] | str:
+        """
+        Set the display settings of an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the address book display settings.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'set_addressbook_display',
+                              post=True, **params)
+
+    def contacts_addressbook_share_addressbook(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Share an address book.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The sharing result for the address book.
+        """
+        api_name = 'SYNO.Contacts.Addressbook'
+        return self._pkg_call(api_name, 'share_addressbook',
+                              post=False, **params)
