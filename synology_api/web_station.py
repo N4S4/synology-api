@@ -42,7 +42,7 @@ class WebStation(BaseApi):
     """
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.Status — Status
+    # SYNO.WebStation.Status - Status
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_status(self) -> dict[str, object] | str:
@@ -69,7 +69,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.Default — Default Server
+    # SYNO.WebStation.Default - Default Server
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_default(self) -> dict[str, object] | str:
@@ -95,7 +95,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.HTTP.VHost — Virtual Hosts
+    # SYNO.WebStation.HTTP.VHost - Virtual Hosts
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_vhost_list(self) -> dict[str, object] | str:
@@ -122,7 +122,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.PHP — PHP Configuration
+    # SYNO.WebStation.PHP - PHP Configuration
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_php_info(self) -> dict[str, object] | str:
@@ -171,7 +171,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.Python — Python Configuration
+    # SYNO.WebStation.Python - Python Configuration
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_python_info(self) -> dict[str, object] | str:
@@ -219,7 +219,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.ErrorPage — Custom Error Pages
+    # SYNO.WebStation.ErrorPage - Custom Error Pages
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_error_page_list(self) -> dict[str, object] | str:
@@ -244,7 +244,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.WebService.Portal — Portals
+    # SYNO.WebStation.WebService.Portal - Portals
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_portal_list(self) -> dict[str, object] | str:
@@ -271,7 +271,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.WebService.Service — Services
+    # SYNO.WebStation.WebService.Service - Services
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_service_list(self) -> dict[str, object] | str:
@@ -296,7 +296,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.Package — Package Web Settings
+    # SYNO.WebStation.Package - Package Web Settings
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_package_list(self) -> dict[str, object] | str:
@@ -321,7 +321,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.Shortcut — URL Shortcuts
+    # SYNO.WebStation.Shortcut - URL Shortcuts
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_shortcut_list(self) -> dict[str, object] | str:
@@ -346,7 +346,7 @@ class WebStation(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.WebStation.Task — Background Tasks
+    # SYNO.WebStation.Task - Background Tasks
     # ═══════════════════════════════════════════════════════════════════════
 
     def ws_task_list(self) -> dict[str, object] | str:
@@ -369,3 +369,680 @@ class WebStation(BaseApi):
             info["path"],
             {"version": info["maxVersion"], "method": "list"},
         )
+
+
+class WebStationScriptLanguage(BaseApi):
+    """
+    Script language engines, installation and service state for Web Station.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a Web Station package namespace, trying older versions on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.WebStation.ScriptLanguage``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST instead of GET. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The decoded response from the requested namespace method.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def ws_script_list(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        List the installed script language engines.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The script language entries under ``data['scripts']``.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def ws_script_create(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Install a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the script language.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'create',
+                              post=True, **params)
+
+    def ws_script_update(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Update a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the script language.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'update',
+                              post=True, **params)
+
+    def ws_script_remove(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Remove a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the script language is removed.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'remove',
+                              post=True, **params)
+
+    def ws_script_start(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Start a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the script language is started.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'start',
+                              post=True, **params)
+
+    def ws_script_pause(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Pause a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the script language is paused.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'pause',
+                              post=True, **params)
+
+    def ws_script_rebuild(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Rebuild the environment of a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the environment is rebuilt.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'rebuild',
+                              post=True, **params)
+
+    def ws_script_upgrade(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Upgrade a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upgrade result for the script language.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'upgrade',
+                              post=True, **params)
+
+    def ws_script_restore(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Restore a script language engine.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The restore result for the script language.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage'
+        return self._pkg_call(api_name, 'restore',
+                              post=True, **params)
+
+    def ws_script_utils_get_version(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Get the script language utility version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The utility version result returned by DSM.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage.Utils'
+        return self._pkg_call(api_name, 'get_version',
+                              post=False, **params)
+
+    def ws_script_utils_get(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get the script language utility data.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The utility payload returned by the ``get`` method.
+        """
+        api_name = 'SYNO.WebStation.ScriptLanguage.Utils'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+
+class WebStationSites(BaseApi):
+    """
+    Web Station backups, portals, web services and portal logs.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a Web Station package namespace, trying older versions on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.WebStation.WebService.Portal``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST instead of GET. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The decoded response from the requested namespace method.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def ws_backup_list(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        List Web Station backup repositories.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The backup repositories under ``data['repositories']``.
+        """
+        api_name = 'SYNO.WebStation.Backup'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def ws_backup_get(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Get one Web Station backup repository.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The backup repository details for the requested ID.
+        """
+        api_name = 'SYNO.WebStation.Backup'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def ws_backup_export(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Export a Web Station backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the Web Station backup.
+        """
+        api_name = 'SYNO.WebStation.Backup'
+        return self._pkg_call(api_name, 'export',
+                              post=True, **params)
+
+    def ws_backup_remove(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Remove a Web Station backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the Web Station backup.
+        """
+        api_name = 'SYNO.WebStation.Backup'
+        return self._pkg_call(api_name, 'remove',
+                              post=True, **params)
+
+    def ws_portal_create(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Create a web service portal.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the web service portal.
+        """
+        api_name = 'SYNO.WebStation.WebService.Portal'
+        return self._pkg_call(api_name, 'create',
+                              post=True, **params)
+
+    def ws_portal_update(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Update a web service portal.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the web service portal.
+        """
+        api_name = 'SYNO.WebStation.WebService.Portal'
+        return self._pkg_call(api_name, 'update',
+                              post=True, **params)
+
+    def ws_portal_remove(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Remove a web service portal.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the portal is removed.
+        """
+        api_name = 'SYNO.WebStation.WebService.Portal'
+        return self._pkg_call(api_name, 'remove',
+                              post=True, **params)
+
+    def ws_portal_log_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the log of a web service portal.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The portal log entries for the requested portal.
+        """
+        api_name = 'SYNO.WebStation.WebService.Portal.Log'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def ws_portal_log_export(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Export the log of a web service portal.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the portal log.
+        """
+        api_name = 'SYNO.WebStation.WebService.Portal.Log'
+        return self._pkg_call(api_name, 'export',
+                              post=True, **params)
+
+    def ws_portal_log_remove(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Remove the log of a web service portal.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the portal log.
+        """
+        api_name = 'SYNO.WebStation.WebService.Portal.Log'
+        return self._pkg_call(api_name, 'remove',
+                              post=True, **params)
+
+    def ws_service_create(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Create a web service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the web service.
+        """
+        api_name = 'SYNO.WebStation.WebService.Service'
+        return self._pkg_call(api_name, 'create',
+                              post=True, **params)
+
+    def ws_service_update(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Update a web service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the web service.
+        """
+        api_name = 'SYNO.WebStation.WebService.Service'
+        return self._pkg_call(api_name, 'update',
+                              post=True, **params)
+
+    def ws_service_check(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Check a web service configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The check result for the web service configuration.
+        """
+        api_name = 'SYNO.WebStation.WebService.Service'
+        return self._pkg_call(api_name, 'check',
+                              post=True, **params)
+
+    def ws_service_remove(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Remove a web service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the web service is removed.
+        """
+        api_name = 'SYNO.WebStation.WebService.Service'
+        return self._pkg_call(api_name, 'remove',
+                              post=True, **params)
+
+
+class WebStationDocker(BaseApi):
+    """
+    Docker images used by Web Station services.
+
+    Uses the full API list (``gen_list``): the namespace does not contain
+    ``Core`` and would not be visible with the default filter.
+    """
+
+    def _rest_call(self,
+                   api_name: str,
+                   method: str,
+                   api_version: int,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a Web Station namespace at a fixed API version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.WebStation.Docker``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by the probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The decoded response for the requested namespace call.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def wsd_docker_hash(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Get the Docker image hash for a tag.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The image hash result for the requested Docker tag.
+        """
+        return self._rest_call('SYNO.WebStation.Docker', 'hash', 1,
+                               **params)
+
+    def wsd_docker_tags(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        List the Docker image tags.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Docker image tags under ``data['tags']`` and the ``network`` flag.
+        """
+        return self._rest_call('SYNO.WebStation.Docker', 'tags', 1,
+                               **params)
