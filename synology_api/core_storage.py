@@ -112,7 +112,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The start result for the disk firmware upgrade.
         """
         api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
         info = self.core_list[api_name]
@@ -187,7 +187,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the storage pool settings.
         """
         api_name = 'SYNO.Core.Storage.Pool'
         info = self.core_list[api_name]
@@ -263,7 +263,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the volume settings.
         """
         api_name = 'SYNO.Core.Storage.Volume'
         info = self.core_list[api_name]
@@ -333,7 +333,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The update result for the iSCSI LUN settings.
         """
         api_name = 'SYNO.Core.Storage.iSCSILUN'
         info = self.core_list[api_name]
@@ -347,7 +347,7 @@ class CoreStorage(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    # ─── SYNO.Storage.CGI — Storage Manager (gen_list only) ──────────────
+    # ─── SYNO.Storage.CGI - Storage Manager (gen_list only) ──────────────
 
     def storage_load_info(self) -> dict[str, object] | str:
         """
@@ -497,7 +497,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the quota for a volume.
         """
         api_name = 'SYNO.Core.Quota'
         info = self.core_list[api_name]
@@ -543,7 +543,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the recycle bin configuration.
         """
         api_name = 'SYNO.Core.RecycleBin'
         info = self.core_list[api_name]
@@ -568,7 +568,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The empty result for the recycle bin.
         """
         api_name = 'SYNO.Core.RecycleBin'
         info = self.core_list[api_name]
@@ -618,7 +618,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The save result for the per-user recycle bin configuration.
         """
         api_name = 'SYNO.Core.RecycleBin.User'
         info = self.core_list[api_name]
@@ -635,7 +635,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The check result for the storage quota usage.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -653,7 +653,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The run result for the dry-run (simulation) operation.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -671,7 +671,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The current schedule plan.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -689,7 +689,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The current operational status.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -707,7 +707,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The volume information.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -725,7 +725,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The trigger result for the data deduplication.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -743,7 +743,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The rescan result for the storage quota (version 2).
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -761,7 +761,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The save result for the space reclamation type.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -779,7 +779,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The save result for the or update the schedule plan.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -797,7 +797,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The configure result for the volume schedule.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -815,7 +815,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.BtrfsDedupe``.
+            The stop result for the current operation.
         """
         api_name = "SYNO.Storage.CGI.BtrfsDedupe"
         info = self.core_list[api_name]
@@ -833,7 +833,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Cache.Protection``.
+            The disable result for the passive cache protection mode.
         """
         api_name = "SYNO.Storage.CGI.Cache.Protection"
         info = self.core_list[api_name]
@@ -851,7 +851,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Cache.Protection``.
+            The enable result for the passive cache protection mode.
         """
         api_name = "SYNO.Storage.CGI.Cache.Protection"
         info = self.core_list[api_name]
@@ -869,7 +869,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Cache.Protection``.
+            The current configuration.
         """
         api_name = "SYNO.Storage.CGI.Cache.Protection"
         info = self.core_list[api_name]
@@ -887,7 +887,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Cache.Protection``.
+            The current operational status.
         """
         api_name = "SYNO.Storage.CGI.Cache.Protection"
         info = self.core_list[api_name]
@@ -905,7 +905,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Cache.Protection``.
+            The status of all items.
         """
         api_name = "SYNO.Storage.CGI.Cache.Protection"
         info = self.core_list[api_name]
@@ -923,7 +923,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Cache.Protection``.
+            The update result for the configuration.
         """
         api_name = "SYNO.Storage.CGI.Cache.Protection"
         info = self.core_list[api_name]
@@ -941,7 +941,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The start result for the data scrubbing operation.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -959,7 +959,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The start result for the disk scan operation.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -977,7 +977,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The ignore result for the data scrubbing operation.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -995,7 +995,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The check result for the if the storage is currently
+            building/rebuilding.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1013,7 +1014,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The check result for the if data scrubbing is currently running.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1031,7 +1032,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The or configure auto-reboot after rebuild.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1049,7 +1050,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The clear result for the file-system check prompt.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1067,7 +1068,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The clear result for the fsck scan prompt.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1085,7 +1086,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The clear result for the remap scan prompt.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1103,7 +1104,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            The clear result for the write-cache lost data scrubbing prompt.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1121,7 +1122,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Check``.
+            Whether an fsck scan prompt should be shown.
         """
         api_name = "SYNO.Storage.CGI.Check"
         info = self.core_list[api_name]
@@ -1139,7 +1140,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.DetectedPool``.
+            The assemble result for the detected storage pool.
         """
         api_name = "SYNO.Storage.CGI.DetectedPool"
         info = self.core_list[api_name]
@@ -1157,7 +1158,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.DetectedPool``.
+            The remove result for the component.
         """
         api_name = "SYNO.Storage.CGI.DetectedPool"
         info = self.core_list[api_name]
@@ -1175,7 +1176,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.DualEnclosure``.
+            The entries.
         """
         api_name = "SYNO.Storage.CGI.DualEnclosure"
         info = self.core_list[api_name]
@@ -1193,7 +1194,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The expansion unit firmware failure information.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1211,7 +1212,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The update result for the expansion unit firmware.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1229,7 +1230,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The cancel result for the expansion unit firmware update
+            notification.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1247,7 +1249,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The list of available expansion unit firmware updates.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1265,7 +1267,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The status of expansion unit firmware update.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1283,7 +1285,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The check result for the if the expansion unit is connected.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1301,7 +1303,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The enclosure information.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1319,7 +1321,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The SHA expansion unit firmware failure information.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1337,7 +1339,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The update result for the SHA expansion unit firmware.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1355,7 +1357,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The cancel result for the SHA expansion unit firmware update
+            notification.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1373,7 +1376,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The SHA expansion unit firmware updates available.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1391,7 +1394,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The SHA expansion unit firmware update status.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1409,7 +1412,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Enclosure``.
+            The check result for the if the SHA expansion unit is connected.
         """
         api_name = "SYNO.Storage.CGI.Enclosure"
         info = self.core_list[api_name]
@@ -1427,7 +1430,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The disable result for the offline volume operations.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1445,7 +1448,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The enable result for the feature.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1463,7 +1466,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The flash cache information.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1481,7 +1484,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The package result for the OAuth credentials for the mail account.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1499,7 +1502,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The repair result for the entity.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1517,7 +1520,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The reset result for the Taipei enclosure.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1535,7 +1538,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The save result for the auto-unlock key for the encryption vault.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1553,7 +1556,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The save result for the person mail account for the Mail Account
+            service.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1571,7 +1575,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The sync result for the data to the passive enclosure.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1589,7 +1593,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault``.
+            The verify result for the encryption vault password.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault"
         info = self.core_list[api_name]
@@ -1607,7 +1611,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault.UnlockMode``.
+            The enter result for the passwd.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault.UnlockMode"
         info = self.core_list[api_name]
@@ -1625,7 +1629,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault.UnlockMode``.
+            The passwd wrong record.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault.UnlockMode"
         info = self.core_list[api_name]
@@ -1643,7 +1647,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.EncryptionKeyVault.UnlockMode``.
+            The skip result for the passwd.
         """
         api_name = "SYNO.Storage.CGI.EncryptionKeyVault.UnlockMode"
         info = self.core_list[api_name]
@@ -1661,7 +1665,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The add result for the SSD drive to the flash cache.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1679,7 +1683,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The Security Advisor scan history.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1697,7 +1701,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The poll result for the for Security Advisor scan progress.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1715,7 +1719,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The start result for the Security Advisor security scan.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1733,7 +1737,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The stop result for the running Security Advisor scan.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1751,7 +1755,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The check result for the if a new user can be created.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1769,7 +1773,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The check result for the if deduplication space can be locked.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1787,7 +1791,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The check result for the pinned metadata and record size settings.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1805,7 +1809,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The check result for the system RAID configuration on the pool.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1823,7 +1827,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The check result for the if a volume abnormality prevents cache
+            creation.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1841,7 +1846,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The configure result for the DSM FindMe (QuickConnect) settings.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1859,7 +1864,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The run result for the feasibility check for pool creation.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1877,7 +1882,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The enable result for the flash cache.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1895,7 +1900,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The estimate result for the memory requirements for pool
+            operations.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1913,7 +1919,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The estimate result for the RAID size for a pool.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1931,7 +1937,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The check result for the if pool redundancy is degraded.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1949,7 +1955,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The remove result for the SSDs from a flash cache.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1967,7 +1973,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The cancel result for the volume removal operation.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -1985,7 +1991,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The repair result for the flash cache.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -2003,7 +2009,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The replace result for the SSDs in a flash cache.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -2021,7 +2027,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The shared SSD cache configuration.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -2039,7 +2045,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Flashcache``.
+            The save result for the shared SSD cache configuration.
         """
         api_name = "SYNO.Storage.CGI.Flashcache"
         info = self.core_list[api_name]
@@ -2057,7 +2063,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The check result for the deduplication background loop status.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2075,7 +2081,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The delete result for the encryption key from the vault.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2093,7 +2099,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The erase result for the data on spare disks.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2111,7 +2117,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The KMIP server configuration.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2129,7 +2135,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The encryption keys in the vault.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2147,7 +2153,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The hostname of the storage server.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2165,7 +2171,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The HA license version information.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2183,7 +2189,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The import result for the KMIP server certificate.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2201,7 +2207,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The import result for the KMIP server CA certificate.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2219,7 +2225,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The KMIP client certificates.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2237,7 +2243,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The remove result for the KMIP certificate.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2255,7 +2261,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The renew result for the KMIP certificate.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2273,7 +2279,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The configure result for the KMIP server settings.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2291,7 +2297,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The save result for the KMIP certificate.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2309,7 +2315,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The test result for the KMIP server connection.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2327,7 +2333,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.KMIP``.
+            The transfer result for the volume data to another location.
         """
         api_name = "SYNO.Storage.CGI.KMIP"
         info = self.core_list[api_name]
@@ -2345,7 +2351,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The cancel result for the ongoing data scrubbing operation.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2363,7 +2369,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The check result for the if a fast repair is possible on the pool.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2381,7 +2387,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The create result for the new storage pool on the NAS.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2399,7 +2405,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The data scrubbing status for the pool.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2417,7 +2423,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The run result for the plain data scrubbing operation (no dedupe).
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2435,7 +2441,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The deactivate result for the flash cache.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2448,12 +2454,13 @@ class CoreStorage(base_api.BaseApi):
 
     def pool_delete(self) -> dict:
         """
-        Delete an existing storage pool (destructive — all data lost).
+        Delete an existing storage pool (destructive - all data lost).
 
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The delete result for the existing storage pool (destructive - all
+            data lost).
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2471,7 +2478,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The edit result for the description of a user account.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2489,7 +2496,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The resources within a storage pool.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2507,7 +2514,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The estimate result for the resulting size after pool expansion.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2525,7 +2532,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The expand result for the storage pool by adding new disks.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2543,7 +2550,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The expand result for the pool using unallocated space.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2561,7 +2568,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The resume result for the interrupted SHR expansion.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2579,7 +2586,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The flash cache settings.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2597,7 +2604,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The check result for the if a detected disk has old RAID
+            information.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2615,7 +2623,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The migrate result for the storage pool to a different RAID type.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2633,7 +2641,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The pause result for the ongoing data scrubbing operation.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2651,7 +2659,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The check result for the if a pool can be safely deleted.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2669,7 +2677,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The re-assemble result for the pool from detected disks.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2687,7 +2695,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The remove result for the missing storage pool.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2705,7 +2713,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The remove result for the RAID superblock cache.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2723,7 +2731,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The repair result for the degraded storage pool.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2741,7 +2749,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The replace result for the failing disk in a storage pool with a
+            new one.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2759,7 +2768,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The configure result for the advanced storage pool settings.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2777,7 +2786,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Pool``.
+            The update result for the RAID superblock cache.
         """
         api_name = "SYNO.Storage.CGI.Pool"
         info = self.core_list[api_name]
@@ -2819,7 +2828,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The storage health information.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2837,7 +2846,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The latest online drive database info.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2855,7 +2864,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The S.M.A.R.T. information for all disks.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2873,7 +2882,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The entries.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2891,7 +2900,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The securely result for the erase a disk in the pool.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2909,7 +2918,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The S.M.A.R.T. warning settings.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2927,7 +2936,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The configure result for the S.M.A.R.T. warning settings.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2945,7 +2954,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Smart``.
+            The update result for the smartctl drive database.
         """
         api_name = "SYNO.Storage.CGI.Smart"
         info = self.core_list[api_name]
@@ -2963,7 +2972,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Spare.Conf``.
+            The detailed information.
         """
         api_name = "SYNO.Storage.CGI.Spare.Conf"
         info = self.core_list[api_name]
@@ -2981,7 +2990,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Spare.Conf``.
+            The save result for the spare disk configuration.
         """
         api_name = "SYNO.Storage.CGI.Spare.Conf"
         info = self.core_list[api_name]
@@ -2999,7 +3008,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.TaipeiEnclosure``.
+            The entries.
         """
         api_name = "SYNO.Storage.CGI.TaipeiEnclosure"
         info = self.core_list[api_name]
@@ -3017,7 +3026,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The cancel result for the volume data scrubbing.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3035,7 +3044,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The cancel result for the ongoing defragmentation operation.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3053,7 +3062,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The cancel result for the ongoing file-system scrubbing operation.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3071,7 +3080,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The change result for the encryption key vault recovery key.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3089,7 +3098,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The clean result for the DEK (Data Encryption Key) entries.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3107,7 +3116,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The convert result for the SHR to a storage pool.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3125,7 +3134,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The convert result for the SHR to a pool without adding drives.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3143,7 +3152,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The create result for the new volume on the NAS.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3161,7 +3170,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The create result for the volume on an existing pool.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3179,7 +3188,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The data scrubbing status for the volume.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3197,7 +3206,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The start result for the defragmentation operation.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3215,7 +3224,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The delete result for the existing volume (destructive).
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3233,7 +3242,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The deploy result for the unused disk space to a volume.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3251,7 +3260,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The disable result for the Btrfs space usage tracking.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3269,7 +3278,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The enable result for the Btrfs space usage tracking.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3287,7 +3296,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The resources in a volume.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3305,7 +3314,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The estimate result for the volume size after changes.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3323,7 +3332,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The expand result for the volume by adding disks.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3341,7 +3350,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The expand result for the child of the storage pool.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3359,7 +3368,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The expand result for the volume using unallocated space.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3377,7 +3386,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The resume result for the interrupted SHR volume expansion.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3395,7 +3404,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The export result for the encryption vault recovery key.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3413,7 +3422,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The fail result for the over to secondary enclosure while keeping
+            read-write.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3431,7 +3441,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The save result for the file-system info on pool metadata.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3449,7 +3459,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The update result for the file-system info on pool metadata.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3467,7 +3477,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The start result for the file-system scrubbing operation.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3485,7 +3495,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The dump/backup volume information for flash cache.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3503,7 +3513,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The encryption key vault recovery key.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3521,7 +3531,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The information about the vault recovery key.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3539,7 +3549,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The Btrfs deduplication space usage statistics.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3557,7 +3567,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The migrate result for the volume to a different configuration.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3575,7 +3585,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The next scheduled TRIM time for a volume.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3593,7 +3603,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The pause result for the volume data scrubbing.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3611,7 +3621,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The check result for the if a volume can be safely deleted.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3629,7 +3639,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The repair result for the degraded volume.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3647,7 +3657,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The save result for the DEK (Data Encryption Key) entry.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3665,7 +3675,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The configure result for the advanced volume settings.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3683,7 +3693,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The SSD TRIM configuration for the pool.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3701,7 +3711,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The save result for the SSD TRIM configuration for the pool.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3719,7 +3729,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The transfer result for the volume to read-write mode.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3737,7 +3747,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The unlock result for the encryption vault using the recovery key.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3755,7 +3765,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The unlock result for the encryption vault using a vault key.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3773,7 +3783,8 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The unlock result for the encryption vault using a vault password
+            key.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3791,7 +3802,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The volume extent size configuration.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3809,7 +3820,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume``.
+            The save result for the volume extent size configuration.
         """
         api_name = "SYNO.Storage.CGI.Volume"
         info = self.core_list[api_name]
@@ -3827,7 +3838,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume.Installer``.
+            The quick result for the create.
         """
         api_name = "SYNO.Storage.CGI.Volume.Installer"
         info = self.core_list[api_name]
@@ -3845,7 +3856,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume.Installer``.
+            The quick result for the create precheck.
         """
         api_name = "SYNO.Storage.CGI.Volume.Installer"
         info = self.core_list[api_name]
@@ -3863,7 +3874,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume.OfflineOp``.
+            The execute result for the pending offline volume operation.
         """
         api_name = "SYNO.Storage.CGI.Volume.OfflineOp"
         info = self.core_list[api_name]
@@ -3881,7 +3892,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume.OfflineOp``.
+            The pre result for the estimate.
         """
         api_name = "SYNO.Storage.CGI.Volume.OfflineOp"
         info = self.core_list[api_name]
@@ -3899,7 +3910,7 @@ class CoreStorage(base_api.BaseApi):
         Returns
         -------
         dict
-            API response from ``SYNO.Storage.CGI.Volume.OfflineOp``.
+            The stop result for the current operation.
         """
         api_name = "SYNO.Storage.CGI.Volume.OfflineOp"
         info = self.core_list[api_name]
@@ -3909,3 +3920,1602 @@ class CoreStorage(base_api.BaseApi):
             "version": 1,
         }
         return self.request_data(api_name, api_path, req_param)
+
+
+class StorageDiskExtras(base_api.BaseApi):
+    """
+    Storage: disks, SMART and performance tests, firmware, volume state and system repair.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Core.Storage.Disk.FWUpgrade``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The call result for the package namespace, walking the versions
+            down on error 103.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def sd_disk_get_smart_info(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get the SMART information of a disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The SMART information of a disk.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_smart_info',
+                              post=False, **params)
+
+    def sd_disk_do_smart_test(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Start a SMART test on a disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the SMART test on a disk.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'do_smart_test',
+                              post=True, **params)
+
+    def sd_disk_get_smart_test_log(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Get the SMART test log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The SMART test log.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_smart_test_log',
+                              post=False, **params)
+
+    def sd_disk_do_performance_test(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Start a performance test on a disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the performance test on a disk.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'do_performance_test',
+                              post=True, **params)
+
+    def sd_disk_stop_performance_test(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Stop the performance test.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the performance test.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'stop_performance_test',
+                              post=True, **params)
+
+    def sd_disk_get_performance_test_status(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Get the status of the performance test.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the performance test.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_performance_test_status',
+                              post=False, **params)
+
+    def sd_disk_get_performance_test_log(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Get the performance test log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The performance test log.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_performance_test_log',
+                              post=False, **params)
+
+    def sd_disk_get_performance_test_info(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Get the performance test information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The performance test information.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_performance_test_info',
+                              post=False, **params)
+
+    def sd_disk_do_adv_test(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Start an advanced test on a disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the advanced test on a disk.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'do_adv_test',
+                              post=True, **params)
+
+    def sd_disk_get_adv_test_log(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Get the advanced test log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The advanced test log.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_adv_test_log',
+                              post=False, **params)
+
+    def sd_disk_export_test_log(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Export the test log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the test log.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'export_test_log',
+                              post=True, **params)
+
+    def sd_disk_export_test_log_content(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Export the content of the test log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the content of the test log.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'export_test_log_content',
+                              post=True, **params)
+
+    def sd_disk_get_synoblock(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the SynoBlock information of the disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The SynoBlock information of the disk.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_synoblock',
+                              post=False, **params)
+
+    def sd_disk_get_disk_led_status(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Get the disk LED status.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disk LED status.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_disk_led_status',
+                              post=False, **params)
+
+    def sd_disk_set_disk_led_status(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Set the disk LED status.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the disk LED status.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'set_disk_led_status',
+                              post=True, **params)
+
+    def sd_disk_test_deactivate_disk(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Test the deactivation of a disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The test result for the deactivation of a disk.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'test_deactivate_disk',
+                              post=False, **params)
+
+    def sd_disk_deactivate_disk(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Deactivate a disk.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The deactivate result for the disk.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'deactivate_disk',
+                              post=False, **params)
+
+    def sd_disk_wcache_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get the write cache settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The write cache settings under ``data`` (``wcache_en``).
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'wcache_get',
+                              post=False, **params)
+
+    def sd_disk_wcache_set(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Set the write cache settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the write cache settings.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'wcache_set',
+                              post=False, **params)
+
+    def sd_disk_disk_test_log_get(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get the disk test log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disk test log.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'disk_test_log_get',
+                              post=False, **params)
+
+    def sd_disk_disk_health_prediction_log_get(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Get the disk health prediction log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disk health prediction log.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'disk_health_prediction_log_get',
+                              post=False, **params)
+
+    def sd_disk_get_wdda_test_result(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Get the result of the WDDA test.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of the WDDA test.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_wdda_test_result',
+                              post=False, **params)
+
+    def sd_disk_disk_partition_rescan(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Rescan the disk partitions.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the disk partitions are rescaned.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'disk_partition_rescan',
+                              post=False, **params)
+
+    def sd_disk_disks_info_get(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get the disk information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disk information.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'disks_info_get',
+                              post=False, **params)
+
+    def sd_disk_upload_offlinekit(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Upload the offline kit.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the offline kit.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'upload_offlinekit',
+                              post=True, **params)
+
+    def sd_disk_get_offlinekit_ver(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Get the offline kit version.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The offline kit version under ``data`` (``ver``).
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'get_offlinekit_ver',
+                              post=False, **params)
+
+    def sd_disk_list_detail(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        List the disks in detail.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disks in detail under ``data`` (``disks``).
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'list_detail',
+                              post=False, **params)
+
+    def sd_disk_load_local_info(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Load the local disk information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The local disk information.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'load_local_info',
+                              post=True, **params)
+
+    def sd_disk_load_info(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Load the disk information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disk information.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'load_info',
+                              post=True, **params)
+
+    def sd_disk_emit_info(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Emit the disk information.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The emit result for the disk information.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'emit_info',
+                              post=False, **params)
+
+    def sd_disk_control_local_sofs_daemon(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Control the local SoFS daemon.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The control result for the local SoFS daemon.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'control_local_sofs_daemon',
+                              post=False, **params)
+
+    def sd_disk_control_sofs_daemon(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Control the SoFS daemon.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The control result for the SoFS daemon.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'control_sofs_daemon',
+                              post=False, **params)
+
+    def sd_disk_health_report_get(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get the disk health report.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The disk health report under ``data`` (``content``,
+            ``err_disk_cnt``).
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'health_report_get',
+                              post=False, **params)
+
+    def sd_disk_health_record_update(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Update the disk health record.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the disk health record is updated.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'health_record_update',
+                              post=False, **params)
+
+    def sd_disk_check_ui_open(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Check whether the disk UI is open.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether the disk UI is open.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'check_ui_open',
+                              post=False, **params)
+
+    def sd_disk_reset_metadata(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Reset the disk metadata.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The reset result for the disk metadata.
+        """
+        api_name = 'SYNO.Core.Storage.Disk'
+        return self._pkg_call(api_name, 'reset_metadata',
+                              post=True, **params)
+
+    def sd_fw_list_drive(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        List the drives available for the firmware upgrade.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The drives available for the firmware upgrade under ``data``
+            (``access_network``, ``drives``).
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'list_drive',
+                              post=False, **params)
+
+    def sd_fw_list_drive_group(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        List the drive groups.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The drive groups.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'list_drive_group',
+                              post=False, **params)
+
+    def sd_fw_prepare(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Prepare the firmware upgrade.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The prepare result for the firmware upgrade.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'prepare',
+                              post=True, **params)
+
+    def sd_fw_get_latest_auto_upgrade_result(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Get the latest automatic upgrade result.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The latest automatic upgrade result.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'get_latest_auto_upgrade_result',
+                              post=False, **params)
+
+    def sd_fw_prepare_group(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Prepare the firmware upgrade of a group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The prepare result for the firmware upgrade of a group.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'prepare_group',
+                              post=True, **params)
+
+    def sd_fw_get_upgrade_method(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Get the upgrade method.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upgrade method.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'get_upgrade_method',
+                              post=False, **params)
+
+    def sd_fw_start_upgrade(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Start the firmware upgrade.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the firmware upgrade is started.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'start_upgrade',
+                              post=True, **params)
+
+    def sd_fw_get_firm_path(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get the firmware path.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The firmware path.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'get_firm_path',
+                              post=False, **params)
+
+    def sd_fw_upgrade(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Upgrade the firmware.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upgrade result for the firmware.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'upgrade',
+                              post=False, **params)
+
+    def sd_fw_defer_upgrade(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Defer the firmware upgrade.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the firmware upgrade is defered.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'defer_upgrade',
+                              post=False, **params)
+
+    def sd_fw_poll(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Poll the firmware upgrade.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The poll result for the firmware upgrade.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'poll',
+                              post=False, **params)
+
+    def sd_fw_check_continue(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Check whether the upgrade can continue.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether the upgrade can continue.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'check_continue',
+                              post=False, **params)
+
+    def sd_fw_get_summary(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the firmware upgrade summary.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The firmware upgrade summary.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'get_summary',
+                              post=False, **params)
+
+    def sd_fw_cancel_send_notification(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Cancel the upgrade notification.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The cancel result for the upgrade notification.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'cancel_send_notification',
+                              post=True, **params)
+
+    def sd_fw_cancel_auto_launch(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Cancel the automatic launch.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The cancel result for the automatic launch.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'cancel_auto_launch',
+                              post=True, **params)
+
+    def sd_fw_send_notification(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Send the upgrade notification.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the upgrade notification.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'send_notification',
+                              post=True, **params)
+
+    def sd_fw_send_notification_group(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Send the upgrade notification of a group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the upgrade notification of a group.
+        """
+        api_name = 'SYNO.Core.Storage.Disk.FWUpgrade'
+        return self._pkg_call(api_name, 'send_notification_group',
+                              post=True, **params)
+
+    def sd_cgi_load_bad_disks(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Load the list of bad disks.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The list of bad disks under ``data`` (``not_compatible``,
+            ``unhealthy``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'load_bad_disks',
+                              post=True, **params)
+
+    def sd_cgi_login_check(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Check the storage login.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The check result for the storage login.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'login_check',
+                              post=False, **params)
+
+    def sd_cgi_repair_sys_partition(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Repair the system partition.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The repair result for the system partition.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'repair_sys_partition',
+                              post=True, **params)
+
+    def sd_cgi_repair_system_partition(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Repair a system partition.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The repair result for the system partition.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'repair_system_partition',
+                              post=True, **params)
+
+    def sd_cgi_repair_system_partition_list(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        List the system partitions to repair.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The system partitions to repair.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'repair_system_partition_list',
+                              post=True, **params)
+
+    def sd_cgi_repair_rootbackup(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Repair the root backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The repair result for the root backup.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'repair_rootbackup',
+                              post=True, **params)
+
+    def sd_cgi_set_schedule_plan(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Set the schedule plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the schedule plan.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'set_schedule_plan',
+                              post=True, **params)
+
+    def sd_cgi_get_schedule_plan(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Get the schedule plan.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The schedule plan under ``data`` (``schedule``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_schedule_plan',
+                              post=False, **params)
+
+    def sd_cgi_set_resync_speed(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Set the resync speed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the resync speed.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'set_resync_speed',
+                              post=True, **params)
+
+    def sd_cgi_get_resync_speed(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Get the resync speed.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The resync speed under ``data`` (``speed_max``, ``speed_min``,
+            ``speed_option``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_resync_speed',
+                              post=False, **params)
+
+    def sd_cgi_set_data_scrubbing_schedule(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Set the data scrubbing schedule.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the data scrubbing schedule.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'set_data_scrubbing_schedule',
+                              post=True, **params)
+
+    def sd_cgi_set_data_scrubbing_schedule_status(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Set the status of the data scrubbing schedule.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the status of the data scrubbing schedule.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'set_data_scrubbing_schedule_status',
+                              post=True, **params)
+
+    def sd_cgi_set_fast_repair_config(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Set the fast repair configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the fast repair configuration.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'set_fast_repair_config',
+                              post=True, **params)
+
+    def sd_cgi_get_fast_repair_config(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Get the fast repair configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The fast repair configuration under ``data``
+            (``is_auto_scrubbing_enable``, ``is_fast_repair_enable``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_fast_repair_config',
+                              post=False, **params)
+
+    def sd_cgi_set_auto_repair_config(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Set the auto repair configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the auto repair configuration.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'set_auto_repair_config',
+                              post=True, **params)
+
+    def sd_cgi_get_auto_repair_config(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Get the auto repair configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The auto repair configuration under ``data`` (``enable``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_auto_repair_config',
+                              post=False, **params)
+
+    def sd_cgi_get_sche_task_list(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Get the scheduled task list.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The scheduled task list under ``data`` (``data_scrubbing``,
+            ``iron_wolf``, ``smart``, ``ssd_trim``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_sche_task_list',
+                              post=False, **params)
+
+    def sd_cgi_reload_raid_config(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Reload the RAID configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the RAID configuration is reloaded.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'reload_raid_config',
+                              post=False, **params)
+
+    def sd_cgi_get_space_reclaim_status(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Get the space reclaim status.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The space reclaim status under ``data`` (``delay_end_time``,
+            ``force_enable``, ``num_subvolume_remain``, ``state``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_space_reclaim_status',
+                              post=False, **params)
+
+    def sd_cgi_get_space_reclaim_schedule(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Get the space reclaim schedule.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The space reclaim schedule under ``data`` (``delay_end_time``,
+            ``run_time_option``, ``schedule_table``).
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_space_reclaim_schedule',
+                              post=False, **params)
+
+    def sd_cgi_set_space_reclaim_schedule(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Set the space reclaim schedule.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the space reclaim schedule.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'set_space_reclaim_schedule',
+                              post=True, **params)
+
+    def sd_cgi_delay_space_reclaim(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Delay the space reclaim.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delay result for the space reclaim.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'delay_space_reclaim',
+                              post=False, **params)
+
+    def sd_cgi_delete_space_reclaim_background_task(self,
+                                                    **params: object,
+                                                    ) -> dict[str, object] | str:
+        """
+        Delete the space reclaim background task.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the space reclaim background task is deleted.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'delete_space_reclaim_background_task',
+                              post=True, **params)
+
+    def sd_cgi_get_mib_collector_result(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Get the result of the MIB collector.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of the MIB collector.
+        """
+        api_name = 'SYNO.Storage.CGI.Storage'
+        return self._pkg_call(api_name, 'get_mib_collector_result',
+                              post=False, **params)
