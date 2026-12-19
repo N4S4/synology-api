@@ -997,3 +997,603 @@ class CoreNotification(base_api.BaseApi):
             "version": 2,
         }
         return self.request_data(api_name, api_path, req_param)
+
+
+class PersonalNotification(base_api.BaseApi):
+    """
+    Personal notifications: configuration, devices,
+    events, filters, GDPR and push keys.
+
+    The namespace does not contain ``Core``: without ``application`` the API list
+    would stay empty and every method would raise KeyError. The constructor
+    sets the correct filter.
+    """
+
+    def __init__(self,
+                 *args,
+                 **kwargs,
+                 ) -> None:
+        """
+        Initialize the personal notification client.
+
+        Parameters
+        ----------
+        *args : Any
+            Positional arguments forwarded to ``BaseApi``.
+        **kwargs : Any
+            Keyword arguments forwarded to ``BaseApi``. ``application``
+            defaults to ``Personal.Notification``.
+        """
+        kwargs.setdefault('application', 'Personal.Notification')
+        super().__init__(*args, **kwargs)
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Personal.Notification.Event``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the first namespace version that accepts the call.
+        """
+        info = self.core_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def conf_get(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Get the personal notification configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal notification configuration.
+        """
+        api_name = 'SYNO.Personal.Notification.Conf'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def conf_set(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Set the personal notification configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the personal notification configuration.
+        """
+        api_name = 'SYNO.Personal.Notification.Conf'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def device_list(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        List the paired notification devices.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The paired devices under ``data['list']`` and the total in ``data['count']``.
+        """
+        api_name = 'SYNO.Personal.Notification.Device'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def device_unpair(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Unpair a notification device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The unpair result for the notification device.
+        """
+        api_name = 'SYNO.Personal.Notification.Device'
+        return self._pkg_call(api_name, 'unpair',
+                              post=True, **params)
+
+    def event_list(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        List the personal notification events.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal notification events.
+        """
+        api_name = 'SYNO.Personal.Notification.Event'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def event_get(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Get a personal notification event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The requested notification event.
+        """
+        api_name = 'SYNO.Personal.Notification.Event'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def event_delete(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Delete a personal notification event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the notification event.
+        """
+        api_name = 'SYNO.Personal.Notification.Event'
+        return self._pkg_call(api_name, 'delete',
+                              post=True, **params)
+
+    def event_send(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Send a personal notification event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the notification event.
+        """
+        api_name = 'SYNO.Personal.Notification.Event'
+        return self._pkg_call(api_name, 'send',
+                              post=True, **params)
+
+    def filter_list(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        List the personal notification filters.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal notification filters.
+        """
+        api_name = 'SYNO.Personal.Notification.Filter'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def filter_set(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Set the personal notification filters.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the notification filters.
+        """
+        api_name = 'SYNO.Personal.Notification.Filter'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def gdpr_get(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Get the GDPR notice state.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether the GDPR notice was read and its version.
+        """
+        api_name = 'SYNO.Personal.Notification.GDPR'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def gdpr_set(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Set the GDPR notice state.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the GDPR notice.
+        """
+        api_name = 'SYNO.Personal.Notification.GDPR'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def identifier_get(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Get the personal notification identifier.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The notification identifier under ``data['id']``.
+        """
+        api_name = 'SYNO.Personal.Notification.Identifier'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def mobile_stat(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Get the mobile notification statistics.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The mobile notification statistics.
+        """
+        api_name = 'SYNO.Personal.Notification.Mobile'
+        return self._pkg_call(api_name, 'stat',
+                              post=False, **params)
+
+    def mobile_pair(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Pair a mobile device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The pairing result for the mobile device.
+        """
+        api_name = 'SYNO.Personal.Notification.Mobile'
+        return self._pkg_call(api_name, 'pair',
+                              post=True, **params)
+
+    def mobile_unpair(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Unpair a mobile device.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the mobile device is unpaired.
+        """
+        api_name = 'SYNO.Personal.Notification.Mobile'
+        return self._pkg_call(api_name, 'unpair',
+                              post=True, **params)
+
+    def settings_get(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Get the personal notification settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal notification settings.
+        """
+        api_name = 'SYNO.Personal.Notification.Settings'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def settings_set(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Set the personal notification settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The update result for the personal notification settings.
+        """
+        api_name = 'SYNO.Personal.Notification.Settings'
+        return self._pkg_call(api_name, 'set',
+                              post=True, **params)
+
+    def settings_setup(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Set up the personal notification service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the notification service is set up.
+        """
+        api_name = 'SYNO.Personal.Notification.Settings'
+        return self._pkg_call(api_name, 'setup',
+                              post=True, **params)
+
+    def token_get(self,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Get the personal notification token.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The personal notification token.
+        """
+        api_name = 'SYNO.Personal.Notification.Token'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+    def vapid_public_key_get(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the VAPID public key.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The VAPID public key under ``data['public_key']``.
+        """
+        api_name = 'SYNO.Personal.Notification.VapidPublicKey'
+        return self._pkg_call(api_name, 'get',
+                              post=False, **params)
+
+
+class NotificationCenterMessage(base_api.BaseApi):
+    """
+    Notification center: messages, deletion and export.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.NotificationCenter.Message``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the first namespace version that accepts the call.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def notification_center_message_list(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        List the notification center messages.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The messages under ``data['objects']`` with ``count``, ``offset`` and ``total``.
+        """
+        api_name = 'SYNO.NotificationCenter.Message'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def notification_center_message_delete(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Delete notification center messages.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the notification center messages.
+        """
+        api_name = 'SYNO.NotificationCenter.Message'
+        return self._pkg_call(api_name, 'delete',
+                              post=True, **params)
+
+    def notification_center_message_export(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Export the notification center messages.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the notification center messages.
+        """
+        api_name = 'SYNO.NotificationCenter.Message'
+        return self._pkg_call(api_name, 'export',
+                              post=True, **params)
