@@ -5,7 +5,7 @@ Wraps the SYNO.Cal.* APIs documented in the Synology Calendar API Guide.
 Requires Synology Calendar 2.5.0+ installed and initialised on the target NAS.
 
 Calendar must be opened at least once via the DSM UI before the APIs
-will work — the database tables are created on first launch. Until then,
+will work - the database tables are created on first launch. Until then,
 most endpoints return error 9006 (database operation error).
 
 API endpoints
@@ -30,6 +30,36 @@ from typing import Any
 from synology_api.base_api import BaseApi
 
 
+def _prepare_calendar_payload(req: dict[str, Any]) -> None:
+    """
+    Convert JSON-encoded string values into Python objects in place.
+
+    Calendar methods still build payloads with ``json.dumps`` for lists and
+    dictionaries.  The JSON request transport serialises values itself, so
+    those strings must be decoded first to avoid double encoding.
+
+    Parameters
+    ----------
+    req : dict[str, Any]
+        Request payload dictionary to normalise in place.
+
+    Returns
+    -------
+    None
+        No value returned; the payload is updated in place.
+    """
+    for key, value in req.items():
+        if key in ("version", "method"):
+            continue
+        if isinstance(value, str):
+            stripped = value.strip()
+            if stripped.startswith(("[", "{")):
+                try:
+                    req[key] = json.loads(stripped)
+                except ValueError:
+                    continue
+
+
 class Calendar(BaseApi):
     """
     Synology Calendar API client.
@@ -41,42 +71,37 @@ class Calendar(BaseApi):
     """
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.Cal.Cal — Calendar / Task List CRUD
+    # SYNO.Cal.Cal - Calendar / Task List CRUD
     # ═══════════════════════════════════════════════════════════════════════
 
     def _cal_request(
         self, api_name: str, req: dict[str, Any]
     ) -> dict[str, object] | str:
         """
-        Wrap Calendar API request with double-quoted string values.
+        Send a Calendar API request in the JSON request format.
 
-        Calendar 3.x requires string parameter values to be wrapped in
-        double quotes (e.g. ``"value"``) while booleans, integers, and
-        JSON arrays/objects are sent as-is.  This helper applies the
-        quoting convention and delegates to :meth:`request_data`.
+        All ``SYNO.Cal.*`` namespaces declare ``requestFormat: JSON`` in
+        ``SYNO.API.Info``. This helper normalises JSON-encoded list and dictionary
+        values and delegates to :meth:`request_webapi_data`, which serialises each
+        parameter and uses the session cookie.
 
         Parameters
         ----------
         api_name : str
             API key as registered in ``gen_list`` (e.g. ``"SYNO.Cal.Cal"``).
         req : dict[str, Any]
-            Request payload dictionary.
+            Request payload with ``version``, ``method`` and method parameters.
 
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The decoded response returned for the Calendar API call.
         """
-        for key, value in req.items():
-            if key in ("version", "method"):
-                continue
-            if isinstance(value, str):
-                if value.startswith("[") or value.startswith("{"):
-                    continue
-                if not (value.startswith('"') and value.endswith('"')):
-                    req[key] = f'"{value}"'
+        _prepare_calendar_payload(req)
         info = self.gen_list[api_name]
-        return self.request_data(api_name, info["path"], req)
+        return self.session.request_webapi_data(
+            api_name, info["path"], req, method="post"
+        )
 
     def cal_create(
         self,
@@ -330,7 +355,7 @@ class Calendar(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.Cal.Event — Event CRUD
+    # SYNO.Cal.Event - Event CRUD
     # ═══════════════════════════════════════════════════════════════════════
 
     def event_create(
@@ -713,7 +738,7 @@ class Calendar(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.Cal.Todo — Task CRUD
+    # SYNO.Cal.Todo - Task CRUD
     # ═══════════════════════════════════════════════════════════════════════
 
     def todo_create(
@@ -991,7 +1016,7 @@ class Calendar(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.Cal.Setting — User Settings
+    # SYNO.Cal.Setting - User Settings
     # ═══════════════════════════════════════════════════════════════════════
 
     def setting_get(self) -> dict[str, object] | str:
@@ -1108,7 +1133,7 @@ class Calendar(BaseApi):
         return self._cal_request(api_name, req)
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.Cal.Timezone — Timezone Listing
+    # SYNO.Cal.Timezone - Timezone Listing
     # ═══════════════════════════════════════════════════════════════════════
 
     def timezone_list(self) -> dict[str, object] | str:
@@ -1132,7 +1157,7 @@ class Calendar(BaseApi):
         )
 
     # ═══════════════════════════════════════════════════════════════════════
-    # SYNO.Cal.Contact — Invitee Listing
+    # SYNO.Cal.Contact - Invitee Listing
     # ═══════════════════════════════════════════════════════════════════════
 
     def contact_list(
@@ -1167,20 +1192,27 @@ class Calendar(BaseApi):
             },
         )
 
-    def proxy_cal_list(self) -> dict[str, object] | str:
+    def proxy_cal_list(
+        self, auth_id: str | None = None
+    ) -> dict[str, object] | str:
         """
-        List calendars exposed through the proxy (read-only).
+        List the calendars exposed through a foreign calendar proxy.
+
+        Parameters
+        ----------
+        auth_id : str, optional
+            Foreign calendar authentication ID returned by :meth:`auth_foreign_list`.
 
         Returns
         -------
         dict[str, object] or str
-            Proxy calendar list or error message.
+            The calendars exposed under the given authentication entry.
         """
         api_name = "SYNO.Cal.Proxy"
-        info = self.gen_list[api_name]
-        return self._cal_request(
-            api_name, {"version": info["maxVersion"], "method": "cal_list"}
-        )
+        req: dict[str, Any] = {"version": 1, "method": "cal_list"}
+        if auth_id is not None:
+            req["auth_id"] = auth_id
+        return self._cal_request(api_name, req)
 
     def proxy_get_config(self) -> dict[str, object] | str:
         """
@@ -1207,9 +1239,8 @@ class Calendar(BaseApi):
             Proxy task list or error message.
         """
         api_name = "SYNO.Cal.Proxy"
-        info = self.gen_list[api_name]
         return self._cal_request(
-            api_name, {"version": info["maxVersion"], "method": "task_list"}
+            api_name, {"version": 1, "method": "task_list"}
         )
 
     def auth_foreign_list(self) -> dict[str, object] | str:
@@ -1242,17 +1273,714 @@ class Calendar(BaseApi):
             api_name, {"version": info["maxVersion"], "method": "list"}
         )
 
-    def sharing_get(self) -> dict[str, object] | str:
+    def sharing_get(self, cal_id: str) -> dict[str, object] | str:
         """
-        Get calendar sharing settings (read-only).
+        Get calendar sharing settings.
+
+        Parameters
+        ----------
+        cal_id : str
+            Calendar ID, e.g. ``"/admin/home/"``.
 
         Returns
         -------
         dict[str, object] or str
-            Sharing settings or error message.
+            Sharing settings keyed by calendar ID and user or group lists.
         """
         api_name = "SYNO.Cal.Sharing"
-        info = self.gen_list[api_name]
         return self._cal_request(
-            api_name, {"version": info["maxVersion"], "method": "get"}
+            api_name,
+            {"version": 1, "method": "get", "cal_id": cal_id},
         )
+
+
+class CalendarSync(BaseApi):
+    """
+    User sync state and invite-mail tokens for Synology Calendar.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a Calendar package namespace, trying older versions on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Cal.SyncUser``.
+        method : str
+            Method name.
+        post : bool, optional
+            Kept for call-site compatibility; Calendar JSON requests are always sent
+            as POST.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The decoded response from the requested namespace method.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            _prepare_calendar_payload(req_param)
+            try:
+                return self.session.request_webapi_data(
+                    api_name, info['path'], req_param, method="post")
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def cal_sync_user_sync(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Run a calendar user sync.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the sync request is accepted.
+        """
+        api_name = 'SYNO.Cal.SyncUser'
+        return self._pkg_call(api_name, 'sync',
+                              post=True, **params)
+
+    def cal_sync_user_whoami(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Return the Calendar sync user name.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The current username under ``data['username']``.
+        """
+        api_name = 'SYNO.Cal.SyncUser'
+        return self._pkg_call(api_name, 'whoami',
+                              post=False, **params)
+
+    def cal_sync_user_convert_fake_email(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Convert the user fake email address.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the conversion request is accepted.
+        """
+        api_name = 'SYNO.Cal.SyncUser'
+        return self._pkg_call(api_name, 'convert_fake_email',
+                              post=True, **params)
+
+    def cal_sync_user_check_convert_fake_email_status(self,
+                                                      **params: object,
+                                                      ) -> dict[str, object] | str:
+        """
+        Check the fake email conversion status.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The conversion status under ``data['status']``.
+        """
+        api_name = 'SYNO.Cal.SyncUser'
+        return self._pkg_call(api_name, 'check_convert_fake_email_status',
+                              post=False, **params)
+
+    def cal_sync_user_has_converted_fake_email(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Check whether the fake email was already converted.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether conversion is done under ``data['has_converted']``.
+        """
+        api_name = 'SYNO.Cal.SyncUser'
+        return self._pkg_call(api_name, 'has_converted_fake_email',
+                              post=False, **params)
+
+    def cal_invite_mail_token(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Get the invite-mail token for an event invitee.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The token result for the event invitee.
+        """
+        api_name = 'SYNO.Cal.InviteMailInit'
+        return self._pkg_call(api_name, 'token',
+                              post=False, **params)
+
+    def cal_invite_mail_tokens(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Get invite-mail tokens for a list of guests.
+
+        Parameters
+        ----------
+        **params : object
+            DSM parameters ``guestList``, ``evt_id``, ``ical_uid`` and
+            ``recurrence_id``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The invitee tokens under ``data['list']``.
+        """
+        api_name = 'SYNO.Cal.InviteMailInit'
+        return self._pkg_call(api_name, 'tokens',
+                              post=False, **params)
+
+
+class CalendarChatbot(BaseApi):
+    """
+    Calendar chatbot endpoints for event creation.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a Calendar package namespace, trying older versions on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Cal.Chatbot``.
+        method : str
+            Method name.
+        post : bool, optional
+            Kept for call-site compatibility; Calendar JSON requests are always sent
+            as POST.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The decoded response from the requested namespace method.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            _prepare_calendar_payload(req_param)
+            try:
+                return self.session.request_webapi_data(
+                    api_name, info['path'], req_param, method="post")
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def cal_chatbot_receive(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Receive a calendar chatbot request.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The chatbot response payload for the received request.
+        """
+        api_name = 'SYNO.Cal.Chatbot'
+        return self._pkg_call(api_name, 'receive',
+                              post=True, **params)
+
+    def cal_chatbot_send(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Send a message through the calendar chatbot.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the chatbot message.
+        """
+        api_name = 'SYNO.Cal.Chatbot'
+        return self._pkg_call(api_name, 'send',
+                              post=True, **params)
+
+    def cal_chatbot_cancel(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Cancel an active calendar chatbot request.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The cancel result for the chatbot request.
+        """
+        api_name = 'SYNO.Cal.Chatbot'
+        return self._pkg_call(api_name, 'cancel',
+                              post=True, **params)
+
+
+class CalendarEvent(BaseApi):
+    """
+    Event operations for invites, attachments, search and ICS import.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a Calendar package namespace, trying older versions on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Cal.Event``.
+        method : str
+            Method name.
+        post : bool, optional
+            Kept for call-site compatibility; Calendar JSON requests are always sent
+            as POST.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The decoded response from the requested namespace method.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            _prepare_calendar_payload(req_param)
+            try:
+                return self.session.request_webapi_data(
+                    api_name, info['path'], req_param, method="post")
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def cal_event_create_by_ics(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Create an event from ICS content.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created event object, including ``evt_id``.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'create_by_ics',
+                              post=True, **params)
+
+    def cal_event_search(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Search events.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The matching events under ``data['evt_list_result']`` with ``total``.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'search',
+                              post=False, **params)
+
+    def cal_event_create_simple(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Create a simple event with the minimal fields.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created event object, including ``evt_id``.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'create_simple',
+                              post=True, **params)
+
+    def cal_event_delete(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Delete an event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the event is removed.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'delete',
+                              post=True, **params)
+
+    def cal_event_reply(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Reply to an event invitation.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the reply is stored.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'reply',
+                              post=False, **params)
+
+    def cal_event_set_attach(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Replace the attachments of an event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The updated event fields returned for the attachment change.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'set_attach',
+                              post=True, **params)
+
+    def cal_event_subevent_set(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Update one occurrence of a recurring event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The updated occurrence object, including ``evt_id``, ``dav_etag`` and
+            times.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'subevent_set',
+                              post=False, **params)
+
+    def cal_event_invite_event_set(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Update the invite settings of an event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The invite settings save result for the event.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'invite_event_set',
+                              post=False, **params)
+
+    def cal_event_invite_subevent_set(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Update the invite settings of one recurring occurrence.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The invite settings save result for the occurrence.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'invite_subevent_set',
+                              post=False, **params)
+
+    def cal_event_set_exdate(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Add an exclusion date to a recurring event.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The event update result for the new exclusion date.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'set_exdate',
+                              post=True, **params)
+
+    def cal_event_set_personal_property(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Set a personal property on an event.
+
+        Parameters
+        ----------
+        **params : object
+            DSM parameters ``evt_id`` and ``is_visible``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the personal property is saved.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'set_personal_property',
+                              post=True, **params)
+
+    def cal_event_create_from_ics(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Create an event from an ICS string.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The created event object, including ``evt_id``.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'create_from_ics',
+                              post=True, **params)
+
+    def cal_event_list_color(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the available event colours.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The colour values under ``data['list']``.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'list_color',
+                              post=False, **params)
+
+    def cal_event_send_create_mail(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Send the event creation mail.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The send result for the event creation mail.
+        """
+        api_name = 'SYNO.Cal.Event'
+        return self._pkg_call(api_name, 'send_create_mail',
+                              post=True, **params)
+
+
+class CalendarMail(BaseApi):
+    """
+    Cancellation mail endpoint for Calendar invites.
+    """
+
+    def _rest_call(self,
+                   api_name: str,
+                   method: str,
+                   api_version: int,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a Calendar namespace at a fixed API version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Cal.SendMail``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by the probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The decoded response for the requested namespace call.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        _prepare_calendar_payload(req_param)
+        return self.session.request_webapi_data(
+            api_name, info['path'], req_param, method="post")
+
+    def cal_sendmail_send_cancel(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Send cancellation mail for an event invite.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The cancellation mail result returned by DSM.
+        """
+        return self._rest_call('SYNO.Cal.SendMail', 'send_cancel', 1,
+                               **params)
