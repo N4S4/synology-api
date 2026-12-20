@@ -40,7 +40,7 @@ class CoreServiceApps(base_api.BaseApi):
 
         Notes
         -----
-        Uses ``version=1`` — version 2 drops the ``get`` method. The target
+        Uses ``version=1`` - version 2 drops the ``get`` method. The target
         shared folder must have Windows ACL enabled, otherwise the NAS
         returns error 403 (Unable to perform this operation).
         """
@@ -72,7 +72,7 @@ class CoreServiceApps(base_api.BaseApi):
 
         Notes
         -----
-        Uses ``version=1`` — version 2 drops the ``set`` method. The target
+        Uses ``version=1`` - version 2 drops the ``set`` method. The target
         shared folder must have Windows ACL enabled, otherwise the NAS
         returns error 403 (Unable to perform this operation).
         """
@@ -1199,3 +1199,272 @@ class CoreServiceApps(base_api.BaseApi):
                                  {'version': info['maxVersion'], 'method': 'get'})
 
     # ------------------------------------------------------------------
+
+
+class CoreAcl(base_api.BaseApi):
+    """
+    System ACL: service state, owners, inspection and lists.
+
+    Uses the full API list (``gen_list``) to resolve ``SYNO.Core.ACL``.
+    """
+
+    def _ds_call(self,
+                 api_name: str,
+                 method: str,
+                 post: bool = False,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Call a namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Core.ACL``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the first namespace version that accepts the call.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def acl_status(self,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Get the ACL service status.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The ACL service status.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'status',
+                             post=False, **params)
+
+    def acl_stop(self,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Stop the ACL service.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of stopping the ACL service.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'stop',
+                             post=True, **params)
+
+    def acl_list_owners(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        List the ACL owners.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The ACL owners.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'list_owners',
+                             post=False, **params)
+
+    def acl_inspect(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Inspect the ACL of a path.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The ACL inspection result.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'inspect',
+                             post=False, **params)
+
+    def acl_check_admin(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Check whether the account has ACL administrator rights.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether the account has ACL administrator rights.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'check_admin',
+                             post=False, **params)
+
+    def acl_check_self_denied(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Check whether the account is denied by its own ACL.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether the account is denied by its own ACL.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'check_self_denied',
+                             post=False, **params)
+
+    def acl_get_ui_info(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Get the ACL directory service information for the interface.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The directory service information under ``data['directoryServiceInfo']``, with ``items`` and ``type``.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'get_ui_info',
+                             post=False, **params)
+
+    def acl_get_bypass_traverse(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Get whether bypass traverse checking is enabled.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether bypass traverse checking is enabled under ``data['enable']``.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'get_bypass_traverse',
+                             post=False, **params)
+
+    def acl_set_bypass_traverse(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Set whether bypass traverse checking is enabled.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the setting is saved.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'set_bypass_traverse',
+                             post=True, **params)
+
+    def acl_validate_set_bypass_traverse(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Validate the bypass traverse setting.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the setting is valid.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'validate_set_bypass_traverse',
+                             post=False, **params)
+
+    def acl_l(self,
+              **params: object,
+              ) -> dict[str, object] | str:
+        """
+        List the ACL entries.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The ACL list result.
+        """
+        api_name = 'SYNO.Core.ACL'
+        return self._ds_call(api_name, 'l',
+                             post=False, **params)
