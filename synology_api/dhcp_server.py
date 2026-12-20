@@ -165,3 +165,60 @@ class DhcpServer(base_api.BaseApi):
                      'method': 'get', 'ifname': ifname}
 
         return self.request_data(api_name, api_path, req_param)
+
+
+class DhcpServerExtras(base_api.BaseApi):
+    """
+    DHCP Server extras for WPAD autoconfiguration.
+
+    Uses the full API list (``gen_list``) to resolve the WPAD namespace.
+    """
+
+    def _dhcp_call(self,
+                   api_name: str,
+                   method: str,
+                   api_version: int,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a namespace on a confirmed version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Network.DHCPServer.WPAD``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the called method on that version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def dhcp_wpad_get(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Get the WPAD autoconfiguration settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The WPAD autoconfiguration settings.
+        """
+        return self._dhcp_call('SYNO.Network.DHCPServer.WPAD', 'get', 1,
+                               **params)
