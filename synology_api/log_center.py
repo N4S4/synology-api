@@ -145,3 +145,60 @@ class LogCenter(base_api.BaseApi):
         req_param = {'version': info['maxVersion'], 'method': 'list'}
 
         return self.request_data(api_name, api_path, req_param)
+
+
+class LogCenterClient(base_api.BaseApi):
+    """
+    Log Center extras for client certificates.
+
+    Uses the full API list (``gen_list``) to resolve the client CA namespace.
+    """
+
+    def _rest_call(self,
+                   api_name: str,
+                   method: str,
+                   api_version: int,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a namespace on a confirmed version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.LogCenter.Client.CA``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the called method on that version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def lc_ca_download(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Download a client CA certificate.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The client CA certificate download.
+        """
+        return self._rest_call('SYNO.LogCenter.Client.CA', 'download', 1,
+                               **params)
