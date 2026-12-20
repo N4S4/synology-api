@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from typing import Optional
 from . import base_api
+from .exceptions import CoreError
 
 
 class CoreUpgrade(base_api.BaseApi):
@@ -34,13 +35,25 @@ class CoreUpgrade(base_api.BaseApi):
         dict[str, object] or str
             Upgrade status, including ``allow_upgrade`` and ``status``.
             ``status`` is ``"none"`` when the system is up to date.
+
+        Notes
+        -----
+        DSM before 7.2 does not expose ``basic_status`` and answers 103. In
+        that case the call falls back to ``status``, which every DSM 7 version
+        provides and which returns the same two fields.
         """
         api_name = 'SYNO.Core.Upgrade'
         info = self.core_list[api_name]
         api_path = info['path']
         req_param = {'version': 1, 'method': 'basic_status'}
 
-        return self.request_data(api_name, api_path, req_param)
+        try:
+            return self.request_data(api_name, api_path, req_param)
+        except CoreError as exc:
+            if exc.error_code != 103:
+                raise
+            fallback = {'version': 1, 'method': 'status'}
+            return self.request_data(api_name, api_path, fallback)
 
     def upgrade_check_upgradeable_drives(self,
                                          upgrade_to: dict
@@ -70,38 +83,49 @@ class CoreUpgrade(base_api.BaseApi):
         return self.request_data(api_name, api_path, req_param)
 
     def upgrade_install(self,
-                        upgrade_type: str = 'dsm',
+                        upgrade_type: str = 'server',
                         force: bool = True) -> dict[str, object] | str:
         """
         Start the DSM system upgrade that is already downloaded.
 
         This is the install step. It reboots the NAS, interrupts every service
         on it, and cannot be undone. Run ``SysInfo.upgrade_status`` with
-        ``feasibility_check=True`` and `upgrade_check_upgradeable_drives` first
-        and stop when either reports a blocking problem.
+        ``feasibility_check=True`` and ``upgrade_check_upgradeable_drives``
+        first and stop when either reports a blocking problem.
 
         Parameters
         ----------
         upgrade_type : str, optional
-            Upgrade type sent to DSM. Defaults to 'dsm', which is a normal
+            Upgrade type sent to DSM. Defaults to 'server', which is a normal
             online update. Use 'patch' for a manually uploaded patch file.
+            Those two values are the only ones the update panel sends; DSM
+            rejects anything else with error 101.
         force : bool, optional
             Continue past the remaining warnings. Defaults to True, matching
-            the update panel.
+            the update panel. With False DSM stops on any warning, including
+            the incompatible package report from the pre-check.
 
         Returns
         -------
         dict[str, object] or str
-            API response. The session normally dies before a response arrives,
-            because the NAS reboots.
+            The install result for the DSM update. The session normally dies
+            before a full answer arrives because the NAS reboots.
+
+        Raises
+        ------
+        ValueError
+            If ``upgrade_type`` is not 'server' or 'patch'.
         """
+        if upgrade_type not in ('server', 'patch'):
+            raise ValueError("upgrade_type must be 'server' or 'patch'")
         api_name = 'SYNO.Core.Upgrade'
         info = self.core_list[api_name]
         api_path = info['path']
         req_param = {'version': 1, 'method': 'start',
                      'force': force, 'type': upgrade_type}
 
-        return self.request_data(api_name, api_path, req_param)
+        # Same transport rule as the pre-check: the panel posts this call.
+        return self.request_data(api_name, api_path, req_param, method='post')
 
     # ─── SYNO.Core.Upgrade.AutoUpgrade.Security ────────────────────────
 
@@ -530,34 +554,64 @@ class CoreUpgrade(base_api.BaseApi):
         """
         Start an upgrade pre-check.
 
-        The update panel calls this at version 2 with a language and a type.
-        With no arguments the previous request is kept unchanged, so existing
-        callers see no difference.
+        The DSM update panel sends the UI language and the upgrade type. The
+        only accepted types are 'server', for a normal online update, and
+        'patch', for a manually uploaded file; DSM rejects anything else
+        with error 101.
 
         Parameters
         ----------
         lang : str, optional
             Language of the pre-check messages, for example 'enu'.
-            Defaults to None.
+            Defaults to None, which keeps the DSM default.
         upgrade_type : str, optional
-            Upgrade type, normally 'dsm'. Defaults to None.
+            'server' or 'patch'. Defaults to None.
 
         Returns
         -------
         dict[str, object] or str
-            API response.
+            The pre-check result for the DSM update. When the pre-check finds
+            a blocking package the answer is error 5223 with ``can_continue``
+            false and an HTML message that names the offending package.
+
+        Raises
+        ------
+        ValueError
+            If ``upgrade_type`` is not 'server' or 'patch'.
         """
         api_name = 'SYNO.Core.Upgrade.PreCheck'
         info = self.core_list[api_name]
         api_path = info['path']
-        if lang is None and upgrade_type is None:
-            req_param = {'version': info['maxVersion'], 'method': 'start'}
-        else:
-            req_param = {'version': 2, 'method': 'start'}
-            if lang is not None:
-                req_param['lang'] = lang
-            if upgrade_type is not None:
-                req_param['type'] = upgrade_type
+        req_param = {'version': info['maxVersion'], 'method': 'start'}
+        if lang is not None:
+            req_param['lang'] = lang
+        if upgrade_type is not None:
+            if upgrade_type not in ('server', 'patch'):
+                raise ValueError(
+                    "upgrade_type must be 'server' or 'patch'")
+            req_param['type'] = upgrade_type
+
+        # This endpoint answers 119 (invalid session) when called with GET:
+        # the update panel posts it.
+        return self.request_data(api_name, api_path, req_param, method='post')
+
+    def upgrade_download_progress(self) -> dict[str, object] | str:
+        """
+        Get the progress of the DSM update download.
+
+        Poll this after ``upgrade_download_start``. ``percent`` goes from 0
+        to 100; ``status`` is ``none`` when no download is running and moves
+        from ``downloading`` to ``finished``.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Download progress with ``percent`` and ``status``.
+        """
+        api_name = 'SYNO.Core.Upgrade.Server.Download'
+        info = self.core_list[api_name]
+        api_path = info['path']
+        req_param = {'version': info['maxVersion'], 'method': 'progress'}
 
         return self.request_data(api_name, api_path, req_param)
 
