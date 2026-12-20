@@ -1032,7 +1032,7 @@ class Package(base_api.BaseApi):
         ``download_package``. Does not affect installed packages.
 
         .. warning::
-           This is a **destructive** operation — the file at
+           This is a **destructive** operation - the file at
            ``path`` will be permanently deleted on the NAS.
 
         Parameters
@@ -1220,3 +1220,64 @@ class Package(base_api.BaseApi):
             }
 
         return self.install_package(package_id=package_id, volume_path=volume_path, file_path=file_path, extra_values=extra_values)
+
+
+class PackageExtras(base_api.BaseApi):
+    """
+    List installed packages through the ``SYNO.Package`` namespace.
+
+    This namespace is distinct from ``SYNO.Core.Package``, already covered
+    by the Package class. Uses the full API list (``gen_list``) to resolve
+    ``SYNO.Package``.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  api_version: int,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a namespace on a confirmed version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.Package``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the called method on that version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def package_list_all(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        List all the packages through the ``SYNO.Package`` namespace.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The packages under ``data['packages']`` with ``total``; each
+            item has ``additional``, ``id``, ``name``, ``timestamp`` and
+            ``version``.
+        """
+        return self._pkg_call('SYNO.Package', 'list', 1,
+                              **params)
