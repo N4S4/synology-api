@@ -87,3 +87,60 @@ class OAuth(base_api.BaseApi):
                      'offset': offset, 'limit': limit}
 
         return self.request_data(api_name, api_path, req_param)
+
+
+class OAuthExtras(base_api.BaseApi):
+    """
+    OAuth Service extras for the shared configuration.
+
+    Uses the full API list (``gen_list``) to resolve the common namespace.
+    """
+
+    def _rest_call(self,
+                   api_name: str,
+                   method: str,
+                   api_version: int,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a namespace on a confirmed version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.OAUTH.Common``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the called method on that version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def oauth_common_get(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Get the shared OAuth configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The shared OAuth configuration, with ``token_expired``.
+        """
+        return self._rest_call('SYNO.OAUTH.Common', 'get', 1,
+                               **params)
