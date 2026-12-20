@@ -81,3 +81,79 @@ class ActiveInsight(base_api.BaseApi):
         req_param = {'version': info['maxVersion'], 'method': 'get'}
 
         return self.request_data(api_name, api_path, req_param)
+
+
+class ActiveInsightExtras(base_api.BaseApi):
+    """
+    Active Insight: full collection and truncation state of the activity data.
+
+    Uses the full API list (``gen_list``) to resolve the activity namespaces.
+    """
+
+    def _rest_call(self,
+                   api_name: str,
+                   method: str,
+                   api_version: int,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a namespace on a confirmed version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.ActiveInsight.FileActivity``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the called method on that version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def ai_collection_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the full collection state of the activity data.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The full collection state under ``data['enabled']``.
+        """
+        return self._rest_call('SYNO.ActiveInsight.CompleteCollection', 'get', 1,
+                               **params)
+
+    def ai_activity_get_truncate_state(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Get the activity data truncation state.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The activity data truncation state.
+        """
+        return self._rest_call('SYNO.ActiveInsight.FileActivity', 'get_truncate_state', 1,
+                               **params)

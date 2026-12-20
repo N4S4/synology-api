@@ -1,5 +1,8 @@
 """Synology API Python Client."""
 from . import \
+    abm, \
+    active_insight, \
+    antivirus, \
     audiostation, \
     async_client, \
     auth, \
@@ -36,9 +39,11 @@ from . import \
     docker_api, \
     downloadstation, \
     drive_admin_console, \
+    event_scheduler, \
     filestation, \
     ldap_server, \
     log_center, \
+    mailplus_server, \
     notestation, \
     oauth, \
     photos, \
@@ -46,7 +51,9 @@ from . import \
     snapshot, \
     storage_analyzer, \
     surveillancestation, \
+    task_scheduler, \
     universal_search, \
     usb_copy, \
     virtualization, \
-    vpn
+    vpn, \
+    web_station
