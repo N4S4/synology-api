@@ -938,3 +938,364 @@ class KeyManagerAutoKey(base_api.BaseApi):
         }
 
         return self.request_data(api_name, api_path, req_param)
+
+
+class ShareLink(base_api.BaseApi):
+    """
+    Sharing links: creation, copy, removal and upload.
+
+    The namespace does not contain ``Core``: without ``application`` the API list
+    would stay empty and every method would raise KeyError.
+
+    Parameters
+    ----------
+    *args : Any
+        Positional arguments forwarded to ``BaseApi``.
+    **kwargs : dict[str, object]
+        Keyword arguments forwarded to ``BaseApi``. ``application`` is
+        forced to ``ShareLink`` unless the caller sets it.
+    """
+
+    def __init__(self,
+                 *args,
+                 **kwargs,
+                 ) -> None:
+        """
+        Initialize the client with the right API list context.
+
+        Parameters
+        ----------
+        *args : Any
+            Positional arguments forwarded to ``BaseApi``.
+        **kwargs : dict[str, object]
+            Keyword arguments forwarded to ``BaseApi``. ``application`` is
+            forced to ``ShareLink`` unless the caller sets it.
+        """
+        kwargs.setdefault('application', 'ShareLink')
+        super().__init__(*args, **kwargs)
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.ShareLink.Action``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the first namespace version that accepts the call.
+        """
+        info = self.core_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def action_list(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        List the share link actions.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The list of share link actions.
+        """
+        api_name = 'SYNO.ShareLink.Action'
+        return self._pkg_call(api_name, 'list',
+                              post=False, **params)
+
+    def action_convert(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Convert an item into a share link.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of the share link conversion.
+        """
+        api_name = 'SYNO.ShareLink.Action'
+        return self._pkg_call(api_name, 'convert',
+                              post=True, **params)
+
+    def action_copy(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Copy a share link.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of the share link copy.
+        """
+        api_name = 'SYNO.ShareLink.Action'
+        return self._pkg_call(api_name, 'copy',
+                              post=True, **params)
+
+    def action_remove(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Remove a share link.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of the share link removal.
+        """
+        api_name = 'SYNO.ShareLink.Action'
+        return self._pkg_call(api_name, 'remove',
+                              post=True, **params)
+
+    def action_upload(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Upload content to a share link.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of the share link upload.
+        """
+        api_name = 'SYNO.ShareLink.Action'
+        return self._pkg_call(api_name, 'upload',
+                              post=True, **params)
+
+    def action_link_by_appid(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the share link for an application.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The share link for the application.
+        """
+        api_name = 'SYNO.ShareLink.Action'
+        return self._pkg_call(api_name, 'link_by_appid',
+                              post=False, **params)
+
+
+class ShareLinkManage(base_api.BaseApi):
+    """
+    Sharing links: configuration and quota.
+
+    Uses the full API list (``gen_list``): the namespaces in this area do not
+    contain ``Core`` and would not be visible with the default filter.
+    """
+
+    def _pkg_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.ShareLink.Manage``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the first namespace version that accepts the call.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def share_link_manage_get_config(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Get the share link configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The share link configuration.
+        """
+        api_name = 'SYNO.ShareLink.Manage'
+        return self._pkg_call(api_name, 'get_config',
+                              post=False, **params)
+
+    def share_link_manage_set_config(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Set the share link configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The result of the share link configuration update.
+        """
+        api_name = 'SYNO.ShareLink.Manage'
+        return self._pkg_call(api_name, 'set_config',
+                              post=True, **params)
+
+    def share_link_manage_get_quota(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Get the share link quota.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The share link quota.
+        """
+        api_name = 'SYNO.ShareLink.Manage'
+        return self._pkg_call(api_name, 'get_quota',
+                              post=False, **params)
+
+
+class ShareLinkDownload(base_api.BaseApi):
+    """
+    Sharing links: download of the shared content.
+    """
+
+    def _rest_call(self,
+                   api_name: str,
+                   method: str,
+                   api_version: int,
+                   **params: object,
+                   ) -> dict[str, object] | str:
+        """
+        Call a namespace on a confirmed version.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.ShareLink.Download``.
+        method : str
+            Method name.
+        api_version : int
+            API version confirmed by probe.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the requested namespace version.
+        """
+        info = self.gen_list[api_name]
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def sl_link_download(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Download the content of a shared link.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The download result for the shared link.
+        """
+        return self._rest_call('SYNO.ShareLink.Download', 'download', 1,
+                               **params)
