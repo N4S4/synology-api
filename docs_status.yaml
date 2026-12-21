@@ -133,6 +133,9 @@ Contacts:
 DocumentViewer:
     status: partial
 
+RadiusServer:
+    status: finished
+
 Replication:
     status: partial
 
