@@ -159,6 +159,6 @@ MediaServer:
 
 ActiveBackupGSuite:
     status: finished
-    
-ActiveBackupGsuite:
+
+GlacierBackup:
     status: finished
