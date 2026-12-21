@@ -129,6 +129,9 @@ Contacts:
 DocumentViewer:
     status: partial
 
+RediusServer:
+    status: finished
+
 Replication:
     status: partial
 
