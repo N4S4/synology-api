@@ -59,7 +59,7 @@ DhcpServer:
     status: partial
 DirectoryServer:
     status: finished
-DnsServer:
+DNSServer:
     status: finished
 Docker:
     status: finished
