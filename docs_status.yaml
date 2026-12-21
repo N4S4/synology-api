@@ -108,6 +108,10 @@ SharePermission:
     status: partial
 Snapshot:
     status: finished
+
+SSO:
+    status: finished
+
 SurveillanceStation:
     status: partial
 SysInfo:
