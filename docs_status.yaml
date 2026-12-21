@@ -153,6 +153,6 @@ TextEditor:
 
 WebDAVServer:
     status: finished
-    
+
 MediaServer:
     status: finished
