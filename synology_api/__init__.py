@@ -11,6 +11,7 @@ from . import \
     chat, \
     cloud_sync, \
     calendar, \
+    cms, \
     contacts, \
     core_active_backup, \
     core_backup, \
