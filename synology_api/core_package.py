@@ -67,6 +67,12 @@ class Package(base_api.BaseApi):
         dict
             Informations about the package.
 
+        Notes
+        -----
+        Upgrade details under ``available_operation`` generally require calling
+        ``list_installable`` within roughly 30 minutes beforehand (per #497,
+        not strictly tied to the same user/token).
+
         Examples
         --------
         ```json
@@ -87,12 +93,6 @@ class Package(base_api.BaseApi):
             "success": true
         }
         ```
-
-        Notes
-        -----
-        Upgrade details under ``available_operation`` generally require calling
-        ``list_installable`` within roughly 30 minutes beforehand (per #497,
-        not strictly tied to the same user/token).
         """
         api_name = 'SYNO.Core.Package'
         info = self.core_list[api_name]
@@ -127,6 +127,12 @@ class Package(base_api.BaseApi):
         dict
             List of packages installed on the NAS.
 
+        Notes
+        -----
+        Upgrade details under ``available_operation`` generally require calling
+        ``list_installable`` within roughly 30 minutes beforehand (per #497,
+        not strictly tied to the same user/token).
+
         Examples
         --------
         ```json
@@ -147,12 +153,6 @@ class Package(base_api.BaseApi):
             "success": true
         }
         ```
-
-        Notes
-        -----
-        Upgrade details under ``available_operation`` generally require calling
-        ``list_installable`` within roughly 30 minutes beforehand (per #497,
-        not strictly tied to the same user/token).
         """
         api_name = 'SYNO.Core.Package'
         info = self.core_list[api_name]
@@ -175,6 +175,12 @@ class Package(base_api.BaseApi):
         dict
             List of beta_package, categories and packages available.
 
+        Notes
+        -----
+        Calling this within roughly 30 minutes beforehand helps populate
+        ``available_operation`` for ``list_installed`` / ``get_package``
+        (per #497, not strictly tied to the same user/token).
+
         Examples
         --------
         ```json
@@ -188,12 +194,6 @@ class Package(base_api.BaseApi):
             "success": true
         }
         ```
-
-        Notes
-        -----
-        Calling this within roughly 30 minutes beforehand helps populate
-        ``available_operation`` for ``list_installed`` / ``get_package``
-        (per #497, not strictly tied to the same user/token).
         """
         api_name = 'SYNO.Core.Package.Server'
         info = self.core_list[api_name]
