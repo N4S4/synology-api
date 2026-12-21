@@ -137,6 +137,6 @@ StorageAnalyzer:
 
 VMware:
     status: partial
-    
+
 SupportService:
     status: finished
