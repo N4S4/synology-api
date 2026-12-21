@@ -102,6 +102,10 @@ ProxyServer:
 
 SecurityAdvisor:
     status: partial
+
+SecureSignIn:
+    status: finished
+
 Share:
     status: partial
 SharePermission:
