@@ -129,7 +129,7 @@ Contacts:
 DocumentViewer:
     status: partial
 
-RediusServer:
+RadiusServer:
     status: finished
 
 Replication:
