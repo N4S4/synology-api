@@ -156,3 +156,6 @@ WebDAVServer:
 
 MediaServer:
     status: finished
+
+GlacierBackup:
+    status: finished

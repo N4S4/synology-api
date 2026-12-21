@@ -33,6 +33,7 @@ from . import \
     core_system, \
     core_upgrade, \
     core_user, \
+    glacier_backup, \
     dhcp_server, \
     directory_server, \
     document_viewer, \
