@@ -47,6 +47,7 @@ from . import \
     notestation, \
     oauth, \
     photos, \
+    proxy_server, \
     security_advisor, \
     snapshot, \
     storage_analyzer, \

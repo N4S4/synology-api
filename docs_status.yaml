@@ -91,6 +91,10 @@ Package:
     status: partial
 Photos:
     status: finished
+
+ProxyServer:
+    status: finished
+
 SecurityAdvisor:
     status: partial
 Share:
