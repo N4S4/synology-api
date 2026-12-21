@@ -59,6 +59,8 @@ DhcpServer:
     status: partial
 DirectoryServer:
     status: finished
+DNSServer:
+    status: finished
 Docker:
     status: finished
 DownloadStation:

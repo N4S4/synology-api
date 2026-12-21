@@ -37,6 +37,7 @@ from . import \
     glacier_backup, \
     dhcp_server, \
     directory_server, \
+    dns_server, \
     document_viewer, \
     docker_api, \
     downloadstation, \
