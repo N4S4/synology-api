@@ -29,6 +29,10 @@ ChatBot:
     status: finished
 CloudSync:
     status: finished
+
+CMS:
+    status: finished
+
 CoreNotification:
     status: partial
 CoreDirectory:
