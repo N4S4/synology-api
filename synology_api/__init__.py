@@ -56,6 +56,7 @@ from . import \
     radius_server, \
     security_advisor, \
     snapshot, \
+    sso, \
     storage_analyzer, \
     support_service, \
     surveillancestation, \
