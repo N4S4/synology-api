@@ -58,4 +58,5 @@ from . import \
     usb_copy, \
     virtualization, \
     vpn, \
-    web_station
+    web_station, \
+    webdav_server

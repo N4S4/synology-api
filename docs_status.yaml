@@ -143,3 +143,6 @@ SupportService:
 
 TextEditor:
     status: finished
+
+WebDAVServer:
+    status: finished
