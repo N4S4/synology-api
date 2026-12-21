@@ -144,5 +144,5 @@ SupportService:
 TextEditor:
     status: finished
 
-WebDavServer:
+WebDAVServer:
     status: finished
