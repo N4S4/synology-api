@@ -2,6 +2,7 @@
 from . import \
     abm, \
     active_insight, \
+    active_backup_gsuite, \
     antivirus, \
     audiostation, \
     async_client, \
