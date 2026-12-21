@@ -55,6 +55,7 @@ from . import \
     proxy_server, \
     radius_server, \
     security_advisor, \
+    secure_signin, \
     snapshot, \
     sso, \
     storage_analyzer, \
