@@ -50,6 +50,7 @@ from . import \
     notestation, \
     oauth, \
     photos, \
+    presto, \
     proxy_server, \
     radius_server, \
     security_advisor, \
