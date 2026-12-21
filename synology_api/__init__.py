@@ -50,6 +50,7 @@ from . import \
     security_advisor, \
     snapshot, \
     storage_analyzer, \
+    support_service, \
     surveillancestation, \
     task_scheduler, \
     universal_search, \
