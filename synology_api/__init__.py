@@ -48,6 +48,7 @@ from . import \
     oauth, \
     photos, \
     radius_server, \
+    proxy_server, \
     security_advisor, \
     snapshot, \
     storage_analyzer, \
