@@ -53,6 +53,7 @@ from . import \
     support_service, \
     surveillancestation, \
     task_scheduler, \
+    text_editor, \
     universal_search, \
     usb_copy, \
     virtualization, \
