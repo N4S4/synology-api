@@ -90,8 +90,9 @@ class Package(base_api.BaseApi):
 
         Notes
         -----
-        To retrieve upgrade information under "available_operation", you must call
-        `list_installable` less than 30 minutes before with the same user/token.
+        Upgrade details under ``available_operation`` generally require calling
+        ``list_installable`` within roughly 30 minutes beforehand (per #497,
+        not strictly tied to the same user/token).
         """
         api_name = 'SYNO.Core.Package'
         info = self.core_list[api_name]
@@ -149,8 +150,9 @@ class Package(base_api.BaseApi):
 
         Notes
         -----
-        To retrieve upgrade information under "available_operation", you must call
-        `list_installable` less than 30 minutes before with the same user/token.
+        Upgrade details under ``available_operation`` generally require calling
+        ``list_installable`` within roughly 30 minutes beforehand (per #497,
+        not strictly tied to the same user/token).
         """
         api_name = 'SYNO.Core.Package'
         info = self.core_list[api_name]
@@ -189,8 +191,9 @@ class Package(base_api.BaseApi):
 
         Notes
         -----
-        To retrieve upgrade information under "available_operation" for installed packages,
-        call this method less than 30 minutes before using `list_installed` or `get_package`.
+        Calling this within roughly 30 minutes beforehand helps populate
+        ``available_operation`` for ``list_installed`` / ``get_package``
+        (per #497, not strictly tied to the same user/token).
         """
         api_name = 'SYNO.Core.Package.Server'
         info = self.core_list[api_name]
