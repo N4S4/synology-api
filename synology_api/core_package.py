@@ -67,11 +67,6 @@ class Package(base_api.BaseApi):
         dict
             Informations about the package.
 
-        Note
-        ----
-        To retrieve upgrade information under "available_operation", you must call
-        `list_installable` less than 30 minutes before with the same user/token.
-
         Examples
         --------
         ```json
@@ -92,6 +87,11 @@ class Package(base_api.BaseApi):
             "success": true
         }
         ```
+
+        Notes
+        -----
+        To retrieve upgrade information under "available_operation", you must call
+        `list_installable` less than 30 minutes before with the same user/token.
         """
         api_name = 'SYNO.Core.Package'
         info = self.core_list[api_name]
@@ -126,11 +126,6 @@ class Package(base_api.BaseApi):
         dict
             List of packages installed on the NAS.
 
-        Note
-        ----
-        To retrieve upgrade information under "available_operation", you must call
-        `list_installable` less than 30 minutes before with the same user/token.
-
         Examples
         --------
         ```json
@@ -151,6 +146,11 @@ class Package(base_api.BaseApi):
             "success": true
         }
         ```
+
+        Notes
+        -----
+        To retrieve upgrade information under "available_operation", you must call
+        `list_installable` less than 30 minutes before with the same user/token.
         """
         api_name = 'SYNO.Core.Package'
         info = self.core_list[api_name]
@@ -173,11 +173,6 @@ class Package(base_api.BaseApi):
         dict
             List of beta_package, categories and packages available.
 
-        Note
-        ----
-        To retrieve upgrade information under "available_operation" for installed packages,
-        call this method less than 30 minutes before using `list_installed` or `get_package`.
-
         Examples
         --------
         ```json
@@ -191,6 +186,11 @@ class Package(base_api.BaseApi):
             "success": true
         }
         ```
+
+        Notes
+        -----
+        To retrieve upgrade information under "available_operation" for installed packages,
+        call this method less than 30 minutes before using `list_installed` or `get_package`.
         """
         api_name = 'SYNO.Core.Package.Server'
         info = self.core_list[api_name]
