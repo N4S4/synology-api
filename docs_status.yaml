@@ -92,7 +92,7 @@ Package:
 Photos:
     status: finished
 
-Presto:
+PrestoServer:
     status: finished
 
 ProxyServer:
