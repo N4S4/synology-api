@@ -44,11 +44,12 @@ from . import \
     ldap_server, \
     log_center, \
     mailplus_server, \
+    media_server, \
     notestation, \
     oauth, \
     photos, \
-    radius_server, \
     proxy_server, \
+    radius_server, \
     security_advisor, \
     snapshot, \
     storage_analyzer, \
