@@ -140,3 +140,9 @@ VMware:
 
 SupportService:
     status: finished
+
+TextEditor:
+    status: finished
+
+WebDavServer:
+    status: finished
