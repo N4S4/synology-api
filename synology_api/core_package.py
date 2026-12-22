@@ -67,6 +67,12 @@ class Package(base_api.BaseApi):
         dict
             Informations about the package.
 
+        Notes
+        -----
+        Upgrade details under ``available_operation`` generally require calling
+        ``list_installable`` within roughly 30 minutes beforehand (per #497,
+        not strictly tied to the same user/token).
+
         Examples
         --------
         ```json
@@ -112,7 +118,7 @@ class Package(base_api.BaseApi):
                 "maintainer", "maintainer_url", "dsm_apps", "dsm_app_page", "dsm_app_launch_name","report_beta_url",
                 "support_center", "startable", "installed_info", "support_url", "is_uninstall_pages","install_type",
                 "autoupdate", "silent_upgrade", "installing_progress", "ctl_uninstall", "updated_at", "status",
-                "url","available_operation"]`.
+                "url","available_operation", "status_sketch"]`.
         ignore_hidden : bool
             Whether to ignore hidden packages.
 
@@ -120,6 +126,12 @@ class Package(base_api.BaseApi):
         -------
         dict
             List of packages installed on the NAS.
+
+        Notes
+        -----
+        Upgrade details under ``available_operation`` generally require calling
+        ``list_installable`` within roughly 30 minutes beforehand (per #497,
+        not strictly tied to the same user/token).
 
         Examples
         --------
@@ -162,6 +174,12 @@ class Package(base_api.BaseApi):
         -------
         dict
             List of beta_package, categories and packages available.
+
+        Notes
+        -----
+        Calling this within roughly 30 minutes beforehand helps populate
+        ``available_operation`` for ``list_installed`` / ``get_package``
+        (per #497, not strictly tied to the same user/token).
 
         Examples
         --------
