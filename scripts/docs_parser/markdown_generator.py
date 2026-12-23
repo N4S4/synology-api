@@ -177,6 +177,44 @@ def get_docstring_example_return(docstring: Docstring) -> str | None:
     return None
 
 
+MDX_ESCAPE_MAP = {'{': '&#123;', '}': '&#125;', '<': '&lt;'}
+CODE_SPAN_PATTERN = r'(`[^`]*`)'
+
+
+def escape_mdx_text(text: str) -> str:
+    """Escape MDX expression characters outside code blocks and spans."""
+    escaped_lines = []
+    fenced = False
+    indented_code = False
+    previous_blank = True
+    for line in text.split('\n'):
+        stripped = line.lstrip()
+        if fenced:
+            fenced = not stripped.startswith('```')
+            escaped_lines.append(line)
+            previous_blank = False
+            continue
+        if stripped.startswith('```'):
+            fenced = True
+            indented_code = False
+            escaped_lines.append(line)
+            previous_blank = False
+            continue
+        if line.startswith('    ') and (previous_blank or indented_code):
+            indented_code = True
+            escaped_lines.append(line)
+            previous_blank = False
+            continue
+        indented_code = False
+        parts = re.split(CODE_SPAN_PATTERN, line)
+        for index in range(0, len(parts), 2):
+            for char, entity in MDX_ESCAPE_MAP.items():
+                parts[index] = parts[index].replace(char, entity)
+        escaped_lines.append(''.join(parts))
+        previous_blank = stripped == ''
+    return '\n'.join(escaped_lines)
+
+
 def get_docstring_notes(docstring: Docstring) -> str | None:
     notes = [
         meta.description for meta in docstring.meta
@@ -192,7 +230,7 @@ def format_notes(docstring: Docstring, method: Optional[str] = None) -> str:
     if not notes_text:
         return ''
     notes = header('h4' if method else 'h3', 'Notes')
-    notes += div(content=text(notes_text, newline=True),
+    notes += div(content=text(escape_mdx_text(notes_text), newline=True),
                  spacing='padding', side='left', size='md')
     return notes + NEWLINE
 
