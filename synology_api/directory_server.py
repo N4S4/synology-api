@@ -885,3 +885,897 @@ class DirectoryServer(base_api.BaseApi):
         req_param = {'api': api_name, 'method': 'request',  'compound': compound,
                      'mode': 'parallel', 'version': info['maxVersion']}
         return self.request_data(api_name, api_path, req_param)
+
+    # ------------------------------------------------------------------
+    # SYNO.DirectoryServer: users, groups and members, server, password
+    # policy, log, database backup and restore, GSuite.
+    # ------------------------------------------------------------------
+
+    def _dir_call(self,
+                  api_name: str,
+                  method: str,
+                  post: bool = False,
+                  **params: object,
+                  ) -> dict[str, object] | str:
+        """
+        Call a package namespace, walking the versions down on error 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.DirectoryServer.User``.
+        method : str
+            Method name.
+        post : bool, optional
+            Send the request as POST. Defaults to False.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The call result for the package namespace, walking the versions
+            down on error 103.
+        """
+        info = self.gen_list[api_name]
+        last_error: Exception | None = None
+        for version in range(int(info['maxVersion']), 0, -1):
+            req_param = {'version': version, 'method': method}
+            req_param.update(params)
+            try:
+                return self.request_data(
+                    api_name, info['path'], req_param,
+                    method='post' if post else None)
+            except Exception as exc:  # noqa: BLE001 - 103 means try older
+                if getattr(exc, 'error_code', None) != 103:
+                    raise
+                last_error = exc
+        raise last_error if last_error else {'success': False,
+                                             'error': {'code': 103}}
+
+    def directory_db_upload(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Upload a directory database file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The upload result for the directory database file.
+        """
+        api_name = 'SYNO.DirectoryServer.DB'
+        return self._dir_call(api_name, 'upload',
+                              post=True, **params)
+
+    def directory_db_restore_start(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Start the restore of the directory database.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the restore of the directory database.
+        """
+        api_name = 'SYNO.DirectoryServer.DB'
+        return self._dir_call(api_name, 'restore_start',
+                              post=True, **params)
+
+    def directory_db_backup_start(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Start a backup of the directory database.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the backup of the directory database.
+        """
+        api_name = 'SYNO.DirectoryServer.DB.Backup'
+        return self._dir_call(api_name, 'start',
+                              post=True, **params)
+
+    def directory_db_backup_get_status(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Get the status of the directory database backup.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the directory database backup under ``data``
+            (``backup_dest_valid``, ``backup_last_time``, ``basic_weekday``,
+            ``dest_readonly``, ``hour``, ``max_backup_file``, ``minute``,
+            ``running``, ``schedule_enable``, ``server_db_empty``).
+        """
+        api_name = 'SYNO.DirectoryServer.DB.Backup'
+        return self._dir_call(api_name, 'get_status',
+                              post=False, **params)
+
+    def directory_db_backup_config_get(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Get the backup configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The backup configuration under ``data`` (``backup_dest_valid``,
+            ``backup_last_time``, ``basic_weekday``, ``dest_readonly``,
+            ``hour``, ``max_backup_file``, ``minute``, ``schedule_enable``).
+        """
+        api_name = 'SYNO.DirectoryServer.DB.Backup.Config'
+        return self._dir_call(api_name, 'get',
+                              post=False, **params)
+
+    def directory_db_backup_config_set(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Set the backup configuration.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the backup configuration.
+        """
+        api_name = 'SYNO.DirectoryServer.DB.Backup.Config'
+        return self._dir_call(api_name, 'set',
+                              post=True, **params)
+
+    def directory_db_backup_config_list_dest(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        List the backup destinations.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The backup destinations under ``data`` (``items``).
+        """
+        api_name = 'SYNO.DirectoryServer.DB.Backup.Config'
+        return self._dir_call(api_name, 'list_dest',
+                              post=False, **params)
+
+    def directory_gsuite_get(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the Google Workspace settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The Google Workspace settings under ``data``
+            (``google_apps_domain``, ``sso_enable``, ``sso_host_url``).
+        """
+        api_name = 'SYNO.DirectoryServer.GSuite'
+        return self._dir_call(api_name, 'get',
+                              post=False, **params)
+
+    def directory_gsuite_set(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Set the Google Workspace settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the Google Workspace settings are saved.
+        """
+        api_name = 'SYNO.DirectoryServer.GSuite'
+        return self._dir_call(api_name, 'set',
+                              post=True, **params)
+
+    def directory_group_list(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        List the directory groups.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The directory groups.
+        """
+        api_name = 'SYNO.DirectoryServer.Group'
+        return self._dir_call(api_name, 'list',
+                              post=False, **params)
+
+    def directory_group_get(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Get a directory group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The directory group.
+        """
+        api_name = 'SYNO.DirectoryServer.Group'
+        return self._dir_call(api_name, 'get',
+                              post=False, **params)
+
+    def directory_group_set(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Create or edit a directory group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the or edit a directory group.
+        """
+        api_name = 'SYNO.DirectoryServer.Group'
+        return self._dir_call(api_name, 'set',
+                              post=True, **params)
+
+    def directory_group_delete(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Delete a directory group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the directory group is deleted.
+        """
+        api_name = 'SYNO.DirectoryServer.Group'
+        return self._dir_call(api_name, 'delete',
+                              post=True, **params)
+
+    def directory_group_member_list(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        List the members of a directory group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The members of a directory group.
+        """
+        api_name = 'SYNO.DirectoryServer.Group.Member'
+        return self._dir_call(api_name, 'list',
+                              post=False, **params)
+
+    def directory_group_member_list_not_member(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        List the users that are not members of a directory group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The users that are not members of a directory group.
+        """
+        api_name = 'SYNO.DirectoryServer.Group.Member'
+        return self._dir_call(api_name, 'list_not_member',
+                              post=False, **params)
+
+    def directory_group_member_add(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Add users to a directory group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the users to a directory group is added.
+        """
+        api_name = 'SYNO.DirectoryServer.Group.Member'
+        return self._dir_call(api_name, 'add',
+                              post=True, **params)
+
+    def directory_group_member_remove(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Remove users from a directory group.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The remove result for the users from a directory group.
+        """
+        api_name = 'SYNO.DirectoryServer.Group.Member'
+        return self._dir_call(api_name, 'remove',
+                              post=True, **params)
+
+    def directory_log_get(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Get the directory server log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The directory server log under ``data`` (``log``, ``total``).
+        """
+        api_name = 'SYNO.DirectoryServer.Log'
+        return self._dir_call(api_name, 'get',
+                              post=False, **params)
+
+    def directory_log_clear(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Clear the directory server log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            ``success`` true when the directory server log is cleared.
+        """
+        api_name = 'SYNO.DirectoryServer.Log'
+        return self._dir_call(api_name, 'clear',
+                              post=True, **params)
+
+    def directory_log_export(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Export the directory server log.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The export result for the directory server log.
+        """
+        api_name = 'SYNO.DirectoryServer.Log'
+        return self._dir_call(api_name, 'export',
+                              post=False, **params)
+
+    def directory_pwd_policy_get(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Get the password policy.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The password policy.
+        """
+        api_name = 'SYNO.DirectoryServer.PwdPolicy'
+        return self._dir_call(api_name, 'get',
+                              post=False, **params)
+
+    def directory_pwd_policy_set(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Set the password policy.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the password policy.
+        """
+        api_name = 'SYNO.DirectoryServer.PwdPolicy'
+        return self._dir_call(api_name, 'set',
+                              post=True, **params)
+
+    def directory_pwd_policy_check_pwd(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Check a password against the password policy.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The check result for the password against the password policy.
+        """
+        api_name = 'SYNO.DirectoryServer.PwdPolicy'
+        return self._dir_call(api_name, 'check_pwd',
+                              post=True, **params)
+
+    def directory_pwd_policy_get_expiration_msg(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Get the password expiration message.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The password expiration message.
+        """
+        api_name = 'SYNO.DirectoryServer.PwdPolicy'
+        return self._dir_call(api_name, 'get_expiration_msg',
+                              post=False, **params)
+
+    def directory_pwd_policy_set_expiration_msg(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Set the password expiration message.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the password expiration message.
+        """
+        api_name = 'SYNO.DirectoryServer.PwdPolicy'
+        return self._dir_call(api_name, 'set_expiration_msg',
+                              post=True, **params)
+
+    def directory_pwd_policy_reset_expiration_msg(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Reset the password expiration message.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The reset result for the password expiration message.
+        """
+        api_name = 'SYNO.DirectoryServer.PwdPolicy'
+        return self._dir_call(api_name, 'reset_expiration_msg',
+                              post=True, **params)
+
+    def directory_server_get(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Get the directory server settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The directory server settings under ``data`` (``client_enable``,
+            ``client_host``, ``is_join_domain``, ``server_enable``).
+        """
+        api_name = 'SYNO.DirectoryServer.Server'
+        return self._dir_call(api_name, 'get',
+                              post=False, **params)
+
+    def directory_server_set(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Set the directory server settings.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The save result for the directory server settings.
+        """
+        api_name = 'SYNO.DirectoryServer.Server'
+        return self._dir_call(api_name, 'set',
+                              post=True, **params)
+
+    def directory_server_check_group_cn(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Check whether a group common name exists.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether a group common name exists.
+        """
+        api_name = 'SYNO.DirectoryServer.Server'
+        return self._dir_call(api_name, 'check_group_cn',
+                              post=True, **params)
+
+    def directory_server_check_user_uid(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Check whether a user UID exists.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            Whether a user UID exists.
+        """
+        api_name = 'SYNO.DirectoryServer.Server'
+        return self._dir_call(api_name, 'check_user_uid',
+                              post=True, **params)
+
+    def directory_server_get_suggest_user(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Suggest an available user name.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The suggest result for the available user name.
+        """
+        api_name = 'SYNO.DirectoryServer.Server'
+        return self._dir_call(api_name, 'get_suggest_user',
+                              post=False, **params)
+
+    def directory_user_list(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        List the directory users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The directory users.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'list',
+                              post=False, **params)
+
+    def directory_user_get(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Get a directory user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The directory user.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'get',
+                              post=False, **params)
+
+    def directory_user_set(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Create or edit a directory user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The create result for the or edit a directory user.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'set',
+                              post=True, **params)
+
+    def directory_user_delete(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Delete a directory user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The delete result for the directory user.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'delete',
+                              post=True, **params)
+
+    def directory_user_activate(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Enable or disable a directory user.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The enable result for the or disable a directory user.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'activate',
+                              post=True, **params)
+
+    def directory_user_start_all_must_chg_pwd(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Force a password change for all directory users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The force result for the password change for all directory users.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'start_all_must_chg_pwd',
+                              post=True, **params)
+
+    def directory_user_get_status_must_chg_pwd(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Get the status of the forced password change.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the forced password change.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'get_status_must_chg_pwd',
+                              post=False, **params)
+
+    def directory_user_parse_import_file(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Parse a user import file.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The parse result for the user import file.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'parse_import_file',
+                              post=True, **params)
+
+    def directory_user_import(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Start the import of directory users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The start result for the import of directory users.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'import',
+                              post=True, **params)
+
+    def directory_user_import_status(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Get the status of the user import.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The status of the user import.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'import_status',
+                              post=False, **params)
+
+    def directory_user_import_stop(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Stop the import of directory users.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The stop result for the import of directory users.
+        """
+        api_name = 'SYNO.DirectoryServer.User'
+        return self._dir_call(api_name, 'import_stop',
+                              post=True, **params)
