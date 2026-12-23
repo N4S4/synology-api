@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from typing import Optional, Any
 from . import base_api
+from .surveillance_versions import METHOD_MAX_VERSION
 
 
 class SurveillanceStation(base_api.BaseApi):
@@ -13934,3 +13935,11766 @@ class SurveillanceStation(base_api.BaseApi):
                     req_param[str(key)] = val
 
         return self.request_data(api_name, api_path, req_param)
+
+
+class SurveillanceExtras(base_api.BaseApi):
+    """
+    Surveillance Station extras: events, recordings and notifications.
+
+    Covers maps, analytics, IP speakers, switches, CMS and third-party
+    integrations, plus the other namespaces not reached by
+    ``SurveillanceStation``. Each method sends one call at the version its
+    docstring names; the per-method ceiling in ``surveillance_versions``
+    lowers it when the namespace maximum is higher than the version the
+    method accepts.
+    """
+
+    def _ss_call(self,
+                 api_name: str,
+                 method: str,
+                 api_version: int,
+                 **params: object,
+                 ) -> dict[str, object] | str:
+        """
+        Call a Surveillance Station namespace at a specific version.
+
+        The call is lowered to the method's own maximum version when
+        ``surveillance_versions`` has a lower ceiling for it, so a namespace
+        maximum above the method version does not answer 103.
+
+        Parameters
+        ----------
+        api_name : str
+            Namespace, for example ``SYNO.SurveillanceStation.Event``.
+        method : str
+            Method name in the CamelCase form expected by DSM.
+        api_version : int
+            Version the caller wants to use. When the table has a lower
+            ceiling for this pair, the lower version is sent.
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from the namespace, or a string with error details.
+        """
+        info = self.gen_list[api_name]
+        ceiling = METHOD_MAX_VERSION.get(api_name, {}).get(method)
+        if ceiling is not None and api_version > ceiling:
+            api_version = ceiling
+        req_param = {'version': api_version, 'method': method}
+        req_param.update(params)
+        return self.request_data(api_name, info['path'], req_param)
+
+    def ss_analytics_setting_save(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Analytics.Setting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Analytics.Setting', 'Save', 1,
+                             **params)
+
+    def ss_appcenter_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AppCenter``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AppCenter', 'List', 1,
+                             **params)
+
+    def ss_appcenter_getinfo(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``GetInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AppCenter``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AppCenter', 'GetInfo', 1,
+                             **params)
+
+    def ss_appcenter_operation(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Operation`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AppCenter``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Operation``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AppCenter', 'Operation', 1,
+                             **params)
+
+    def ss_archiving_push_syncfiles(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``SyncFiles`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Archiving.Push``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SyncFiles``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Archiving.Push', 'SyncFiles', 1,
+                             **params)
+
+    def ss_archiving_push_createdirs(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``CreateDirs`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Archiving.Push``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CreateDirs``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Archiving.Push', 'CreateDirs', 1,
+                             **params)
+
+    def ss_archiving_push_movedir(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``MoveDir`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Archiving.Push``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``MoveDir``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Archiving.Push', 'MoveDir', 1,
+                             **params)
+
+    def ss_audioout_senddata(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``SendData`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SendData``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'SendData', 2,
+                             **params)
+
+    def ss_audioout_livestart(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``LiveStart`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LiveStart``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'LiveStart', 2,
+                             **params)
+
+    def ss_audioout_stop(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``Stop`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Stop``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'Stop', 2,
+                             **params)
+
+    def ss_audioout_filestart(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``FileStart`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``FileStart``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'FileStart', 2,
+                             **params)
+
+    def ss_audioout_setupchannel(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``SetupChannel`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetupChannel``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'SetupChannel', 2,
+                             **params)
+
+    def ss_audioout_addcam(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``AddCam`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``AddCam``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'AddCam', 2,
+                             **params)
+
+    def ss_audioout_removecam(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``RemoveCam`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RemoveCam``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'RemoveCam', 2,
+                             **params)
+
+    def ss_audioout_enumsetting(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``EnumSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'EnumSetting', 1,
+                             **params)
+
+    def ss_audioout_savesetting(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``SaveSetting`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'SaveSetting', 2,
+                             **params)
+
+    def ss_audioout_checkoccupied(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``CheckOccupied`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckOccupied``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'CheckOccupied', 2,
+                             **params)
+
+    def ss_audioout_sendfiledata(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``SendFileData`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SendFileData``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'SendFileData', 2,
+                             **params)
+
+    def ss_audioout_stopsendfiledata(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``StopSendFileData`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.AudioOut``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``StopSendFileData``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioOut', 'StopSendFileData', 2,
+                             **params)
+
+    def ss_audiopattern_list(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'List', 1,
+                             **params)
+
+    def ss_audiopattern_set(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Set`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Set``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'Set', 1,
+                             **params)
+
+    def ss_audiopattern_delete(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'Delete', 1,
+                             **params)
+
+    def ss_audiopattern_upload(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Upload`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Upload``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'Upload', 1,
+                             **params)
+
+    def ss_audiopattern_cancel(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Cancel`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Cancel``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'Cancel', 1,
+                             **params)
+
+    def ss_audiopattern_loadfile(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``LoadFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadFile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'LoadFile', 1,
+                             **params)
+
+    def ss_audiopattern_setuprecchannel(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``SetupRecChannel`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetupRecChannel``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'SetupRecChannel', 1,
+                             **params)
+
+    def ss_audiopattern_playpattern(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``PlayPattern`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.AudioPattern``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PlayPattern``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.AudioPattern', 'PlayPattern', 1,
+                             **params)
+
+    def ss_c2_getinfo(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Call ``GetInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetInfo', 1,
+                             **params)
+
+    def ss_c2_getlogininfo(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``GetLoginInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetLoginInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetLoginInfo', 1,
+                             **params)
+
+    def ss_c2_getaccesstoken(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``GetAccessToken`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetAccessToken``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetAccessToken', 1,
+                             **params)
+
+    def ss_c2_pollingloginresult(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``PollingLoginResult`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PollingLoginResult``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'PollingLoginResult', 1,
+                             **params)
+
+    def ss_c2_logout(self,
+                     **params: object,
+                     ) -> dict[str, object] | str:
+        """
+        Call ``Logout`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Logout``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'Logout', 1,
+                             **params)
+
+    def ss_c2_getsubscriptions(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``GetSubscriptions`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSubscriptions``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetSubscriptions', 1,
+                             **params)
+
+    def ss_c2_getplaninfos(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``GetPlanInfos`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetPlanInfos``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetPlanInfos', 1,
+                             **params)
+
+    def ss_c2_getcameralist(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``GetCameraList`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCameraList``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetCameraList', 1,
+                             **params)
+
+    def ss_c2_geteuc2cameralist(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetEUC2CameraList`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetEUC2CameraList``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetEUC2CameraList', 1,
+                             **params)
+
+    def ss_c2_getusc2cameralist(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetUSC2CameraList`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetUSC2CameraList``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetUSC2CameraList', 1,
+                             **params)
+
+    def ss_c2_bindcamera(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``BindCamera`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BindCamera``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'BindCamera', 1,
+                             **params)
+
+    def ss_c2_unbindcamera(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``UnbindCamera`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UnbindCamera``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'UnbindCamera', 1,
+                             **params)
+
+    def ss_c2_changeplan(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``ChangePlan`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ChangePlan``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'ChangePlan', 1,
+                             **params)
+
+    def ss_c2_updatecam(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Call ``UpdateCam`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UpdateCam``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'UpdateCam', 1,
+                             **params)
+
+    def ss_c2_selectsite(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``SelectSite`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SelectSite``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'SelectSite', 1,
+                             **params)
+
+    def ss_c2_getfilesize(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``GetFileSize`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetFileSize``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetFileSize', 1,
+                             **params)
+
+    def ss_c2_getneeduploadevtnumbycam(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``GetNeedUploadEvtNumByCam`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetNeedUploadEvtNumByCam``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetNeedUploadEvtNumByCam', 1,
+                             **params)
+
+    def ss_c2_triggerupdate(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``TriggerUpdate`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TriggerUpdate``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'TriggerUpdate', 1,
+                             **params)
+
+    def ss_c2_getuploadinfo(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``GetUploadInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetUploadInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2', 'GetUploadInfo', 1,
+                             **params)
+
+    def ss_c2_encryption_preregister(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``PreRegister`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PreRegister``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'PreRegister', 1,
+                             **params)
+
+    def ss_c2_encryption_register(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Register`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Register``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'Register', 1,
+                             **params)
+
+    def ss_c2_encryption_prerecover(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``PreRecover`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PreRecover``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'PreRecover', 1,
+                             **params)
+
+    def ss_c2_encryption_recover(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Recover`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Recover``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'Recover', 1,
+                             **params)
+
+    def ss_c2_encryption_preverify(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``PreVerify`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PreVerify``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'PreVerify', 1,
+                             **params)
+
+    def ss_c2_encryption_verify(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Verify`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Verify``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'Verify', 1,
+                             **params)
+
+    def ss_c2_encryption_prediscard(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``PreDiscard`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PreDiscard``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'PreDiscard', 1,
+                             **params)
+
+    def ss_c2_encryption_discard(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Discard`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Discard``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'Discard', 1,
+                             **params)
+
+    def ss_c2_encryption_forcediscard(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``ForceDiscard`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ForceDiscard``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'ForceDiscard', 1,
+                             **params)
+
+    def ss_c2_encryption_checkdiscarded(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``CheckDiscarded`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckDiscarded``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'CheckDiscarded', 1,
+                             **params)
+
+    def ss_c2_encryption_prechange(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``PreChange`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PreChange``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'PreChange', 1,
+                             **params)
+
+    def ss_c2_encryption_change(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Change`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Change``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'Change', 1,
+                             **params)
+
+    def ss_c2_encryption_checkremoteencregistered(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Call ``CheckRemoteEncRegistered`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.C2.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckRemoteEncRegistered``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.C2.Encryption', 'CheckRemoteEncRegistered', 1,
+                             **params)
+
+    def ss_cms_dssearch_start(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``Start`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.DsSearch``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Start``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.DsSearch', 'Start', 1,
+                             **params)
+
+    def ss_cms_dssearch_getinfo(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.DsSearch``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.DsSearch', 'GetInfo', 1,
+                             **params)
+
+    def ss_cms_failover_loadsetting(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``LoadSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'LoadSetting', 1,
+                             **params)
+
+    def ss_cms_failover_savesetting(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``SaveSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'SaveSetting', 1,
+                             **params)
+
+    def ss_cms_failover_applyservsetting(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``ApplyServSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ApplyServSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'ApplyServSetting', 1,
+                             **params)
+
+    def ss_cms_failover_resetservsetting(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``ResetServSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ResetServSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'ResetServSetting', 1,
+                             **params)
+
+    def ss_cms_failover_manualfailover(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``ManualFailover`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ManualFailover``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'ManualFailover', 1,
+                             **params)
+
+    def ss_cms_failover_manualrestore(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``ManualRestore`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ManualRestore``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'ManualRestore', 1,
+                             **params)
+
+    def ss_cms_failover_hibernate(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Hibernate`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Hibernate``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'Hibernate', 1,
+                             **params)
+
+    def ss_cms_failover_stoprecovering(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``StopRecovering`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``StopRecovering``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'StopRecovering', 1,
+                             **params)
+
+    def ss_cms_failover_replaceserver(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``ReplaceServer`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ReplaceServer``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'ReplaceServer', 1,
+                             **params)
+
+    def ss_cms_failover_updatecentralinfo(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``UpdateCentralInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UpdateCentralInfo``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'UpdateCentralInfo', 1,
+                             **params)
+
+    def ss_cms_failover_cancelfailover(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``CancelFailover`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CancelFailover``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'CancelFailover', 1,
+                             **params)
+
+    def ss_cms_failover_notifypushservsetting(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Call ``NotifyPushServSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``NotifyPushServSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'NotifyPushServSetting', 1,
+                             **params)
+
+    def ss_cms_failover_redirecttestconnect(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``RedirectTestConnect`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RedirectTestConnect``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'RedirectTestConnect', 1,
+                             **params)
+
+    def ss_cms_failover_getrestoreparam(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``GetRestoreParam`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Failover``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetRestoreParam``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Failover', 'GetRestoreParam', 1,
+                             **params)
+
+    def ss_cms_site_save(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Site``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Site', 'Save', 1,
+                             **params)
+
+    def ss_cms_site_delete(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Site``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Site', 'Delete', 1,
+                             **params)
+
+    def ss_cms_site_list(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Site``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Site', 'List', 1,
+                             **params)
+
+    def ss_cms_site_moveds(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``MoveDs`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.Site``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``MoveDs``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.Site', 'MoveDs', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_save(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'Save', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_test(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Test`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Test``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'Test', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_enable(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``Enable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'Enable', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_load(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'Load', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_batchsave(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``BatchSave`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BatchSave``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'BatchSave', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_batchverify(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``BatchVerify`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BatchVerify``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'BatchVerify', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_getrelayinfo(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``GetRelayInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetRelayInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'GetRelayInfo', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_getrelaysysteminfo(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Call ``GetRelaySystemInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetRelaySystemInfo``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'GetRelaySystemInfo', 1,
+                             **params)
+
+    def ss_cms_slavedswizard_recencryptverify(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Call ``RecEncryptVerify`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsWizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RecEncryptVerify``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsWizard', 'RecEncryptVerify', 1,
+                             **params)
+
+    def ss_camera_bataddbytext_uploadxlsx(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``UploadXlsx`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.BatAddByText``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UploadXlsx``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.BatAddByText', 'UploadXlsx', 1,
+                             **params)
+
+    def ss_camera_bataddbytext_startbatchadd(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``StartBatchAdd`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.BatAddByText``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``StartBatchAdd``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.BatAddByText', 'StartBatchAdd', 1,
+                             **params)
+
+    def ss_camera_bataddbytext_getbatchaddprogress(self,
+                                                   **params: object,
+                                                   ) -> dict[str, object] | str:
+        """
+        Call ``GetBatchAddProgress`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.BatAddByText``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetBatchAddProgress``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.BatAddByText', 'GetBatchAddProgress', 1,
+                             **params)
+
+    def ss_camera_bataddbytext_cancelbatchadd(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Call ``CancelBatchAdd`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.BatAddByText``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CancelBatchAdd``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.BatAddByText', 'CancelBatchAdd', 1,
+                             **params)
+
+    def ss_camera_bataddbytext_getimporttemplate(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``GetImportTemplate`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.BatAddByText``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetImportTemplate``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.BatAddByText', 'GetImportTemplate', 1,
+                             **params)
+
+    def ss_camera_bataddbytext_getimportfailcam(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Call ``GetImportFailCam`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.BatAddByText``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetImportFailCam``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.BatAddByText', 'GetImportFailCam', 1,
+                             **params)
+
+    def ss_camera_bataddbytext_exportxlsx(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``ExportXlsx`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.BatAddByText``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ExportXlsx``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.BatAddByText', 'ExportXlsx', 1,
+                             **params)
+
+    def ss_camera_export_save(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Export', 'Save', 1,
+                             **params)
+
+    def ss_camera_export_checkname(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``CheckName`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckName``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Export', 'CheckName', 1,
+                             **params)
+
+    def ss_camera_export_getcamrelateddata(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Call ``GetCamRelatedData`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCamRelatedData``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Export', 'GetCamRelatedData', 1,
+                             **params)
+
+    def ss_camera_integration_getstatus(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``GetStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetStatus``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'GetStatus', 1,
+                             **params)
+
+    def ss_camera_integration_addtask(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``AddTask`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``AddTask``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'AddTask', 1,
+                             **params)
+
+    def ss_camera_integration_delete(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'Delete', 1,
+                             **params)
+
+    def ss_camera_integration_manualverify(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Call ``ManualVerify`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ManualVerify``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'ManualVerify', 1,
+                             **params)
+
+    def ss_camera_integration_getmanualpreview(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Call ``GetManualPreview`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetManualPreview``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'GetManualPreview', 1,
+                             **params)
+
+    def ss_camera_integration_downloadcap(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``DownloadCap`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadCap``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'DownloadCap', 1,
+                             **params)
+
+    def ss_camera_integration_report(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``Report`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Report``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'Report', 1,
+                             **params)
+
+    def ss_camera_integration_uploadconf(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``UploadConf`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UploadConf``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'UploadConf', 1,
+                             **params)
+
+    def ss_camera_integration_importconf(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``ImportConf`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ImportConf``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'ImportConf', 1,
+                             **params)
+
+    def ss_camera_integration_loadconf(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``LoadConf`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadConf``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'LoadConf', 1,
+                             **params)
+
+    def ss_camera_integration_getcaptable(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``GetCapTable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCapTable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'GetCapTable', 1,
+                             **params)
+
+    def ss_camera_integration_getimportlist(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``GetImportList`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Integration``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetImportList``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Integration', 'GetImportList', 1,
+                             **params)
+
+    def ss_camera_intercom_enumlog(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``EnumLog`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumLog``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'EnumLog', 1,
+                             **params)
+
+    def ss_camera_intercom_countbycategory(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Call ``CountByCategory`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CountByCategory``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'CountByCategory', 1,
+                             **params)
+
+    def ss_camera_intercom_clearlog(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``ClearLog`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ClearLog``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'ClearLog', 1,
+                             **params)
+
+    def ss_camera_intercom_downloadlog(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``DownloadLog`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadLog``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'DownloadLog', 1,
+                             **params)
+
+    def ss_camera_intercom_getarchsetting(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``GetArchSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetArchSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'GetArchSetting', 1,
+                             **params)
+
+    def ss_camera_intercom_setarchsetting(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``SetArchSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetArchSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'SetArchSetting', 1,
+                             **params)
+
+    def ss_camera_intercom_doorcontrol(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``DoorControl`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DoorControl``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'DoorControl', 1,
+                             **params)
+
+    def ss_camera_intercom_getdoorsts(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``GetDoorSts`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Intercom``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetDoorSts``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Intercom', 'GetDoorSts', 1,
+                             **params)
+
+    def ss_camera_schedule_customdetection_extdeviceenum(self,
+                                                         **params: object,
+                                                         ) -> dict[str, object] | str:
+        """
+        Call ``ExtDeviceEnum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Schedule.CustomDetection``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ExtDeviceEnum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Schedule.CustomDetection', 'ExtDeviceEnum', 1,
+                             **params)
+
+    def ss_camera_schedule_customdetection_extdevicesave(self,
+                                                         **params: object,
+                                                         ) -> dict[str, object] | str:
+        """
+        Call ``ExtDeviceSave`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Schedule.CustomDetection``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ExtDeviceSave``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Schedule.CustomDetection', 'ExtDeviceSave', 1,
+                             **params)
+
+    def ss_camera_synocam_getcurrentsetting(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``GetCurrentSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCurrentSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'GetCurrentSetting', 1,
+                             **params)
+
+    def ss_camera_synocam_setmiscsetting(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``SetMiscSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetMiscSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'SetMiscSetting', 1,
+                             **params)
+
+    def ss_camera_synocam_reset(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Reset`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Reset``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'Reset', 1,
+                             **params)
+
+    def ss_camera_synocam_uploadupgradefile(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``UploadUpgradeFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UploadUpgradeFile``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'UploadUpgradeFile', 1,
+                             **params)
+
+    def ss_camera_synocam_upgradebyfile(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``UpgradeByFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UpgradeByFile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'UpgradeByFile', 1,
+                             **params)
+
+    def ss_camera_synocam_activatebatchstart(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``ActivateBatchStart`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ActivateBatchStart``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'ActivateBatchStart', 1,
+                             **params)
+
+    def ss_camera_synocam_activatebatchgetinfo(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Call ``ActivateBatchGetInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ActivateBatchGetInfo``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'ActivateBatchGetInfo', 1,
+                             **params)
+
+    def ss_camera_synocam_checkonlineupgrade(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``CheckOnlineUpgrade`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckOnlineUpgrade``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'CheckOnlineUpgrade', 1,
+                             **params)
+
+    def ss_camera_synocam_onlineupgrade(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``OnlineUpgrade`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``OnlineUpgrade``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'OnlineUpgrade', 1,
+                             **params)
+
+    def ss_camera_synocam_activate(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Activate`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Activate``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'Activate', 1,
+                             **params)
+
+    def ss_camera_synocam_checkipconflict(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``CheckIPConflict`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckIPConflict``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'CheckIPConflict', 1,
+                             **params)
+
+    def ss_camera_synocam_networkbatchsettingstart(self,
+                                                   **params: object,
+                                                   ) -> dict[str, object] | str:
+        """
+        Call ``NetworkBatchSettingStart`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``NetworkBatchSettingStart``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'NetworkBatchSettingStart', 1,
+                             **params)
+
+    def ss_camera_synocam_networkbatchsettinggetinfo(self,
+                                                     **params: object,
+                                                     ) -> dict[str, object] | str:
+        """
+        Call ``NetworkBatchSettingGetInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``NetworkBatchSettingGetInfo``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'NetworkBatchSettingGetInfo', 1,
+                             **params)
+
+    def ss_camera_synocam_getlog(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``GetLog`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetLog``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'GetLog', 1,
+                             **params)
+
+    def ss_camera_synocam_getlogcount(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``GetLogCount`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetLogCount``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'GetLogCount', 1,
+                             **params)
+
+    def ss_camera_synocam_deletelog(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``DeleteLog`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteLog``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'DeleteLog', 1,
+                             **params)
+
+    def ss_camera_synocam_downloadlog(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``DownloadLog`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadLog``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'DownloadLog', 1,
+                             **params)
+
+    def ss_camera_synocam_getinfofromcam(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``GetInfoFromCam`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetInfoFromCam``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'GetInfoFromCam', 1,
+                             **params)
+
+    def ss_camera_synocam_uploadcertfile(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``UploadCertFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UploadCertFile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'UploadCertFile', 1,
+                             **params)
+
+    def ss_camera_synocam_deletecertfile(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``DeleteCertFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteCertFile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'DeleteCertFile', 1,
+                             **params)
+
+    def ss_camera_synocam_getsystemreport(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``GetSystemReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Synocam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSystemReport``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Synocam', 'GetSystemReport', 1,
+                             **params)
+
+    def ss_camera_voleval_camvoleval(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``CamVolEval`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.VolEval``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamVolEval``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.VolEval', 'CamVolEval', 1,
+                             **params)
+
+    def ss_cameracap_cameramodelenum(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``CameraModelEnum`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CameraModelEnum``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CameraModelEnum', 2,
+                             **params)
+
+    def ss_cameracap_synocammodelenum(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``SynocamModelEnum`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SynocamModelEnum``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'SynocamModelEnum', 2,
+                             **params)
+
+    def ss_cameracap_camcap(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``CamCap`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamCap``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CamCap', 2,
+                             **params)
+
+    def ss_cameracap_camcaplist(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``CamCapList`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamCapList``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CamCapList', 2,
+                             **params)
+
+    def ss_cameracap_cameratest(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``CameraTest`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CameraTest``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CameraTest', 2,
+                             **params)
+
+    def ss_cameracap_getsnapshot(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``GetSnapshot`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSnapshot``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'GetSnapshot', 2,
+                             **params)
+
+    def ss_cameracap_camcapremote(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``CamCapRemote`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamCapRemote``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CamCapRemote', 2,
+                             **params)
+
+    def ss_cameracap_camcapuserdefinereso(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``CamCapUserDefineReso`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamCapUserDefineReso``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CamCapUserDefineReso', 2,
+                             **params)
+
+    def ss_cameracap_cambataddverify(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``CamBatAddVerify`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamBatAddVerify``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CamBatAddVerify', 2,
+                             **params)
+
+    def ss_cameracap_cambataddverifystart(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``CamBatAddVerifyStart`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamBatAddVerifyStart``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CamBatAddVerifyStart', 2,
+                             **params)
+
+    def ss_cameracap_cambataddverifygetinfo(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``CamBatAddVerifyGetInfo`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamBatAddVerifyGetInfo``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'CamBatAddVerifyGetInfo', 2,
+                             **params)
+
+    def ss_cameracap_enumexistedcamcap(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``EnumExistedCamCap`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumExistedCamCap``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'EnumExistedCamCap', 1,
+                             **params)
+
+    def ss_cameracap_renewcap(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``RenewCap`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RenewCap``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'RenewCap', 2,
+                             **params)
+
+    def ss_cameracap_changecap(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``ChangeCap`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ChangeCap``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'ChangeCap', 2,
+                             **params)
+
+    def ss_cameracap_batloadcapstart(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``BatLoadCapStart`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BatLoadCapStart``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'BatLoadCapStart', 1,
+                             **params)
+
+    def ss_cameracap_batloadcapgetinfo(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``BatLoadCapGetInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BatLoadCapGetInfo``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'BatLoadCapGetInfo', 1,
+                             **params)
+
+    def ss_cameracap_getsnapshotfromfile(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``GetSnapshotFromFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CameraCap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSnapshotFromFile``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CameraCap', 'GetSnapshotFromFile', 1,
+                             **params)
+
+    def ss_detectionevent_getsetting(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``GetSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DetectionEvent``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DetectionEvent', 'GetSetting', 1,
+                             **params)
+
+    def ss_detectionevent_setsetting(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``SetSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DetectionEvent``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DetectionEvent', 'SetSetting', 1,
+                             **params)
+
+    def ss_detectionevent_migratingstatus(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``MigratingStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DetectionEvent``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``MigratingStatus``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DetectionEvent', 'MigratingStatus', 1,
+                             **params)
+
+    def ss_detectionevent_retrospectimgsave(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``RetrospectImgSave`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.EventCenter.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RetrospectImgSave``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.EventCenter.Event', 'RetrospectImgSave', 1,
+                             **params)
+
+    def ss_dualauth_list(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DualAuth``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DualAuth', 'List', 1,
+                             **params)
+
+    def ss_dualauth_save(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DualAuth``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DualAuth', 'Save', 1,
+                             **params)
+
+    def ss_dualauth_enable(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Enable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DualAuth``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DualAuth', 'Enable', 1,
+                             **params)
+
+    def ss_dualauth_disable(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Disable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DualAuth``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Disable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DualAuth', 'Disable', 1,
+                             **params)
+
+    def ss_dualauth_delete(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DualAuth``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DualAuth', 'Delete', 1,
+                             **params)
+
+    def ss_dualauth_setprofile(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``SetProfile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DualAuth``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetProfile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DualAuth', 'SetProfile', 1,
+                             **params)
+
+    def ss_dualauth_checkprofile(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``CheckProfile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.DualAuth``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckProfile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.DualAuth', 'CheckProfile', 1,
+                             **params)
+
+    def ss_emap_favorview_save(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.FavorView``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.FavorView', 'Save', 1,
+                             **params)
+
+    def ss_emap_favorview_delete(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.FavorView``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.FavorView', 'Delete', 1,
+                             **params)
+
+    def ss_emap_geomap_save(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.GeoMap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.GeoMap', 'Save', 1,
+                             **params)
+
+    def ss_emap_geomap_load(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.GeoMap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.GeoMap', 'Load', 1,
+                             **params)
+
+    def ss_emap_geomap_getsetting(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``GetSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.GeoMap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.GeoMap', 'GetSetting', 1,
+                             **params)
+
+    def ss_emap_geomap_setsetting(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``SetSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.GeoMap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.GeoMap', 'SetSetting', 1,
+                             **params)
+
+    def ss_emap_group_enum(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Enum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.Group', 'Enum', 1,
+                             **params)
+
+    def ss_emap_group_delete(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.Group', 'Delete', 1,
+                             **params)
+
+    def ss_emap_group_save(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.Group', 'Save', 1,
+                             **params)
+
+    def ss_emap_group_changegroup(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``ChangeGroup`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ChangeGroup``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.Group', 'ChangeGroup', 1,
+                             **params)
+
+    def ss_emap_group_removeitem(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``RemoveItem`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Emap.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RemoveItem``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap.Group', 'RemoveItem', 1,
+                             **params)
+
+    def ss_encryption_keyexchange(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``KeyExchange`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Encryption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``KeyExchange``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Encryption', 'KeyExchange', 1,
+                             **params)
+
+    def ss_event_query(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Call ``Query`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Query``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'Query', 5,
+                             **params)
+
+    def ss_event_deletemulti(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``DeleteMulti`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteMulti``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'DeleteMulti', 5,
+                             **params)
+
+    def ss_event_deletefilter(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``DeleteFilter`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteFilter``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'DeleteFilter', 5,
+                             **params)
+
+    def ss_event_deleteall(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``DeleteAll`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteAll``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'DeleteAll', 5,
+                             **params)
+
+    def ss_event_list(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'List', 5,
+                             **params)
+
+    def ss_event_countbycategory(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``CountByCategory`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CountByCategory``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'CountByCategory', 5,
+                             **params)
+
+    def ss_event_lock(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Call ``Lock`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Lock``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'Lock', 5,
+                             **params)
+
+    def ss_event_unlock(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Call ``UnLock`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UnLock``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'UnLock', 5,
+                             **params)
+
+    def ss_event_trunc(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Call ``Trunc`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Trunc``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'Trunc', 5,
+                             **params)
+
+    def ss_event_keepalive(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Keepalive`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Keepalive``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'Keepalive', 5,
+                             **params)
+
+    def ss_event_download(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``Download`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Download``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'Download', 5,
+                             **params)
+
+    def ss_event_savemigrateevent(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``SaveMigrateEvent`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveMigrateEvent``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'SaveMigrateEvent', 5,
+                             **params)
+
+    def ss_event_delmigratedevent(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``DelMigratedEvent`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DelMigratedEvent``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'DelMigratedEvent', 5,
+                             **params)
+
+    def ss_event_checkeventvalid(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``CheckEventValid`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckEventValid``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'CheckEventValid', 5,
+                             **params)
+
+    def ss_event_loadadvanced(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``LoadAdvanced`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadAdvanced``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'LoadAdvanced', 5,
+                             **params)
+
+    def ss_event_applyadvanced(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``ApplyAdvanced`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ApplyAdvanced``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'ApplyAdvanced', 5,
+                             **params)
+
+    def ss_event_updateindex(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``UpdateIndex`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UpdateIndex``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'UpdateIndex', 5,
+                             **params)
+
+    def ss_event_lockfilter(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``LockFilter`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LockFilter``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'LockFilter', 5,
+                             **params)
+
+    def ss_event_unlockfilter(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``UnLockFilter`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UnLockFilter``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event', 'UnLockFilter', 5,
+                             **params)
+
+    def ss_event_export_save(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'Save', 1,
+                             **params)
+
+    def ss_event_export_load(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'Load', 1,
+                             **params)
+
+    def ss_event_export_camenum(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``CamEnum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamEnum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'CamEnum', 1,
+                             **params)
+
+    def ss_event_export_checkavailableexport(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``CheckAvailableExport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckAvailableExport``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'CheckAvailableExport', 1,
+                             **params)
+
+    def ss_event_export_getevtexpinfo(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``GetEvtExpInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetEvtExpInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'GetEvtExpInfo', 1,
+                             **params)
+
+    def ss_event_export_camevtrotctrl(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``CamEvtRotCtrl`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamEvtRotCtrl``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'CamEvtRotCtrl', 1,
+                             **params)
+
+    def ss_event_export_dumpevtexpdb(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``DumpEvtExpDB`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DumpEvtExpDB``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'DumpEvtExpDB', 1,
+                             **params)
+
+    def ss_event_export_checkname(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``CheckName`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckName``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'CheckName', 1,
+                             **params)
+
+    def ss_event_export_delete(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Export``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Export', 'Delete', 1,
+                             **params)
+
+    def ss_event_mount_load(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Mount``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Mount', 'Load', 1,
+                             **params)
+
+    def ss_event_mount_delete(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Mount``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Mount', 'Delete', 1,
+                             **params)
+
+    def ss_event_mount_enable(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``Enable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Mount``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Mount', 'Enable', 1,
+                             **params)
+
+    def ss_event_mount_disable(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Disable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Mount``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Disable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Mount', 'Disable', 1,
+                             **params)
+
+    def ss_event_mount_wizard_save(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Mount.Wizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Mount.Wizard', 'Save', 1,
+                             **params)
+
+    def ss_event_mount_wizard_backupenum(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``BackupEnum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Event.Mount.Wizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BackupEnum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Event.Mount.Wizard', 'BackupEnum', 1,
+                             **params)
+
+    def ss_externaldevice_ifttt_testsendreq(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``TestSendReq`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ExternalDevice.IFTTT``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TestSendReq``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ExternalDevice.IFTTT', 'TestSendReq', 1,
+                             **params)
+
+    def ss_externaldevice_storage_usb_list(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ExternalDevice.Storage.USB``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ExternalDevice.Storage.USB', 'List', 1,
+                             **params)
+
+    def ss_externaldevice_storage_usb_eject(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``Eject`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ExternalDevice.Storage.USB``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Eject``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ExternalDevice.Storage.USB', 'Eject', 1,
+                             **params)
+
+    def ss_externaldevice_webhook_testsendreq(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Call ``TestSendReq`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ExternalDevice.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TestSendReq``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ExternalDevice.Webhook', 'TestSendReq', 1,
+                             **params)
+
+    def ss_face_archive_getsettings(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``GetSettings`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.Archive``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.Archive', 'GetSettings', 1,
+                             **params)
+
+    def ss_face_archive_savesettings(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``SaveSettings`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.Archive``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.Archive', 'SaveSettings', 1,
+                             **params)
+
+    def ss_face_archive_migratingstatus(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``MigratingStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.Archive``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``MigratingStatus``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.Archive', 'MigratingStatus', 1,
+                             **params)
+
+    def ss_face_cms_checkisproxydva(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``CheckIsProxyDva`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.CMS``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckIsProxyDva``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.CMS', 'CheckIsProxyDva', 1,
+                             **params)
+
+    def ss_face_cms_dumpmapping(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``DumpMapping`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.CMS``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DumpMapping``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.CMS', 'DumpMapping', 1,
+                             **params)
+
+    def ss_face_globalsetting_get(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Get`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.GlobalSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Get``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.GlobalSetting', 'Get', 1,
+                             **params)
+
+    def ss_face_globalsetting_save(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.GlobalSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.GlobalSetting', 'Save', 1,
+                             **params)
+
+    def ss_face_simulator_acquire(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Acquire`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Acquire``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.Simulator', 'Acquire', 1,
+                             **params)
+
+    def ss_face_simulator_add(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``Add`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Add``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.Simulator', 'Add', 1,
+                             **params)
+
+    def ss_face_simulator_remove(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Remove`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Remove``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.Simulator', 'Remove', 1,
+                             **params)
+
+    def ss_face_simulator_keepalive(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``KeepAlive`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``KeepAlive``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.Simulator', 'KeepAlive', 1,
+                             **params)
+
+    def ss_face_unknownfacegrouping_getdumpfile(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Call ``GetDumpFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.UnknownFaceGrouping``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetDumpFile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.UnknownFaceGrouping', 'GetDumpFile', 1,
+                             **params)
+
+    def ss_face_unknownfacegrouping_dumpunknownface(self,
+                                                    **params: object,
+                                                    ) -> dict[str, object] | str:
+        """
+        Call ``DumpUnknownFace`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face.UnknownFaceGrouping``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DumpUnknownFace``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face.UnknownFaceGrouping', 'DumpUnknownFace', 1,
+                             **params)
+
+    def ss_fisheye_load(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Fisheye``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Fisheye', 'Load', 1,
+                             **params)
+
+    def ss_fisheye_save(self,
+                        **params: object,
+                        ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Fisheye``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Fisheye', 'Save', 1,
+                             **params)
+
+    def ss_fisheye_savelist(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``SaveList`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Fisheye``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveList``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Fisheye', 'SaveList', 1,
+                             **params)
+
+    def ss_fisheye_delete(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Fisheye``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Fisheye', 'Delete', 1,
+                             **params)
+
+    def ss_fisheye_deleteall(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``DeleteAll`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Fisheye``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteAll``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Fisheye', 'DeleteAll', 1,
+                             **params)
+
+    def ss_globalsearch_search(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Search`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.GlobalSearch``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Search``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.GlobalSearch', 'Search', 1,
+                             **params)
+
+    def ss_help_gettreelist(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``GetTreeList`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Help``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetTreeList``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Help', 'GetTreeList', 1,
+                             **params)
+
+    def ss_help_getsearchresult(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetSearchResult`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Help``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSearchResult``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Help', 'GetSearchResult', 1,
+                             **params)
+
+    def ss_homemode_mobile_list(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.HomeMode.Mobile``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.HomeMode.Mobile', 'List', 1,
+                             **params)
+
+    def ss_homemode_mobile_bind(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Bind`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.HomeMode.Mobile``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Bind``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.HomeMode.Mobile', 'Bind', 1,
+                             **params)
+
+    def ss_homemode_mobile_unbind(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Unbind`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.HomeMode.Mobile``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Unbind``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.HomeMode.Mobile', 'Unbind', 1,
+                             **params)
+
+    def ss_homemode_mobile_enterhome(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``EnterHome`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.HomeMode.Mobile``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnterHome``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.HomeMode.Mobile', 'EnterHome', 1,
+                             **params)
+
+    def ss_ipspeaker_save(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'Save', 1,
+                             **params)
+
+    def ss_ipspeaker_enable(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Enable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'Enable', 1,
+                             **params)
+
+    def ss_ipspeaker_disable(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``Disable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Disable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'Disable', 1,
+                             **params)
+
+    def ss_ipspeaker_delete(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'Delete', 1,
+                             **params)
+
+    def ss_ipspeaker_setgrouped(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``SetGrouped`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetGrouped``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'SetGrouped', 1,
+                             **params)
+
+    def ss_ipspeaker_enum(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``Enum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'Enum', 1,
+                             **params)
+
+    def ss_ipspeaker_countbycategory(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``CountByCategory`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CountByCategory``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'CountByCategory', 1,
+                             **params)
+
+    def ss_ipspeaker_enumvendormodel(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``EnumVendorModel`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumVendorModel``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'EnumVendorModel', 1,
+                             **params)
+
+    def ss_ipspeaker_getcap(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``GetCap`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCap``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'GetCap', 1,
+                             **params)
+
+    def ss_ipspeaker_testconn(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``TestConn`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TestConn``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker', 'TestConn', 1,
+                             **params)
+
+    def ss_ipspeaker_broadcast_enum(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``Enum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Broadcast``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Broadcast', 'Enum', 1,
+                             **params)
+
+    def ss_ipspeaker_broadcast_delete(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Broadcast``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Broadcast', 'Delete', 1,
+                             **params)
+
+    def ss_ipspeaker_broadcast_save(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Broadcast``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Broadcast', 'Save', 1,
+                             **params)
+
+    def ss_ipspeaker_broadcast_updatestatus(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``UpdateStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Broadcast``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UpdateStatus``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Broadcast', 'UpdateStatus', 1,
+                             **params)
+
+    def ss_ipspeaker_group_enum(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Enum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Group', 'Enum', 1,
+                             **params)
+
+    def ss_ipspeaker_group_delete(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Group', 'Delete', 1,
+                             **params)
+
+    def ss_ipspeaker_group_save(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Group``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Group', 'Save', 1,
+                             **params)
+
+    def ss_ipspeaker_search_start(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Start`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Search``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Start``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Search', 'Start', 1,
+                             **params)
+
+    def ss_ipspeaker_search_infoget(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``InfoGet`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IPSpeaker.Search``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``InfoGet``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IPSpeaker.Search', 'InfoGet', 1,
+                             **params)
+
+    def ss_iva_analytics_downloadanalyticsreport(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``DownloadAnalyticsReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Analytics``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadAnalyticsReport``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Analytics', 'DownloadAnalyticsReport', 1,
+                             **params)
+
+    def ss_iva_archive_getsettings(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``GetSettings`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Archive``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Archive', 'GetSettings', 1,
+                             **params)
+
+    def ss_iva_archive_savesettings(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``SaveSettings`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Archive``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Archive', 'SaveSettings', 1,
+                             **params)
+
+    def ss_iva_archive_migratingstatus(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``MigratingStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Archive``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``MigratingStatus``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Archive', 'MigratingStatus', 1,
+                             **params)
+
+    def ss_iva_countingtaskgroup_list(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.CountingTaskGroup``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.CountingTaskGroup', 'List', 1,
+                             **params)
+
+    def ss_iva_countingtaskgroup_save(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.CountingTaskGroup``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.CountingTaskGroup', 'Save', 1,
+                             **params)
+
+    def ss_iva_countingtaskgroup_delete(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.CountingTaskGroup``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.CountingTaskGroup', 'Delete', 1,
+                             **params)
+
+    def ss_iva_license_list(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.License``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.License', 'List', 1,
+                             **params)
+
+    def ss_iva_licenseplate_list(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate', 'List', 1,
+                             **params)
+
+    def ss_iva_licenseplate_create(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Create`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Create``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate', 'Create', 1,
+                             **params)
+
+    def ss_iva_licenseplate_edit(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Edit`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Edit``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate', 'Edit', 1,
+                             **params)
+
+    def ss_iva_licenseplate_delete(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate', 'Delete', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_list(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'List', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_create(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``Create`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Create``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'Create', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_edit(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``Edit`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Edit``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'Edit', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_delete(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'Delete', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_getreport(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``GetReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetReport``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'GetReport', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_downloadreport(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Call ``DownloadReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadReport``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'DownloadReport', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_loadplatenumberimage(self,
+                                                        **params: object,
+                                                        ) -> dict[str, object] | str:
+        """
+        Call ``LoadPlateNumberImage`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadPlateNumberImage``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'LoadPlateNumberImage', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_loadvehicleimage(self,
+                                                    **params: object,
+                                                    ) -> dict[str, object] | str:
+        """
+        Call ``LoadVehicleImage`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.LicensePlate.Result``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadVehicleImage``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.LicensePlate.Result', 'LoadVehicleImage', 1,
+                             **params)
+
+    def ss_iva_licenseplate_result_downloaddetectioneventreport(self,
+                                                                **params: object,
+                                                                ) -> dict[str, object] | str:
+        """
+        Call ``DownloadLicensePlateReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.EventCenter.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadLicensePlateReport``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.EventCenter.Event', 'DownloadLicensePlateReport', 1,
+                             **params)
+
+    def ss_iva_simulator_acquire(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Acquire`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Acquire``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Simulator', 'Acquire', 1,
+                             **params)
+
+    def ss_iva_simulator_add(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``Add`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Add``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Simulator', 'Add', 1,
+                             **params)
+
+    def ss_iva_simulator_remove(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Remove`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Remove``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Simulator', 'Remove', 1,
+                             **params)
+
+    def ss_iva_simulator_keepalive(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``KeepAlive`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Simulator``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``KeepAlive``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Simulator', 'KeepAlive', 1,
+                             **params)
+
+    def ss_info_installvs_start(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Start`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Info.InstallVs``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Start``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info.InstallVs', 'Start', 2,
+                             **params)
+
+    def ss_info_installvs_cancel(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Cancel`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Info.InstallVs``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Cancel``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info.InstallVs', 'Cancel', 2,
+                             **params)
+
+    def ss_info_installvs_finish(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Finish`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Info.InstallVs``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Finish``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info.InstallVs', 'Finish', 2,
+                             **params)
+
+    def ss_info_installvs_getprogress(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``GetProgress`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Info.InstallVs``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetProgress``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info.InstallVs', 'GetProgress', 2,
+                             **params)
+
+    def ss_info_installvs_upload(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Upload`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Info.InstallVs``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Upload``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info.InstallVs', 'Upload', 2,
+                             **params)
+
+    def ss_info_vsoperation_rebootvs(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``RebootVs`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Info.VsOperation``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RebootVs``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info.VsOperation', 'RebootVs', 1,
+                             **params)
+
+    def ss_joysticksetting_save(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.JoystickSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.JoystickSetting', 'Save', 2,
+                             **params)
+
+    def ss_joysticksetting_get(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``Get`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.JoystickSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Get``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.JoystickSetting', 'Get', 2,
+                             **params)
+
+    def ss_joysticksetting_export(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Export`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.JoystickSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Export``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.JoystickSetting', 'Export', 2,
+                             **params)
+
+    def ss_joysticksetting_import(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Import`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.JoystickSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Import``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.JoystickSetting', 'Import', 2,
+                             **params)
+
+    def ss_joysticksetting_archiveenum(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``ArchiveEnum`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.JoystickSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ArchiveEnum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.JoystickSetting', 'ArchiveEnum', 2,
+                             **params)
+
+    def ss_layout_list(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'List', 2,
+                             **params)
+
+    def ss_layout_camload(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``CamLoad`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamLoad``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'CamLoad', 2,
+                             **params)
+
+    def ss_layout_layoutsave(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``LayoutSave`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutSave``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutSave', 2,
+                             **params)
+
+    def ss_layout_layoutdelete(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``LayoutDelete`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutDelete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutDelete', 2,
+                             **params)
+
+    def ss_layout_iomoduleload(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``IOModuleLoad`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``IOModuleLoad``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'IOModuleLoad', 2,
+                             **params)
+
+    def ss_layout_layoutgrouplist(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``LayoutGroupList`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutGroupList``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutGroupList', 2,
+                             **params)
+
+    def ss_layout_layoutgroupsave(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``LayoutGroupSave`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutGroupSave``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutGroupSave', 2,
+                             **params)
+
+    def ss_layout_layoutgroupdelete(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``LayoutGroupDelete`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutGroupDelete``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutGroupDelete', 2,
+                             **params)
+
+    def ss_layout_layoutchangegroup(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``LayoutChangeGroup`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutChangeGroup``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutChangeGroup', 2,
+                             **params)
+
+    def ss_layout_checklayoutvalid(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``CheckLayoutValid`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckLayoutValid``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'CheckLayoutValid', 2,
+                             **params)
+
+    def ss_layout_fisheyeregionload(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``FisheyeRegionLoad`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``FisheyeRegionLoad``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'FisheyeRegionLoad', 2,
+                             **params)
+
+    def ss_layout_camenumall(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``CamEnumAll`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamEnumAll``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'CamEnumAll', 2,
+                             **params)
+
+    def ss_layout_itemenum(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``ItemEnum`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ItemEnum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'ItemEnum', 2,
+                             **params)
+
+    def ss_layout_layoutload(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``LayoutLoad`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutLoad``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutLoad', 2,
+                             **params)
+
+    def ss_layout_layoutloaddefault(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``LayoutLoadDefault`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LayoutLoadDefault``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout', 'LayoutLoadDefault', 2,
+                             **params)
+
+    def ss_layout_item_save(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Layout.Item``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout.Item', 'Save', 1,
+                             **params)
+
+    def ss_layout_item_load(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Layout.Item``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Layout.Item', 'Load', 1,
+                             **params)
+
+    def ss_localdisplay_getuid(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``GetUid`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.LocalDisplay``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetUid``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.LocalDisplay', 'GetUid', 1,
+                             **params)
+
+    def ss_localdisplay_getautologin(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``GetAutoLogin`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.LocalDisplay``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetAutoLogin``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.LocalDisplay', 'GetAutoLogin', 1,
+                             **params)
+
+    def ss_localdisplay_setautologin(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``SetAutoLogin`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.LocalDisplay``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetAutoLogin``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.LocalDisplay', 'SetAutoLogin', 1,
+                             **params)
+
+    def ss_localdisplay_checklogin(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``CheckLogin`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.LocalDisplay``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckLogin``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.LocalDisplay', 'CheckLogin', 1,
+                             **params)
+
+    def ss_localdisplay_getsettings(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``GetSettings`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.LocalDisplay``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.LocalDisplay', 'GetSettings', 1,
+                             **params)
+
+    def ss_localdisplay_setsettings(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``SetSettings`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.LocalDisplay``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.LocalDisplay', 'SetSettings', 1,
+                             **params)
+
+    def ss_localdisplay_setdvafpslimit(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``SetDvaFpsLimit`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.LocalDisplay``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetDvaFpsLimit``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.LocalDisplay', 'SetDvaFpsLimit', 1,
+                             **params)
+
+    def ss_mobilecam_uploadedge(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``UploadEdge`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.MobileCam``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UploadEdge``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.MobileCam', 'UploadEdge', 1,
+                             **params)
+
+    def ss_notification_filter_get(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Get`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Notification.Filter``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Get``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Filter', 'Get', 2,
+                             **params)
+
+    def ss_notification_filter_set(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Set`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Notification.Filter``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Set``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Filter', 'Set', 2,
+                             **params)
+
+    def ss_notification_mobilesetting_settargetid(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Call ``SetTargetId`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Notification.MobileSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetTargetId``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.MobileSetting', 'SetTargetId', 2,
+                             **params)
+
+    def ss_notification_mobilesetting_unpairtargetid(self,
+                                                     **params: object,
+                                                     ) -> dict[str, object] | str:
+        """
+        Call ``UnpairTargetId`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Notification.MobileSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UnpairTargetId``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.MobileSetting', 'UnpairTargetId', 2,
+                             **params)
+
+    def ss_notification_mobilesetting_getschedule(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Call ``GetSchedule`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.MobileSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSchedule``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.MobileSetting', 'GetSchedule', 1,
+                             **params)
+
+    def ss_notification_mobilesetting_setschedule(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Call ``SetSchedule`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Notification.MobileSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetSchedule``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.MobileSetting', 'SetSchedule', 2,
+                             **params)
+
+    def ss_notification_mobilesetting_getsetting(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``GetSetting`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Notification.MobileSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.MobileSetting', 'GetSetting', 2,
+                             **params)
+
+    def ss_notification_mobilesetting_setsetting(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``SetSetting`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Notification.MobileSetting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.MobileSetting', 'SetSetting', 2,
+                             **params)
+
+    def ss_notification_snapshot_getsnapshot(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``GetSnapshot`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Snapshot``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSnapshot``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Snapshot', 'GetSnapshot', 1,
+                             **params)
+
+    def ss_notification_webhook_list(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Webhook', 'List', 1,
+                             **params)
+
+    def ss_notification_webhook_create(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Create`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Create``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Webhook', 'Create', 1,
+                             **params)
+
+    def ss_notification_webhook_edit(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``Edit`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Edit``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Webhook', 'Edit', 1,
+                             **params)
+
+    def ss_notification_webhook_delete(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Webhook', 'Delete', 1,
+                             **params)
+
+    def ss_notification_webhook_enable(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Enable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Webhook', 'Enable', 1,
+                             **params)
+
+    def ss_notification_webhook_sendtestreq(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``SendTestReq`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SendTestReq``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Webhook', 'SendTestReq', 1,
+                             **params)
+
+    def ss_notification_webhook_preview(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``Preview`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Notification.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Preview``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification.Webhook', 'Preview', 1,
+                             **params)
+
+    def ss_personalsettings_image_list(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'List', 1,
+                             **params)
+
+    def ss_personalsettings_image_get(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Get`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Get``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'Get', 1,
+                             **params)
+
+    def ss_personalsettings_image_upload(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``Upload`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Upload``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'Upload', 1,
+                             **params)
+
+    def ss_personalsettings_image_getwallpaper(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Call ``GetWallpaper`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetWallpaper``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'GetWallpaper', 1,
+                             **params)
+
+    def ss_personalsettings_image_load(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'Load', 1,
+                             **params)
+
+    def ss_personalsettings_image_save(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'Save', 1,
+                             **params)
+
+    def ss_personalsettings_image_reset(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``Reset`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Reset``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'Reset', 1,
+                             **params)
+
+    def ss_personalsettings_image_clearall(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Call ``ClearAll`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ClearAll``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'ClearAll', 1,
+                             **params)
+
+    def ss_personalsettings_image_uploadwatermark(self,
+                                                  **params: object,
+                                                  ) -> dict[str, object] | str:
+        """
+        Call ``UploadWatermark`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UploadWatermark``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'UploadWatermark', 1,
+                             **params)
+
+    def ss_personalsettings_image_getwatermark(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Call ``GetWatermark`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Image``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetWatermark``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Image', 'GetWatermark', 1,
+                             **params)
+
+    def ss_personalsettings_layout_savesetting(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Call ``SaveSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Layout', 'SaveSetting', 1,
+                             **params)
+
+    def ss_personalsettings_layout_loadsetting(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Call ``LoadSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Layout``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Layout', 'LoadSetting', 1,
+                             **params)
+
+    def ss_personalsettings_photo_load(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Load`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Photo``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Load``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Photo', 'Load', 1,
+                             **params)
+
+    def ss_personalsettings_photo_loadbase64(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``LoadBase64`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Photo``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadBase64``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Photo', 'LoadBase64', 1,
+                             **params)
+
+    def ss_personalsettings_photo_upload(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``Upload`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.PersonalSettings.Photo``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Upload``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.PersonalSettings.Photo', 'Upload', 1,
+                             **params)
+
+    def ss_player_enumevent(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``EnumEvent`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Player``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumEvent``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Player', 'EnumEvent', 1,
+                             **params)
+
+    def ss_player_searchavaildate(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``SearchAvailDate`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Player``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SearchAvailDate``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Player', 'SearchAvailDate', 1,
+                             **params)
+
+    def ss_player_loadcamera(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``LoadCamera`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Player``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadCamera``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Player', 'LoadCamera', 1,
+                             **params)
+
+    def ss_player_liveviewsrc_play(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Play`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Player.LiveviewSrc``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Play``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Player.LiveviewSrc', 'Play', 1,
+                             **params)
+
+    def ss_preload_cammodelcappreload(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``CamModelCapPreload`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Preload``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamModelCapPreload``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Preload', 'CamModelCapPreload', 2,
+                             **params)
+
+    def ss_preload_preload(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Preload`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Preload``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Preload``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Preload', 'Preload', 2,
+                             **params)
+
+    def ss_preload_gblstorepreload(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``GblStorePreload`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Preload``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GblStorePreload``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Preload', 'GblStorePreload', 2,
+                             **params)
+
+    def ss_preload_initdata(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``InitData`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Preload``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``InitData``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Preload', 'InitData', 2,
+                             **params)
+
+    def ss_preload_camextrasettingsload(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``CamExtraSettingsLoad`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Preload``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CamExtraSettingsLoad``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Preload', 'CamExtraSettingsLoad', 2,
+                             **params)
+
+    def ss_preload_getsession(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``GetSession`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Preload``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSession``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Preload', 'GetSession', 2,
+                             **params)
+
+    def ss_recording_mount_wizard_save(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Save`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.Mount.Wizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Save``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.Mount.Wizard', 'Save', 1,
+                             **params)
+
+    def ss_recording_mount_wizard_backupenum(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``BackupEnum`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.Mount.Wizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BackupEnum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.Mount.Wizard', 'BackupEnum', 1,
+                             **params)
+
+    def ss_recording_reindex_start(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``Start`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.Reindex``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Start``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.Reindex', 'Start', 1,
+                             **params)
+
+    def ss_recording_reindex_stop(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Stop`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.Reindex``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Stop``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.Reindex', 'Stop', 1,
+                             **params)
+
+    def ss_recording_sharerecording_enableshare(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Call ``EnableShare`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.ShareRecording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnableShare``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.ShareRecording', 'EnableShare', 1,
+                             **params)
+
+    def ss_recording_sharerecording_download(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``Download`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.ShareRecording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Download``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.ShareRecording', 'Download', 1,
+                             **params)
+
+    def ss_recording_sharerecording_play(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``Play`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.ShareRecording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Play``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.ShareRecording', 'Play', 1,
+                             **params)
+
+    def ss_recording_sharerecording_playhtmlembedded(self,
+                                                     **params: object,
+                                                     ) -> dict[str, object] | str:
+        """
+        Call ``PlayHtmlEmbedded`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Recording.ShareRecording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PlayHtmlEmbedded``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.ShareRecording', 'PlayHtmlEmbedded', 1,
+                             **params)
+
+    def ss_recordingpicker_enuminterval(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``EnumInterval`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.RecordingPicker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumInterval``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.RecordingPicker', 'EnumInterval', 1,
+                             **params)
+
+    def ss_recordingpicker_recordpartialinfo(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``RecordPartialInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.RecordingPicker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``RecordPartialInfo``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.RecordingPicker', 'RecordPartialInfo', 1,
+                             **params)
+
+    def ss_recordingpicker_searchavaidate(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``SearchAvaiDate`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.RecordingPicker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SearchAvaiDate``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.RecordingPicker', 'SearchAvaiDate', 1,
+                             **params)
+
+    def ss_recordingpicker_searchlatestdate(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``SearchLatestDate`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.RecordingPicker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SearchLatestDate``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.RecordingPicker', 'SearchLatestDate', 1,
+                             **params)
+
+    def ss_recordingpicker_instantsearch(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``InstantSearch`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.RecordingPicker``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``InstantSearch``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.RecordingPicker', 'InstantSearch', 1,
+                             **params)
+
+    def ss_reportcenter_camerareport(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``CameraReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ReportCenter``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CameraReport``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ReportCenter', 'CameraReport', 1,
+                             **params)
+
+    def ss_reportcenter_camerastorage(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``CameraStorage`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ReportCenter``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CameraStorage``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ReportCenter', 'CameraStorage', 1,
+                             **params)
+
+    def ss_share_list(self,
+                      **params: object,
+                      ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'List', 1,
+                             **params)
+
+    def ss_share_listrecshare(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``ListRecShare`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListRecShare``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'ListRecShare', 1,
+                             **params)
+
+    def ss_share_createrecshare(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``CreateRecShare`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CreateRecShare``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'CreateRecShare', 1,
+                             **params)
+
+    def ss_share_delrecshare(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``DelRecShare`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DelRecShare``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'DelRecShare', 1,
+                             **params)
+
+    def ss_share_editrecshare(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``EditRecShare`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EditRecShare``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'EditRecShare', 1,
+                             **params)
+
+    def ss_share_listusingcam(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``ListUsingCam`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListUsingCam``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'ListUsingCam', 1,
+                             **params)
+
+    def ss_share_checkstoragemigrating(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``CheckStorageMigrating`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckStorageMigrating``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'CheckStorageMigrating', 1,
+                             **params)
+
+    def ss_share_listmountedfolder(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``ListMountedFolder`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListMountedFolder``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'ListMountedFolder', 1,
+                             **params)
+
+    def ss_share_createremoterecshare(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``CreateRemoteRecShare`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CreateRemoteRecShare``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'CreateRemoteRecShare', 1,
+                             **params)
+
+    def ss_share_reconnetremotemount(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``ReconnetRemoteMount`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ReconnetRemoteMount``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'ReconnetRemoteMount', 1,
+                             **params)
+
+    def ss_share_decryptbyfile(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``DecryptByFile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DecryptByFile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'DecryptByFile', 1,
+                             **params)
+
+    def ss_share_listshareusage(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``ListShareUsage`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListShareUsage``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'ListShareUsage', 1,
+                             **params)
+
+    def ss_share_checksharepriv(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``CheckSharePriv`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckSharePriv``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'CheckSharePriv', 1,
+                             **params)
+
+    def ss_share_setsharepriv(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``SetSharePriv`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Share``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetSharePriv``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Share', 'SetSharePriv', 1,
+                             **params)
+
+    def ss_sort_set(self,
+                    **params: object,
+                    ) -> dict[str, object] | str:
+        """
+        Call ``Set`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Sort``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Set``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Sort', 'Set', 1,
+                             **params)
+
+    def ss_stream_videostreaming_stream(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``Stream`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Stream.VideoStreaming``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Stream``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Stream.VideoStreaming', 'Stream', 1,
+                             **params)
+
+    def ss_stream_videostreaming_open(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Open`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Stream.VideoStreaming``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Open``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Stream.VideoStreaming', 'Open', 1,
+                             **params)
+
+    def ss_stream_videostreaming_close(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Close`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Stream.VideoStreaming``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Close``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Stream.VideoStreaming', 'Close', 1,
+                             **params)
+
+    def ss_stream_videostreaming_query(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``Query`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Stream.VideoStreaming``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Query``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Stream.VideoStreaming', 'Query', 1,
+                             **params)
+
+    def ss_system_reboot(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``Reboot`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Reboot``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'Reboot', 1,
+                             **params)
+
+    def ss_system_shutdown(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Shutdown`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Shutdown``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'Shutdown', 1,
+                             **params)
+
+    def ss_system_network(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``Network`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Network``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'Network', 1,
+                             **params)
+
+    def ss_system_info(self,
+                       **params: object,
+                       ) -> dict[str, object] | str:
+        """
+        Call ``Info`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Info``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'Info', 1,
+                             **params)
+
+    def ss_system_timeget(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``TimeGet`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TimeGet``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'TimeGet', 1,
+                             **params)
+
+    def ss_system_timeset(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``TimeSet`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TimeSet``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'TimeSet', 1,
+                             **params)
+
+    def ss_system_syncntp(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``SyncNtp`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SyncNtp``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'SyncNtp', 1,
+                             **params)
+
+    def ss_system_getfirmwareinfo(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``GetFirmwareInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetFirmwareInfo``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'GetFirmwareInfo', 1,
+                             **params)
+
+    def ss_system_checkupgradeenv(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``CheckUpgradeEnv`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckUpgradeEnv``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'CheckUpgradeEnv', 1,
+                             **params)
+
+    def ss_system_upgrade(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``Upgrade`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Upgrade``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'Upgrade', 1,
+                             **params)
+
+    def ss_system_getupgradeprogress(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``GetUpgradeProgress`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetUpgradeProgress``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'GetUpgradeProgress', 1,
+                             **params)
+
+    def ss_system_autoupdateenable(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``AutoUpdateEnable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``AutoUpdateEnable``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'AutoUpdateEnable', 1,
+                             **params)
+
+    def ss_system_autoupdatedisable(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``AutoUpdateDisable`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``AutoUpdateDisable``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'AutoUpdateDisable', 1,
+                             **params)
+
+    def ss_system_systemlanguage(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``SystemLanguage`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SystemLanguage``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'SystemLanguage', 1,
+                             **params)
+
+    def ss_system_gettlsprofile(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetTlsProfile`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetTlsProfile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'GetTlsProfile', 1,
+                             **params)
+
+    def ss_system_beeppause(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``BeepPause`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BeepPause``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'BeepPause', 1,
+                             **params)
+
+    def ss_system_getbeepstatus(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetBeepStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetBeepStatus``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'GetBeepStatus', 1,
+                             **params)
+
+    def ss_system_setwatermarkdata(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``SetWatermarkData`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetWatermarkData``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'SetWatermarkData', 1,
+                             **params)
+
+    def ss_system_setrecordencryptkey(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``SetRecordEncryptKey`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetRecordEncryptKey``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'SetRecordEncryptKey', 1,
+                             **params)
+
+    def ss_system_disablerecordencryptkey(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``DisableRecordEncryptKey`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DisableRecordEncryptKey``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'DisableRecordEncryptKey', 1,
+                             **params)
+
+    def ss_system_forcechangerecordencryptkey(self,
+                                              **params: object,
+                                              ) -> dict[str, object] | str:
+        """
+        Call ``ForceChangeRecordEncryptKey`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ForceChangeRecordEncryptKey``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'ForceChangeRecordEncryptKey', 1,
+                             **params)
+
+    def ss_system_verifyrecordencryptkey(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``VerifyRecordEncryptKey`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``VerifyRecordEncryptKey``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'VerifyRecordEncryptKey', 1,
+                             **params)
+
+    def ss_system_exportrecordencryptkey(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``ExportRecordEncryptKey`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.System``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ExportRecordEncryptKey``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.System', 'ExportRecordEncryptKey', 1,
+                             **params)
+
+    def ss_taskqueue_list(self,
+                          **params: object,
+                          ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TaskQueue``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TaskQueue', 'List', 1,
+                             **params)
+
+    def ss_taskqueue_clear(self,
+                           **params: object,
+                           ) -> dict[str, object] | str:
+        """
+        Call ``Clear`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TaskQueue``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Clear``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TaskQueue', 'Clear', 1,
+                             **params)
+
+    def ss_taskqueue_getsetting(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TaskQueue``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TaskQueue', 'GetSetting', 1,
+                             **params)
+
+    def ss_taskqueue_setsetting(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``SetSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TaskQueue``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TaskQueue', 'SetSetting', 1,
+                             **params)
+
+    def ss_taskqueue_longpolling(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``LongPolling`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TaskQueue``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LongPolling``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TaskQueue', 'LongPolling', 1,
+                             **params)
+
+    def ss_thirdparty_bookmark_create(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Create`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Bookmark``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Create``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Bookmark', 'Create', 1,
+                             **params)
+
+    def ss_thirdparty_bookmark_list(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Bookmark``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Bookmark', 'List', 1,
+                             **params)
+
+    def ss_thirdparty_bookmark_downloadrecording(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``DownloadRecording`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Bookmark``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadRecording``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Bookmark', 'DownloadRecording', 1,
+                             **params)
+
+    def ss_thirdparty_bookmark_edit(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``Edit`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Bookmark``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Edit``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Bookmark', 'Edit', 1,
+                             **params)
+
+    def ss_thirdparty_bookmark_delete(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Bookmark``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Bookmark', 'Delete', 1,
+                             **params)
+
+    def ss_thirdparty_camera_list(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Camera', 'List', 1,
+                             **params)
+
+    def ss_thirdparty_camera_edit(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Edit`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Edit``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Camera', 'Edit', 1,
+                             **params)
+
+    def ss_thirdparty_camera_get(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Get`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Get``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Camera', 'Get', 1,
+                             **params)
+
+    def ss_thirdparty_camera_ptzcontrol(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``PTZControl`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PTZControl``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Camera', 'PTZControl', 1,
+                             **params)
+
+    def ss_thirdparty_camera_presetcontrol(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Call ``PresetControl`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PresetControl``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Camera', 'PresetControl', 1,
+                             **params)
+
+    def ss_thirdparty_camera_docontrol(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``DOControl`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DOControl``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Camera', 'DOControl', 1,
+                             **params)
+
+    def ss_thirdparty_camera_audioout(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``AudioOut`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``AudioOut``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Camera', 'AudioOut', 1,
+                             **params)
+
+    def ss_thirdparty_emap_changelocation(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``ChangeLocation`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Emap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ChangeLocation``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Emap', 'ChangeLocation', 1,
+                             **params)
+
+    def ss_thirdparty_license_add(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Add`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.License``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Add``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.License', 'Add', 1,
+                             **params)
+
+    def ss_thirdparty_license_delete(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.License``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.License', 'Delete', 1,
+                             **params)
+
+    def ss_thirdparty_licenseplate_database_create(self,
+                                                   **params: object,
+                                                   ) -> dict[str, object] | str:
+        """
+        Call ``Create`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Create``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database', 'Create', 1,
+                             **params)
+
+    def ss_thirdparty_licenseplate_database_list(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database', 'List', 1,
+                             **params)
+
+    def ss_thirdparty_licenseplate_database_edit(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``Edit`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Edit``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database', 'Edit', 1,
+                             **params)
+
+    def ss_thirdparty_licenseplate_database_delete(self,
+                                                   **params: object,
+                                                   ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.LicensePlate.Database', 'Delete', 1,
+                             **params)
+
+    def ss_thirdparty_licenseplate_event_listevent(self,
+                                                   **params: object,
+                                                   ) -> dict[str, object] | str:
+        """
+        Call ``ListEvent`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.LicensePlate.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListEvent``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.LicensePlate.Event', 'ListEvent', 1,
+                             **params)
+
+    def ss_thirdparty_licenseplate_event_downloadrecording(self,
+                                                           **params: object,
+                                                           ) -> dict[str, object] | str:
+        """
+        Call ``DownloadRecording`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.LicensePlate.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadRecording``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.LicensePlate.Event', 'DownloadRecording', 1,
+                             **params)
+
+    def ss_thirdparty_licenseplate_event_downloadreport(self,
+                                                        **params: object,
+                                                        ) -> dict[str, object] | str:
+        """
+        Call ``DownloadReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.LicensePlate.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadReport``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.LicensePlate.Event', 'DownloadReport', 1,
+                             **params)
+
+    def ss_thirdparty_peoplecounting_downloadreport(self,
+                                                    **params: object,
+                                                    ) -> dict[str, object] | str:
+        """
+        Call ``DownloadReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.PeopleCounting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadReport``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.PeopleCounting', 'DownloadReport', 1,
+                             **params)
+
+    def ss_thirdparty_peoplevehicle_list(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.PeopleVehicle``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.PeopleVehicle', 'List', 1,
+                             **params)
+
+    def ss_thirdparty_peoplevehicle_downloadrecording(self,
+                                                      **params: object,
+                                                      ) -> dict[str, object] | str:
+        """
+        Call ``DownloadRecording`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.PeopleVehicle``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadRecording``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.PeopleVehicle', 'DownloadRecording', 1,
+                             **params)
+
+    def ss_thirdparty_recording_download(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``Download`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Download``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Recording', 'Download', 1,
+                             **params)
+
+    def ss_thirdparty_recording_downloadsnapshot(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``DownloadSnapshot`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadSnapshot``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.Recording', 'DownloadSnapshot', 1,
+                             **params)
+
+    def ss_thirdparty_snapshot_download(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``Download`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.SnapShot``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Download``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.SnapShot', 'Download', 1,
+                             **params)
+
+    def ss_thirdparty_snapshot_take(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``Take`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.SnapShot``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Take``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.SnapShot', 'Take', 1,
+                             **params)
+
+    def ss_thirdparty_synocamcounting_listresult(self,
+                                                 **params: object,
+                                                 ) -> dict[str, object] | str:
+        """
+        Call ``ListResult`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.SynocamCounting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListResult``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.SynocamCounting', 'ListResult', 1,
+                             **params)
+
+    def ss_thirdparty_synocamcounting_downloadreport(self,
+                                                     **params: object,
+                                                     ) -> dict[str, object] | str:
+        """
+        Call ``DownloadReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.SynocamCounting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadReport``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.SynocamCounting', 'DownloadReport', 1,
+                             **params)
+
+    def ss_thirdparty_unknownfacegrouping_downloadreport(self,
+                                                         **params: object,
+                                                         ) -> dict[str, object] | str:
+        """
+        Call ``DownloadReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.UnknownFaceGrouping``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DownloadReport``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.UnknownFaceGrouping', 'DownloadReport', 1,
+                             **params)
+
+    def ss_thirdparty_unknownfacegrouping_dumpunknownface(self,
+                                                          **params: object,
+                                                          ) -> dict[str, object] | str:
+        """
+        Call ``DumpUnknownFace`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.ThirdParty.UnknownFaceGrouping``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DumpUnknownFace``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ThirdParty.UnknownFaceGrouping', 'DumpUnknownFace', 1,
+                             **params)
+
+    def ss_timelapse_savetask(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``SaveTask`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveTask``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse', 'SaveTask', 1,
+                             **params)
+
+    def ss_timelapse_listtask(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``ListTask`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListTask``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse', 'ListTask', 1,
+                             **params)
+
+    def ss_timelapse_deletetask(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``DeleteTask`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteTask``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse', 'DeleteTask', 1,
+                             **params)
+
+    def ss_timelapse_enabletask(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``EnableTask`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnableTask``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse', 'EnableTask', 1,
+                             **params)
+
+    def ss_timelapse_disabletask(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``DisableTask`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DisableTask``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse', 'DisableTask', 1,
+                             **params)
+
+    def ss_timelapse_testrecordingexist(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``TestRecordingExist`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TestRecordingExist``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse', 'TestRecordingExist', 1,
+                             **params)
+
+    def ss_timelapse_recording_list(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'List', 1,
+                             **params)
+
+    def ss_timelapse_recording_countbycategory(self,
+                                               **params: object,
+                                               ) -> dict[str, object] | str:
+        """
+        Call ``CountByCategory`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CountByCategory``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'CountByCategory', 1,
+                             **params)
+
+    def ss_timelapse_recording_lock(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``Lock`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Lock``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'Lock', 1,
+                             **params)
+
+    def ss_timelapse_recording_unlock(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Unlock`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Unlock``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'Unlock', 1,
+                             **params)
+
+    def ss_timelapse_recording_delete(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``Delete`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Delete``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'Delete', 1,
+                             **params)
+
+    def ss_timelapse_recording_lockfilter(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``LockFilter`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LockFilter``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'LockFilter', 1,
+                             **params)
+
+    def ss_timelapse_recording_unlockfilter(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``UnlockFilter`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UnlockFilter``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'UnlockFilter', 1,
+                             **params)
+
+    def ss_timelapse_recording_deletefilter(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``DeleteFilter`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteFilter``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'DeleteFilter', 1,
+                             **params)
+
+    def ss_timelapse_recording_deleteall(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``DeleteAll`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteAll``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'DeleteAll', 1,
+                             **params)
+
+    def ss_timelapse_recording_eventflushheader(self,
+                                                **params: object,
+                                                ) -> dict[str, object] | str:
+        """
+        Call ``EventFlushHeader`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.TimeLapse.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EventFlushHeader``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.TimeLapse.Recording', 'EventFlushHeader', 1,
+                             **params)
+
+    def ss_userprivilege_enum(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``Enum`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enum``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'Enum', 2,
+                             **params)
+
+    def ss_userprivilege_loadprofile(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``LoadProfile`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadProfile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'LoadProfile', 2,
+                             **params)
+
+    def ss_userprivilege_loadoptions(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``LoadOptions`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadOptions``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'LoadOptions', 2,
+                             **params)
+
+    def ss_userprivilege_detail(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Detail`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Detail``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'Detail', 2,
+                             **params)
+
+    def ss_userprivilege_checkusername(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``CheckUsername`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckUsername``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'CheckUsername', 2,
+                             **params)
+
+    def ss_userprivilege_checkpwdrules(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``CheckPwdrules`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckPwdrules``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'CheckPwdrules', 2,
+                             **params)
+
+    def ss_userprivilege_checkuserexist(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``CheckUserExist`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckUserExist``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'CheckUserExist', 2,
+                             **params)
+
+    def ss_userprivilege_saveoptions(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``SaveOptions`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveOptions``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'SaveOptions', 3,
+                             **params)
+
+    def ss_userprivilege_cancel(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Cancel`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Cancel``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'Cancel', 3,
+                             **params)
+
+    def ss_userprivilege_deleteprofile(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``DeleteProfile`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteProfile``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'DeleteProfile', 3,
+                             **params)
+
+    def ss_userprivilege_edituser(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``EditUser`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EditUser``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'EditUser', 3,
+                             **params)
+
+    def ss_userprivilege_editprivilege(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``EditPrivilege`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EditPrivilege``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'EditPrivilege', 3,
+                             **params)
+
+    def ss_userprivilege_enable(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Enable`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Enable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'Enable', 3,
+                             **params)
+
+    def ss_userprivilege_disable(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Disable`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Disable``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'Disable', 3,
+                             **params)
+
+    def ss_userprivilege_deleteuser(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``DeleteUser`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteUser``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'DeleteUser', 3,
+                             **params)
+
+    def ss_userprivilege_createuser(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``CreateUser`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CreateUser``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'CreateUser', 3,
+                             **params)
+
+    def ss_userprivilege_saveviewmode(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``SaveViewMode`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveViewMode``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'SaveViewMode', 3,
+                             **params)
+
+    def ss_userprivilege_checkhomeenable(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``CheckHomeEnable`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckHomeEnable``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'CheckHomeEnable', 2,
+                             **params)
+
+    def ss_userprivilege_download(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``Download`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Download``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'Download', 3,
+                             **params)
+
+    def ss_userprivilege_setremindquickconnecttunnel(self,
+                                                     **params: object,
+                                                     ) -> dict[str, object] | str:
+        """
+        Call ``SetRemindQuickConnectTunnel`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetRemindQuickConnectTunnel``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'SetRemindQuickConnectTunnel', 3,
+                             **params)
+
+    def ss_userprivilege_updatedomain(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``UpdateDomain`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``UpdateDomain``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'UpdateDomain', 3,
+                             **params)
+
+    def ss_userprivilege_deletegroup(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``DeleteGroup`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``DeleteGroup``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'DeleteGroup', 3,
+                             **params)
+
+    def ss_userprivilege_savegroup(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``SaveGroup`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SaveGroup``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'SaveGroup', 3,
+                             **params)
+
+    def ss_userprivilege_checkgroupexist(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``CheckGroupExist`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckGroupExist``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'CheckGroupExist', 2,
+                             **params)
+
+    def ss_userprivilege_setadvsettings(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``SetAdvSettings`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``SetAdvSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'SetAdvSettings', 3,
+                             **params)
+
+    def ss_userprivilege_getadvsettings(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``GetAdvSettings`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.UserPrivilege``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetAdvSettings``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.UserPrivilege', 'GetAdvSettings', 2,
+                             **params)
+
+    def ss_videostreaming_stream(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``Stream`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.VideoStreaming``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Stream``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.VideoStreaming', 'Stream', 1,
+                             **params)
+
+    def ss_videostreaming_query(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``Query`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.VideoStreaming``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Query``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.VideoStreaming', 'Query', 1,
+                             **params)
+
+    def ss_webhook_generatetoken(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``GenerateToken`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GenerateToken``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Webhook', 'GenerateToken', 1,
+                             **params)
+
+    def ss_webhook_checktokenexist(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``CheckTokenExist`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckTokenExist``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Webhook', 'CheckTokenExist', 1,
+                             **params)
+
+    def ss_webhook_incoming(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``Incoming`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Incoming``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Webhook', 'Incoming', 1,
+                             **params)
+
+    def ss_webhook_getthumbnail(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetThumbnail`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Webhook``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetThumbnail``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Webhook', 'GetThumbnail', 1,
+                             **params)
+
+    def ss_actionrule_getsampleingredient(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``GetSampleIngredient`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.ActionRule``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetSampleIngredient``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ActionRule', 'GetSampleIngredient', 3,
+                             **params)
+
+    def ss_actionrule_listviewertriggerrule(self,
+                                            **params: object,
+                                            ) -> dict[str, object] | str:
+        """
+        Call ``ListViewerTriggerRule`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.ActionRule``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListViewerTriggerRule``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.ActionRule', 'ListViewerTriggerRule', 3,
+                             **params)
+
+    def ss_alert_setting_getadvsetting(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``GetAdvSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Alert.Setting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetAdvSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Alert.Setting', 'GetAdvSetting', 1,
+                             **params)
+
+    def ss_alert_setting_getcamextsetting(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``GetCamExtSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Alert.Setting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCamExtSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Alert.Setting', 'GetCamExtSetting', 1,
+                             **params)
+
+    def ss_alert_setting_getcamsetting(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``GetCamSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Alert.Setting``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCamSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Alert.Setting', 'GetCamSetting', 1,
+                             **params)
+
+    def ss_cms_getupgradestatus(self,
+                                **params: object,
+                                ) -> dict[str, object] | str:
+        """
+        Call ``GetUpgradeStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetUpgradeStatus``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS', 'GetUpgradeStatus', 1,
+                             **params)
+
+    def ss_cms_getdsstatus_testhostds(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``TestHostDs`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.GetDsStatus``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TestHostDs``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.GetDsStatus', 'TestHostDs', 1,
+                             **params)
+
+    def ss_cms_slavedslist_checkcms(self,
+                                    **params: object,
+                                    ) -> dict[str, object] | str:
+        """
+        Call ``CheckCMS`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.CMS.SlavedsList``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckCMS``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.CMS.SlavedsList', 'CheckCMS', 1,
+                             **params)
+
+    def ss_camera_enumfilterdata(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``EnumFilterData`` on Surveillance Station.
+
+        Version 8 of ``SYNO.SurveillanceStation.Camera``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumFilterData``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera', 'EnumFilterData', 8,
+                             **params)
+
+    def ss_camera_wizard_checksdcardsize(self,
+                                         **params: object,
+                                         ) -> dict[str, object] | str:
+        """
+        Call ``CheckSDCardSize`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Camera.Wizard``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckSDCardSize``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Camera.Wizard', 'CheckSDCardSize', 1,
+                             **params)
+
+    def ss_emap_getcommonsetting(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``GetCommonSetting`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Emap``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCommonSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Emap', 'GetCommonSetting', 2,
+                             **params)
+
+    def ss_eventcenter_event_capability(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``Capability`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.EventCenter.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``Capability``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.EventCenter.Event', 'Capability', 1,
+                             **params)
+
+    def ss_face_loaddeeplearningmodel(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``LoadDeepLearningModel`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Face``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadDeepLearningModel``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Face', 'LoadDeepLearningModel', 1,
+                             **params)
+
+    def ss_hybrid_getlogininfo(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``GetLoginInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Hybrid``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetLoginInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Hybrid', 'GetLoginInfo', 1,
+                             **params)
+
+    def ss_iomodule_enumlog(self,
+                            **params: object,
+                            ) -> dict[str, object] | str:
+        """
+        Call ``EnumLog`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IOModule``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``EnumLog``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IOModule', 'EnumLog', 1,
+                             **params)
+
+    def ss_iomodule_getarchivesetting(self,
+                                      **params: object,
+                                      ) -> dict[str, object] | str:
+        """
+        Call ``GetArchiveSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IOModule``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetArchiveSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IOModule', 'GetArchiveSetting', 1,
+                             **params)
+
+    def ss_iva_getpplcnt(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``GetPplCnt`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetPplCnt``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA', 'GetPplCnt', 1,
+                             **params)
+
+    def ss_iva_listcountingsetting(self,
+                                   **params: object,
+                                   ) -> dict[str, object] | str:
+        """
+        Call ``ListCountingSetting`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListCountingSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA', 'ListCountingSetting', 1,
+                             **params)
+
+    def ss_iva_report_getcountingreport(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``GetCountingReport`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.IVA.Report``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCountingReport``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.IVA.Report', 'GetCountingReport', 1,
+                             **params)
+
+    def ss_info_getlogininfo(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``GetLoginInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Info``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetLoginInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info', 'GetLoginInfo', 1,
+                             **params)
+
+    def ss_info_loadrestrictconnection(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``LoadRestrictConnection`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Info``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``LoadRestrictConnection``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Info', 'LoadRestrictConnection', 1,
+                             **params)
+
+    def ss_license_batcheckquota(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``BatCheckQuota`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.License``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BatCheckQuota``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.License', 'BatCheckQuota', 1,
+                             **params)
+
+    def ss_license_testactivation(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``TestActivation`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.License``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``TestActivation``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.License', 'TestActivation', 1,
+                             **params)
+
+    def ss_log_batsetsetting(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``BatSetSetting`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.Log``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``BatSetSetting``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Log', 'BatSetSetting', 3,
+                             **params)
+
+    def ss_log_checkdownloadeventlogalive(self,
+                                          **params: object,
+                                          ) -> dict[str, object] | str:
+        """
+        Call ``CheckDownLoadEventlogAlive`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Log``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckDownLoadEventlogAlive``, or a string with
+            error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Log', 'CheckDownLoadEventlogAlive', 1,
+                             **params)
+
+    def ss_log_checkdownloadlogalive(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``CheckDownLoadLogAlive`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Log``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckDownLoadLogAlive``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Log', 'CheckDownLoadLogAlive', 1,
+                             **params)
+
+    def ss_log_checklogvalid(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``CheckLogValid`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.Log``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``CheckLogValid``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Log', 'CheckLogValid', 3,
+                             **params)
+
+    def ss_log_getarchivesetting(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``GetArchiveSetting`` on Surveillance Station.
+
+        Version 3 of ``SYNO.SurveillanceStation.Log``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetArchiveSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Log', 'GetArchiveSetting', 3,
+                             **params)
+
+    def ss_log_listevent(self,
+                         **params: object,
+                         ) -> dict[str, object] | str:
+        """
+        Call ``ListEvent`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Log``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListEvent``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Log', 'ListEvent', 1,
+                             **params)
+
+    def ss_notification_getnotiservicestatus(self,
+                                             **params: object,
+                                             ) -> dict[str, object] | str:
+        """
+        Call ``GetNotiServiceStatus`` on Surveillance Station.
+
+        Version 8 of ``SYNO.SurveillanceStation.Notification``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetNotiServiceStatus``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Notification', 'GetNotiServiceStatus', 8,
+                             **params)
+
+    def ss_recording_getlabelsetting(self,
+                                     **params: object,
+                                     ) -> dict[str, object] | str:
+        """
+        Call ``GetLabelSetting`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetLabelSetting``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording', 'GetLabelSetting', 5,
+                             **params)
+
+    def ss_recording_getthumbnail(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``GetThumbnail`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetThumbnail``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording', 'GetThumbnail', 5,
+                             **params)
+
+    def ss_recording_playergetprogress(self,
+                                       **params: object,
+                                       ) -> dict[str, object] | str:
+        """
+        Call ``PlayerGetProgress`` on Surveillance Station.
+
+        Version 5 of ``SYNO.SurveillanceStation.Recording``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``PlayerGetProgress``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording', 'PlayerGetProgress', 5,
+                             **params)
+
+    def ss_recording_bookmark_listbookmark(self,
+                                           **params: object,
+                                           ) -> dict[str, object] | str:
+        """
+        Call ``ListBookmark`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Recording.Bookmark``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``ListBookmark``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Recording.Bookmark', 'ListBookmark', 2,
+                             **params)
+
+    def ss_switch_devices_list(self,
+                               **params: object,
+                               ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Switch.Devices``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Switch.Devices', 'List', 1,
+                             **params)
+
+    def ss_switch_event_list(self,
+                             **params: object,
+                             ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Switch.Event``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Switch.Event', 'List', 1,
+                             **params)
+
+    def ss_switch_search_getinfo(self,
+                                 **params: object,
+                                 ) -> dict[str, object] | str:
+        """
+        Call ``GetInfo`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Switch.Search``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetInfo``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Switch.Search', 'GetInfo', 1,
+                             **params)
+
+    def ss_switch_switch_list(self,
+                              **params: object,
+                              ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Switch.Switch``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Switch.Switch', 'List', 1,
+                             **params)
+
+    def ss_switch_switch_log_list(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``List`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Switch.Switch.Log``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``List``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Switch.Switch.Log', 'List', 1,
+                             **params)
+
+    def ss_transactions_transaction_getadvancedconf(self,
+                                                    **params: object,
+                                                    ) -> dict[str, object] | str:
+        """
+        Call ``GetAdvancedConf`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.Transactions.Transaction``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetAdvancedConf``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Transactions.Transaction', 'GetAdvancedConf', 1,
+                             **params)
+
+    def ss_transactions_transaction_getarchiveconf(self,
+                                                   **params: object,
+                                                   ) -> dict[str, object] | str:
+        """
+        Call ``GetArchiveConf`` on Surveillance Station.
+
+        Version 2 of ``SYNO.SurveillanceStation.Transactions.Transaction``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetArchiveConf``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.Transactions.Transaction', 'GetArchiveConf', 2,
+                             **params)
+
+    def ss_vlm_caption_getcaption(self,
+                                  **params: object,
+                                  ) -> dict[str, object] | str:
+        """
+        Call ``GetCaption`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.VLM.Caption``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetCaption``, or a string with error details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.VLM.Caption', 'GetCaption', 1,
+                             **params)
+
+    def ss_youtubelive_getconnectstatus(self,
+                                        **params: object,
+                                        ) -> dict[str, object] | str:
+        """
+        Call ``GetConnectStatus`` on Surveillance Station.
+
+        Version 1 of ``SYNO.SurveillanceStation.YoutubeLive``.
+
+        Parameters
+        ----------
+        **params : object
+            Parameters forwarded to DSM unchanged.
+
+        Returns
+        -------
+        dict[str, object] or str
+            The answer from ``GetConnectStatus``, or a string with error
+            details.
+        """
+        return self._ss_call('SYNO.SurveillanceStation.YoutubeLive', 'GetConnectStatus', 1,
+                             **params)
