@@ -176,6 +176,64 @@ def get_docstring_example_return(docstring: Docstring) -> str | None:
         return code_block_match.group(0)
     return None
 
+
+MDX_ESCAPE_MAP = {'{': '&#123;', '}': '&#125;', '<': '&lt;'}
+CODE_SPAN_PATTERN = r'(`[^`]*`)'
+
+
+def escape_mdx_text(text: str) -> str:
+    """Escape MDX expression characters outside code blocks and spans."""
+    escaped_lines = []
+    fenced = False
+    indented_code = False
+    previous_blank = True
+    for line in text.split('\n'):
+        stripped = line.lstrip()
+        if fenced:
+            fenced = not stripped.startswith('```')
+            escaped_lines.append(line)
+            previous_blank = False
+            continue
+        if stripped.startswith('```'):
+            fenced = True
+            indented_code = False
+            escaped_lines.append(line)
+            previous_blank = False
+            continue
+        if line.startswith('    ') and (previous_blank or indented_code):
+            indented_code = True
+            escaped_lines.append(line)
+            previous_blank = False
+            continue
+        indented_code = False
+        parts = re.split(CODE_SPAN_PATTERN, line)
+        for index in range(0, len(parts), 2):
+            for char, entity in MDX_ESCAPE_MAP.items():
+                parts[index] = parts[index].replace(char, entity)
+        escaped_lines.append(''.join(parts))
+        previous_blank = stripped == ''
+    return '\n'.join(escaped_lines)
+
+
+def get_docstring_notes(docstring: Docstring) -> str | None:
+    notes = [
+        meta.description for meta in docstring.meta
+        if meta.args and meta.args[0] == 'notes' and meta.description
+    ]
+    if not notes:
+        return None
+    return '\n\n'.join(notes)
+
+
+def format_notes(docstring: Docstring, method: Optional[str] = None) -> str:
+    notes_text = get_docstring_notes(docstring)
+    if not notes_text:
+        return ''
+    notes = header('h4' if method else 'h3', 'Notes')
+    notes += div(content=text(escape_mdx_text(notes_text), newline=True),
+                 spacing='padding', side='left', size='md')
+    return notes + NEWLINE
+
 ###################
 # Docs generation #
 ###################
@@ -275,6 +333,10 @@ def gen_doc_header(class_name: str, docstring: Docstring, class_index: int, addi
         docstring_content += NEWLINE + \
             format_parameters(docstring=docstring, method=None)
 
+    notes = format_notes(docstring)
+    if notes:
+        docstring_content += NEWLINE + notes
+
     content += docstring_content + NEWLINE
 
     return content
@@ -313,6 +375,8 @@ def gen_doc_method(name: str, docstring: Docstring, api_name: Optional[str]) -> 
                        side='left', size='md')
         returns += NEWLINE
 
+    notes = format_notes(docstring, method=name)
+
     example_return = ''
     example_match = get_docstring_example_return(docstring)
     if example_match:
@@ -324,6 +388,7 @@ def gen_doc_method(name: str, docstring: Docstring, api_name: Optional[str]) -> 
     content += internal_api
     content += parameters
     content += returns
+    content += notes
     content += example_return
     content += SEPARATOR
     content = insert_admonitions(content)
