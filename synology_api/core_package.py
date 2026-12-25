@@ -44,6 +44,7 @@ class Package(base_api.BaseApi):
             - Start download of a package.
             - Upload a file for installing a package.
             - Upgrade an existing package.
+            - Upgrade an existing package in one download and install call.
             - Install a package that is already downloaded.
             - Uninstall a package.
             - Execute an easy installation process of a package.
@@ -405,12 +406,12 @@ class Package(base_api.BaseApi):
         }
         ```
         """
-        api_name = 'SYNO.Core.Package.Setting'
+        api_name = 'SYNO.Core.Package'
         info = self.core_list[api_name]
         api_path = info['path']
         req_param = {
             "method": "feasibility_check",
-            "version": info['maxVersion'],
+            "version": info['minVersion'],
             "type": "install_check",
             "packages": json.dumps(packages)
         }
@@ -820,6 +821,68 @@ class Package(base_api.BaseApi):
             "installrunpackage": installrunpackage,
             "task_id": task_id,
             "extra_values": json.dumps(extra_values),
+        }
+        return self.request_data(api_name, api_path, req_param)
+
+    def upgrade_package_quick(self, package_id: str, volume_path: str,
+                              blqinst: bool = True,
+                              installrunpackage: bool = True,
+                              beta: bool = False,
+                              is_syno: bool = True) -> dict:
+        """
+        Download and install a package update in a single call.
+
+        This is the request Package Center sends when the update button is
+        pressed: the NAS downloads the package and starts the installation
+        without a task id, so there is no separate `download_package` step.
+        The task id needed to follow the job comes back in the response;
+        the installed version is the source of truth for completion.
+
+        Parameters
+        ----------
+        package_id : str
+            Id of the installed package to update.
+        volume_path : str
+            Volume path of the installation, from `check_installation`.
+        blqinst : bool, optional
+            Install right after the download, as the update button does when
+            the catalogue entry allows it. Defaults to `True`.
+        installrunpackage : bool, optional
+            Run package after installation. Defaults to `True`.
+        beta : bool, optional
+            Use the beta channel entry for the package. Defaults to `False`.
+        is_syno : bool, optional
+            The package comes from the Synology catalogue. Defaults to `True`.
+
+        Returns
+        -------
+        dict
+            Task id of the job and the first progress value.
+
+        Examples
+        --------
+        ```json
+        {
+            "data": {
+                "progress": 1e-05,
+                "taskid": "@SYNOPKG_DOWNLOAD_LogCenter"
+            },
+            "success": true
+        }
+        ```
+        """
+        api_name = 'SYNO.Core.Package.Installation'
+        info = self.core_list[api_name]
+        api_path = info['path']
+        req_param = {
+            "method": "upgrade",
+            "version": info['minVersion'],
+            "name": package_id,
+            "blqinst": blqinst,
+            "volume_path": volume_path,
+            "is_syno": is_syno,
+            "beta": beta,
+            "installrunpackage": installrunpackage,
         }
         return self.request_data(api_name, api_path, req_param)
 
