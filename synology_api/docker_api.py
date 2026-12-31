@@ -1315,9 +1315,11 @@ class Docker(base_api.BaseApi):
 
         return self.request_data(api_name, api_path, req_param)
 
-    def delete_container(self, name: str, force: bool = False) -> dict[str, object] | str:
+    def delete_container(self, name: str, force: bool = False,
+                         preserve_profile: bool = False
+                         ) -> dict[str, object] | str:
         """
-        Delete a container.
+        Delete a container, or reset it when its profile is preserved.
 
         Parameters
         ----------
@@ -1325,22 +1327,31 @@ class Docker(base_api.BaseApi):
             The name of the container to delete.
         force : bool, optional
             Force-remove a running container. Defaults to False.
+        preserve_profile : bool, optional
+            Keep the container profile after the removal. With True the
+            container stays in the list, stopped, and the next
+            ``start_container`` recreates it from the kept profile and the
+            image present on the NAS. That is the Reset action of Container
+            Manager. A running container with ``force`` False answers 1202.
 
         Returns
         -------
         dict[str, object]
-            Result of the delete operation.
+            The removal result; ``data`` is empty on success.
         """
         api_name = 'SYNO.Docker.Container'
         info = self.gen_list[api_name]
         api_path = info['path']
         req_param = {'version': info['maxVersion'],
                      'method': 'delete', 'name': name,
-                     'force': json.dumps(force)}
+                     'force': json.dumps(force),
+                     'preserve_profile': json.dumps(preserve_profile)}
 
         return self.request_data(api_name, api_path, req_param)
 
-    def create_container(self, profile: dict) -> dict[str, object] | str:
+    def create_container(self, profile: dict,
+                         is_run_instantly: bool = False
+                         ) -> dict[str, object] | str:
         """
         Create a new container from a profile definition.
 
@@ -1348,19 +1359,24 @@ class Docker(base_api.BaseApi):
         ----------
         profile : dict
             A container profile dictionary containing image, name, port
-            bindings, volume mounts, environment variables, etc.
-            Matches the JSON format produced by ``export_container_settings``.
+            bindings, volume mounts, environment variables, etc. It is the
+            ``profile`` object returned under ``data`` by
+            ``get_container``.
+        is_run_instantly : bool, optional
+            Start the container as soon as it is created. Defaults to False.
 
         Returns
         -------
         dict[str, object]
-            Result of the creation, including the new container name.
+            The creation result; ``data`` carries ``services`` and
+            ``start_dependent_container``.
         """
         api_name = 'SYNO.Docker.Container'
         info = self.gen_list[api_name]
         api_path = info['path']
         req_param = {'version': info['maxVersion'],
                      'method': 'create',
+                     'is_run_instantly': json.dumps(is_run_instantly),
                      'profile': json.dumps(profile)}
 
         return self.request_data(api_name, api_path, req_param, method='post')
@@ -1489,9 +1505,17 @@ class Docker(base_api.BaseApi):
     #  SYNO.Docker.Image — additional methods
     # ──────────────────────────────────────────────────────────────────────
 
-    def pull_image(self, repository: str, tag: str = 'latest') -> dict[str, object] | str:
+    def pull_image(self, repository: str, tag: str = 'latest',
+                   registry: str = '', username: str = '',
+                   password: str = '') -> dict[str, object] | str:
         """
-        Pull a Docker image from the active registry.
+        Start pulling a Docker image from the active registry.
+
+        The pull runs as a task on the NAS: this call returns as soon as the
+        task is created and the progress comes from ``pull_image_status``.
+        The parameters travel through ``request_webapi_data``: on the form
+        transport a tag that starts with a digit (``1.37.0``, ``2``) answers
+        114 (Lost parameters), while the JSON contract accepts any tag.
 
         Parameters
         ----------
@@ -1499,17 +1523,51 @@ class Docker(base_api.BaseApi):
             The repository name (e.g. ``"nginx"``, ``"grafana/grafana"``).
         tag : str, optional
             The image tag to pull. Defaults to ``"latest"``.
+        registry : str, optional
+            Registry URL when the image does not come from Docker Hub.
+        username : str, optional
+            Username for a registry that needs a login.
+        password : str, optional
+            Password for a registry that needs a login.
 
         Returns
         -------
         dict[str, object]
-            Result of the pull operation.
+            The pull task under ``data['task_id']``; pass it to
+            ``pull_image_status``.
         """
         api_name = 'SYNO.Docker.Image'
         info = self.gen_list[api_name]
         api_path = info['path']
         req_param = {'version': info['maxVersion'],
-                     'method': 'pull', 'repository': repository, 'tag': tag}
+                     'method': 'pull_start', 'repository': repository,
+                     'tag': tag, 'registry': registry,
+                     'username': username, 'password': password}
+
+        return self.session.request_webapi_data(api_name, api_path, req_param)
+
+    def pull_image_status(self, task_id: str) -> dict[str, object] | str:
+        """
+        Report the progress of a pull started by ``pull_image``.
+
+        Parameters
+        ----------
+        task_id : str
+            The task id returned by ``pull_image``.
+
+        Returns
+        -------
+        dict[str, object]
+            The progress under ``data``: ``finished``, ``downloaded``,
+            ``repository``, ``tag`` and ``description``. A repository that
+            does not exist makes this call answer 117 or 1202 after the
+            task starts.
+        """
+        api_name = 'SYNO.Docker.Image'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': info['maxVersion'],
+                     'method': 'pull_status', 'task_id': task_id}
 
         return self.request_data(api_name, api_path, req_param)
 
@@ -2055,10 +2113,10 @@ class Docker(base_api.BaseApi):
                         keyword: Optional[str] = None,
                         level: Optional[str] = None) -> dict[str, object] | str:
         """
-        Get Docker daemon-level / global logs.
+        Get the Container Manager event log.
 
-        These are logs from the Docker engine itself, not from individual
-        containers. Use ``get_logs()`` for per-container logs.
+        These are the events listed in Container Manager, not the log of a
+        single container: use ``get_logs()`` for that.
 
         Parameters
         ----------
@@ -2069,28 +2127,49 @@ class Docker(base_api.BaseApi):
         sort_dir : str, optional
             Sort direction (``"ASC"`` or ``"DESC"``). Defaults to ``"DESC"``.
         keyword : str, optional
-            Keyword filter.
+            Text the event message must contain. Defaults to no filter.
         level : str, optional
-            Log level filter (e.g. ``"error"``, ``"warn"``).
+            Log level to keep: ``"information"``, ``"warning"`` or
+            ``"error"``. Defaults to every level.
 
         Returns
         -------
         dict[str, object]
-            Docker daemon log entries.
+            Under ``data``, ``logs`` holds the events (each with ``event``,
+            ``level``, ``log_type``, ``time`` and ``user``) and the response
+            also carries ``total``, ``offset``, ``limit``, ``info_count``,
+            ``warn_count`` and ``error_count``.
         """
         api_name = 'SYNO.Docker.Log'
         info = self.gen_list[api_name]
         api_path = info['path']
         req_param: dict[str, object] = {
-            'version': info['maxVersion'], 'method': 'get',
-            'offset': offset, 'limit': limit, 'sort_dir': sort_dir,
+            'version': info['maxVersion'], 'method': 'list',
+            'action': 'load', 'offset': offset, 'limit': limit,
+            'sort_by': 'time', 'sort_dir': sort_dir,
+            'loglevel': level or '', 'filter_content': keyword or '',
+            'datefrom': 0, 'dateto': 0,
         }
-        if keyword is not None:
-            req_param['keyword'] = keyword
-        if level is not None:
-            req_param['level'] = level
 
-        return self.request_data(api_name, api_path, req_param)
+        return self.session.request_webapi_data(
+            api_name, api_path, req_param)
+
+    def clear_event_logs(self) -> dict[str, object] | str:
+        """
+        Delete the Container Manager event log.
+
+        Returns
+        -------
+        dict[str, object]
+            ``success`` true when the event log has been cleared.
+        """
+        api_name = 'SYNO.Docker.Log'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': info['maxVersion'], 'method': 'clear'}
+
+        return self.session.request_webapi_data(
+            api_name, api_path, req_param)
 
     # ──────────────────────────────────────────────────────────────────────
     #  SYNO.Docker.Migrate  (NEW — migration utilities)
