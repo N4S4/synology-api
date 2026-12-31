@@ -2055,10 +2055,10 @@ class Docker(base_api.BaseApi):
                         keyword: Optional[str] = None,
                         level: Optional[str] = None) -> dict[str, object] | str:
         """
-        Get Docker daemon-level / global logs.
+        Get the Container Manager event log.
 
-        These are logs from the Docker engine itself, not from individual
-        containers. Use ``get_logs()`` for per-container logs.
+        These are the events listed in Container Manager, not the log of a
+        single container: use ``get_logs()`` for that.
 
         Parameters
         ----------
@@ -2069,28 +2069,49 @@ class Docker(base_api.BaseApi):
         sort_dir : str, optional
             Sort direction (``"ASC"`` or ``"DESC"``). Defaults to ``"DESC"``.
         keyword : str, optional
-            Keyword filter.
+            Text the event message must contain. Defaults to no filter.
         level : str, optional
-            Log level filter (e.g. ``"error"``, ``"warn"``).
+            Log level to keep: ``"information"``, ``"warning"`` or
+            ``"error"``. Defaults to every level.
 
         Returns
         -------
         dict[str, object]
-            Docker daemon log entries.
+            Under ``data``, ``logs`` holds the events (each with ``event``,
+            ``level``, ``log_type``, ``time`` and ``user``) and the response
+            also carries ``total``, ``offset``, ``limit``, ``info_count``,
+            ``warn_count`` and ``error_count``.
         """
         api_name = 'SYNO.Docker.Log'
         info = self.gen_list[api_name]
         api_path = info['path']
         req_param: dict[str, object] = {
-            'version': info['maxVersion'], 'method': 'get',
-            'offset': offset, 'limit': limit, 'sort_dir': sort_dir,
+            'version': info['maxVersion'], 'method': 'list',
+            'action': 'load', 'offset': offset, 'limit': limit,
+            'sort_by': 'time', 'sort_dir': sort_dir,
+            'loglevel': level or '', 'filter_content': keyword or '',
+            'datefrom': 0, 'dateto': 0,
         }
-        if keyword is not None:
-            req_param['keyword'] = keyword
-        if level is not None:
-            req_param['level'] = level
 
-        return self.request_data(api_name, api_path, req_param)
+        return self.session.request_webapi_data(
+            api_name, api_path, req_param)
+
+    def clear_event_logs(self) -> dict[str, object] | str:
+        """
+        Delete the Container Manager event log.
+
+        Returns
+        -------
+        dict[str, object]
+            ``success`` true when the event log has been cleared.
+        """
+        api_name = 'SYNO.Docker.Log'
+        info = self.gen_list[api_name]
+        api_path = info['path']
+        req_param = {'version': info['maxVersion'], 'method': 'clear'}
+
+        return self.session.request_webapi_data(
+            api_name, api_path, req_param)
 
     # ──────────────────────────────────────────────────────────────────────
     #  SYNO.Docker.Migrate  (NEW — migration utilities)
