@@ -75,13 +75,28 @@ class TestDockerContainerApi(unittest.TestCase):
         args = self.docker.request_data.call_args
         self.assertEqual(args[0][2]['method'], 'delete')
         self.assertEqual(args[0][2]['force'], 'true')
+        self.assertEqual(args[0][2]['preserve_profile'], 'false')
+
+    def test_delete_container_preserves_profile(self):
+        self.docker.delete_container('mycontainer', force=True,
+                                     preserve_profile=True)
+        args = self.docker.request_data.call_args
+        self.assertEqual(args[0][2]['force'], 'true')
+        self.assertEqual(args[0][2]['preserve_profile'], 'true')
 
     def test_create_container(self):
         profile = {'name': 'test', 'image': 'nginx:latest'}
         self.docker.create_container(profile)
         args = self.docker.request_data.call_args
         self.assertEqual(args[0][2]['method'], 'create')
+        self.assertEqual(args[0][2]['is_run_instantly'], 'false')
         self.assertEqual(json.loads(args[0][2]['profile']), profile)
+
+    def test_create_container_runs_instantly(self):
+        profile = {'name': 'test', 'image': 'nginx:latest'}
+        self.docker.create_container(profile, is_run_instantly=True)
+        args = self.docker.request_data.call_args
+        self.assertEqual(args[0][2]['is_run_instantly'], 'true')
 
     def test_signal_container(self):
         self.docker.signal_container('mycontainer', signal=9)
@@ -190,10 +205,37 @@ class TestDockerImageApi(unittest.TestCase):
 
     def test_pull_image(self):
         self.docker.pull_image('nginx', tag='alpine')
-        args = self.docker.request_data.call_args
-        self.assertEqual(args[0][2]['method'], 'pull')
+        args = self.docker.session.request_webapi_data.call_args
+        self.assertEqual(args[0][2]['method'], 'pull_start')
         self.assertEqual(args[0][2]['repository'], 'nginx')
         self.assertEqual(args[0][2]['tag'], 'alpine')
+        self.assertEqual(args[0][2]['registry'], '')
+        self.assertEqual(args[0][2]['username'], '')
+        self.assertEqual(args[0][2]['password'], '')
+
+    def test_pull_image_numeric_tag(self):
+        self.docker.pull_image('busybox', tag='1.37.0')
+        args = self.docker.session.request_webapi_data.call_args
+        self.assertEqual(args[0][0], 'SYNO.Docker.Image')
+        self.assertEqual(args[0][2]['tag'], '1.37.0')
+        self.assertIsNone(self.docker.request_data.call_args)
+
+    def test_pull_image_with_registry(self):
+        self.docker.pull_image('grafana/grafana', tag='12.0',
+                               registry='ghcr.io', username='user',
+                               password='pw')
+        args = self.docker.session.request_webapi_data.call_args
+        self.assertEqual(args[0][2]['method'], 'pull_start')
+        self.assertEqual(args[0][2]['registry'], 'ghcr.io')
+        self.assertEqual(args[0][2]['username'], 'user')
+        self.assertEqual(args[0][2]['password'], 'pw')
+
+    def test_pull_image_status(self):
+        self.docker.pull_image_status('@administrators/TASK1')
+        args = self.docker.request_data.call_args
+        self.assertEqual(args[0][0], 'SYNO.Docker.Image')
+        self.assertEqual(args[0][2]['method'], 'pull_status')
+        self.assertEqual(args[0][2]['task_id'], '@administrators/TASK1')
 
     def test_delete_image(self):
         self.docker.delete_image('nginx', tag='latest')
