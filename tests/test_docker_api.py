@@ -29,6 +29,9 @@ def _make_docker():
         'SYNO.Core.System.Utilization': {'path': 'entry.cgi', 'maxVersion': 1},
     }
     docker.gen_list = api_list
+    docker.session = MagicMock()
+    docker.session.request_webapi_data = MagicMock(
+        return_value={'success': True, 'data': {}})
     docker.request_data = MagicMock(return_value={'success': True, 'data': {}})
     return docker
 
@@ -221,19 +224,45 @@ class TestDockerLogApi(unittest.TestCase):
     def setUp(self):
         self.docker = _make_docker()
 
-    def test_get_docker_logs(self):
-        self.docker.get_docker_logs(limit=25, keyword='error')
-        args = self.docker.request_data.call_args
-        self.assertEqual(args[0][0], 'SYNO.Docker.Log')
-        self.assertEqual(args[0][2]['method'], 'get')
-        self.assertEqual(args[0][2]['keyword'], 'error')
+    def test_get_docker_logs_uses_json_contract(self):
+        self.docker.get_docker_logs(limit=25, keyword="stop")
+        args = self.docker.session.request_webapi_data.call_args
+        self.assertEqual(args[0][0], "SYNO.Docker.Log")
+        self.assertEqual(args[0][1], "entry.cgi")
+        req = args[0][2]
+        self.assertEqual(req["method"], "list")
+        self.assertEqual(req["action"], "load")
+        self.assertEqual(req["limit"], 25)
+        self.assertEqual(req["filter_content"], "stop")
+        self.assertEqual(req["loglevel"], "")
+        self.assertNotIn("keyword", req)
+        self.docker.request_data.assert_not_called()
 
     def test_get_docker_logs_defaults(self):
         self.docker.get_docker_logs()
-        args = self.docker.request_data.call_args
-        self.assertEqual(args[0][2]['offset'], 0)
-        self.assertEqual(args[0][2]['limit'], 50)
-        self.assertNotIn('keyword', args[0][2])
+        req = self.docker.session.request_webapi_data.call_args[0][2]
+        self.assertEqual(req["offset"], 0)
+        self.assertEqual(req["limit"], 50)
+        self.assertEqual(req["sort_by"], "time")
+        self.assertEqual(req["sort_dir"], "DESC")
+        self.assertEqual(req["filter_content"], "")
+        self.assertEqual(req["loglevel"], "")
+        self.assertEqual(req["datefrom"], 0)
+        self.assertEqual(req["dateto"], 0)
+
+    def test_get_docker_logs_level(self):
+        self.docker.get_docker_logs(level="warning")
+        req = self.docker.session.request_webapi_data.call_args[0][2]
+        self.assertEqual(req["loglevel"], "warning")
+
+    def test_clear_event_logs(self):
+        self.docker.clear_event_logs()
+        args = self.docker.session.request_webapi_data.call_args
+        self.assertEqual(args[0][0], "SYNO.Docker.Log")
+        req = args[0][2]
+        self.assertEqual(req["method"], "clear")
+        self.assertEqual(req["version"], 1)
+        self.docker.request_data.assert_not_called()
 
 
 class TestDockerMigrateApi(unittest.TestCase):
